@@ -13,7 +13,7 @@
 
     <nav class="bg-gray-800 border-b border-gray-700 p-4 sticky top-0 z-50">
         <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
-            <a href="index.html" class="text-2xl font-bold text-green-400 flex items-center gap-2">Paisa Plus</a>
+            <a href="index.html" class="text-2xl font-bold text-green-400">Paisa Plus</a>
             <div class="flex flex-wrap gap-3 text-sm md:text-base">
                 <a href="emi-calculator.html" class="text-green-400 font-bold">EMI</a>
                 <a href="sip-calculator.html" class="hover:text-green-400 transition">SIP</a>
@@ -39,17 +39,20 @@
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label class="block text-gray-400 mb-1 text-sm">Interest Rate (%)</label>
-                        <input type="number" id="emi-rate" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 8.5">
+                        <input type="number" step="0.1" id="emi-rate" value="8.5" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 8.5">
                     </div>
                     <div>
                         <label class="block text-gray-400 mb-1 text-sm">Tenure (Years)</label>
-                        <input type="number" id="emi-years" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 20">
+                        <input type="number" id="emi-years" value="20" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 20">
                     </div>
                 </div>
                 <button onclick="calculateEMI()" class="w-full bg-green-500 hover:bg-green-600 text-gray-900 font-bold py-3 rounded-lg transition mt-4">Calculate EMI</button>
             </div>
 
             <div id="emi-result" class="mt-6 bg-gray-900 p-6 rounded-lg border border-gray-700 hidden"></div>
+
+            <!-- Affiliate Banner Slot -->
+            <div data-affiliate-slot="emi"></div>
 
             <div class="seo-content mt-10 border-t border-gray-700 pt-6">
                 <h2>What is an EMI Calculator?</h2>
@@ -62,7 +65,7 @@
                     <li><strong>N:</strong> Loan tenure in months</li>
                 </ul>
                 <h3>Why Use Paisa Plus EMI Calculator?</h3>
-                <p>Instantly compare bank loan offers from SBI, HDFC, ICICI and avoid manual calculation errors. Check our guide on <a href="blogs/post-1.html">How to Choose the Best Home Loan in 2024</a>.</p>
+                <p>Instantly compare bank loan offers from SBI, HDFC, ICICI and avoid manual calculation errors. Check our guide on <a href="blog.html">How to Choose the Best Home Loan</a>.</p>
             </div>
 
             <div class="mt-8 border-t border-gray-700 pt-6">
@@ -93,30 +96,62 @@
         &copy; <span id="year"></span> Paisa Plus.
     </footer>
 
-    <script src="assets/common.js"></script>
-    <script>
-        function calculateEMI() {
-            const P = parseFloat(document.getElementById('emi-principal').value);
-            const rate = parseFloat(document.getElementById('emi-rate').value);
-            const years = parseFloat(document.getElementById('emi-years').value);
-            const resultDiv = document.getElementById('emi-result');
-            if (isNaN(P) || isNaN(rate) || isNaN(years) || P <= 0 || rate <= 0 || years <= 0) { alert("Kripya sahi values daalein!"); return; }
-            const r = (rate / 12) / 100;
-            const n = years * 12;
-            const emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-            const totalPayment = emi * n;
-            const totalInterest = totalPayment - P;
-            const resultText = `Monthly EMI: ₹${emi.toFixed(0)}\nTotal Interest: ₹${totalInterest.toFixed(0)}\nTotal Payment: ₹${totalPayment.toFixed(0)}`;
-            resultDiv.innerHTML = `<h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">Loan Breakdown</h3>
-                <div class="space-y-2 mb-4">
-                    <div class="flex justify-between"><span class="text-gray-400">Monthly EMI:</span> <span class="font-bold text-green-400 text-xl">₹${emi.toFixed(0)}</span></div>
-                    <div class="flex justify-between"><span class="text-gray-400">Principal:</span> <span>₹${P.toFixed(0)}</span></div>
-                    <div class="flex justify-between"><span class="text-gray-400">Total Interest:</span> <span class="text-red-400">₹${totalInterest.toFixed(0)}</span></div>
-                    <div class="flex justify-between border-t border-gray-700 pt-2"><span>Total Payment:</span> <span>₹${totalPayment.toFixed(0)}</span></div>
-                </div>
-                <button onclick="shareResult('EMI Calculation', '${resultText}')" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg text-sm">Share on WhatsApp</button>`;
-            resultDiv.classList.remove('hidden');
+    <script type="module">
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA7mH3R1sVZAiNiWFoM9dr_kprTpE_QiSU",
+      authDomain: "paisapluse-b46a4.firebaseapp.com",
+      projectId: "paisapluse-b46a4",
+      storageBucket: "paisapluse-b46a4.firebasestorage.app",
+      messagingSenderId: "50936394874",
+      appId: "1:50936394874:web:37b3c638e6fc7e9472f7c3",
+      measurementId: "G-GMZ4RE0ZKT"
+    };
+    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Load dynamic default rates from Admin Settings
+    (async () => {
+      try {
+        const snap = await getDoc(doc(db, "settings", "site"));
+        if (snap.exists()) {
+          const rates = snap.data().calculator_rates || {};
+          if (rates.emi_rate) document.getElementById("emi-rate").value = rates.emi_rate;
+          if (rates.emi_years) document.getElementById("emi-years").value = rates.emi_years;
         }
+      } catch (e) {}
+    })();
+
+    window.calculateEMI = function() {
+        const P = parseFloat(document.getElementById('emi-principal').value);
+        const rate = parseFloat(document.getElementById('emi-rate').value);
+        const years = parseFloat(document.getElementById('emi-years').value);
+        const resultDiv = document.getElementById('emi-result');
+        if (isNaN(P) || isNaN(rate) || isNaN(years) || P <= 0 || rate <= 0 || years <= 0) {
+            alert("Kripya sahi values daalein!"); return;
+        }
+        const r = (rate / 12) / 100;
+        const n = years * 12;
+        const emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+        const totalPayment = emi * n;
+        const totalInterest = totalPayment - P;
+        const resultText = `Monthly EMI: ₹${emi.toFixed(0)}\nTotal Interest: ₹${totalInterest.toFixed(0)}\nTotal Payment: ₹${totalPayment.toFixed(0)}`;
+
+        resultDiv.innerHTML = `<h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">Loan Breakdown</h3>
+            <div class="space-y-2 mb-4">
+                <div class="flex justify-between"><span class="text-gray-400">Monthly EMI:</span> <span class="font-bold text-green-400 text-xl">₹${emi.toFixed(0)}</span></div>
+                <div class="flex justify-between"><span class="text-gray-400">Principal:</span> <span>₹${P.toFixed(0)}</span></div>
+                <div class="flex justify-between"><span class="text-gray-400">Total Interest:</span> <span class="text-red-400">₹${totalInterest.toFixed(0)}</span></div>
+                <div class="flex justify-between border-t border-gray-700 pt-2"><span>Total Payment:</span> <span class="font-semibold">₹${totalPayment.toFixed(0)}</span></div>
+            </div>
+            <button onclick="shareResult('EMI Calculation', '${resultText}')" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg text-sm">Share on WhatsApp</button>`;
+        resultDiv.classList.remove('hidden');
+
+        if (window.trackToolUsage) window.trackToolUsage('emi');
+    };
     </script>
+    <script type="module" src="assets/common.js"></script>
 </body>
 </html>

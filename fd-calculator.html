@@ -39,11 +39,11 @@
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label class="block text-gray-400 mb-1 text-sm">Interest Rate (%)</label>
-                        <input type="number" id="fd-rate" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 7.1">
+                        <input type="number" step="0.1" id="fd-rate" value="7.1" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 7.1">
                     </div>
                     <div>
                         <label class="block text-gray-400 mb-1 text-sm">Time Period (Years)</label>
-                        <input type="number" id="fd-years" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 5">
+                        <input type="number" id="fd-years" value="5" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 5">
                     </div>
                 </div>
                 <button onclick="calculateFD()" class="w-full bg-green-500 hover:bg-green-600 text-gray-900 font-bold py-3 rounded-lg transition mt-4">Calculate FD Returns</button>
@@ -51,12 +51,15 @@
 
             <div id="fd-result" class="mt-6 bg-gray-900 p-6 rounded-lg border border-gray-700 hidden"></div>
 
+            <!-- Affiliate Banner Slot -->
+            <div data-affiliate-slot="fd"></div>
+
             <div class="seo-content mt-10 border-t border-gray-700 pt-6">
                 <h2>What is an FD Calculator?</h2>
                 <p>A Fixed Deposit (FD) offers guaranteed returns with zero market risk. Our FD calculator uses quarterly compounding—the standard used by Indian banks like SBI, HDFC, and ICICI.</p>
                 <h3>FD Formula</h3>
                 <p class="bg-gray-900 p-3 rounded font-mono text-green-300 text-sm">M = P × (1 + r/4)^(4 × t)</p>
-                <p>Read: <a href="blogs/post-4.html">FD vs RD: Which Savings Instrument Should You Pick?</a></p>
+                <p>Read: <a href="blog.html">FD vs RD: Which Savings Instrument Should You Pick?</a></p>
             </div>
         </div>
     </main>
@@ -78,27 +81,58 @@
         &copy; <span id="year"></span> Paisa Plus.
     </footer>
 
-    <script src="assets/common.js"></script>
-    <script>
-        function calculateFD() {
-            const P = parseFloat(document.getElementById('fd-amount').value);
-            const r = parseFloat(document.getElementById('fd-rate').value) / 100;
-            const t = parseFloat(document.getElementById('fd-years').value);
-            const resultDiv = document.getElementById('fd-result');
-            if (isNaN(P) || isNaN(r) || isNaN(t) || P <= 0 || r <= 0 || t <= 0) { alert("Kripya sahi values daalein!"); return; }
-            const n = 4;
-            const maturity = P * Math.pow((1 + (r / n)), (n * t));
-            const interest = maturity - P;
-            const resultText = `Invested: ₹${P.toFixed(0)}\nInterest: ₹${interest.toFixed(0)}\nMaturity: ₹${maturity.toFixed(0)}`;
-            resultDiv.innerHTML = `<h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">FD Breakdown</h3>
-                <div class="space-y-2 mb-4">
-                    <div class="flex justify-between"><span>Invested:</span> <span>₹${P.toFixed(0)}</span></div>
-                    <div class="flex justify-between"><span>Interest Earned:</span> <span class="text-green-400">₹${interest.toFixed(0)}</span></div>
-                    <div class="flex justify-between border-t border-gray-700 pt-2"><span>Maturity:</span> <span class="font-bold text-green-400 text-xl">₹${maturity.toFixed(0)}</span></div>
-                </div>
-                <button onclick="shareResult('FD Calculation', '${resultText}')" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg text-sm">Share on WhatsApp</button>`;
-            resultDiv.classList.remove('hidden');
+    <script type="module">
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA7mH3R1sVZAiNiWFoM9dr_kprTpE_QiSU",
+      authDomain: "paisapluse-b46a4.firebaseapp.com",
+      projectId: "paisapluse-b46a4",
+      storageBucket: "paisapluse-b46a4.firebasestorage.app",
+      messagingSenderId: "50936394874",
+      appId: "1:50936394874:web:37b3c638e6fc7e9472f7c3",
+      measurementId: "G-GMZ4RE0ZKT"
+    };
+    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    (async () => {
+      try {
+        const snap = await getDoc(doc(db, "settings", "site"));
+        if (snap.exists()) {
+          const rates = snap.data().calculator_rates || {};
+          if (rates.fd_rate) document.getElementById("fd-rate").value = rates.fd_rate;
+          if (rates.fd_years) document.getElementById("fd-years").value = rates.fd_years;
         }
+      } catch (e) {}
+    })();
+
+    window.calculateFD = function() {
+        const P = parseFloat(document.getElementById('fd-amount').value);
+        const r = parseFloat(document.getElementById('fd-rate').value) / 100;
+        const t = parseFloat(document.getElementById('fd-years').value);
+        const resultDiv = document.getElementById('fd-result');
+        if (isNaN(P) || isNaN(r) || isNaN(t) || P <= 0 || r <= 0 || t <= 0) {
+            alert("Kripya sahi values daalein!"); return;
+        }
+        const n = 4;
+        const maturity = P * Math.pow((1 + (r / n)), (n * t));
+        const interest = maturity - P;
+        const resultText = `Invested: ₹${P.toFixed(0)}\nInterest: ₹${interest.toFixed(0)}\nMaturity: ₹${maturity.toFixed(0)}`;
+
+        resultDiv.innerHTML = `<h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">FD Breakdown</h3>
+            <div class="space-y-2 mb-4">
+                <div class="flex justify-between"><span>Invested:</span> <span>₹${P.toFixed(0)}</span></div>
+                <div class="flex justify-between"><span>Interest Earned:</span> <span class="text-green-400">₹${interest.toFixed(0)}</span></div>
+                <div class="flex justify-between border-t border-gray-700 pt-2"><span>Maturity:</span> <span class="font-bold text-green-400 text-xl">₹${maturity.toFixed(0)}</span></div>
+            </div>
+            <button onclick="shareResult('FD Calculation', '${resultText}')" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg text-sm">Share on WhatsApp</button>`;
+        resultDiv.classList.remove('hidden');
+
+        if (window.trackToolUsage) window.trackToolUsage('fd');
+    };
     </script>
+    <script type="module" src="assets/common.js"></script>
 </body>
 </html>

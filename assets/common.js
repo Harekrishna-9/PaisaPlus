@@ -1,4 +1,4 @@
-// Paisa Plus Common JS - Transparent Logo, Year, Cookie Banner, Share
+// Paisa Plus Common JS - Navbar Logo Only (No Footer Logo), Year, Cookie Banner, Share
 document.addEventListener("DOMContentLoaded", () => {
     const yearEl = document.getElementById("year");
     if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -15,6 +15,12 @@ document.addEventListener("DOMContentLoaded", () => {
         document.head.appendChild(favicon);
     }
 
+    // Remove any existing footer logo (cleanup)
+    document.querySelectorAll('.footer-logo, footer img[data-logo="footer"]').forEach(el => {
+        const wrapper = el.closest('.footer-logo') || el.closest('a') || el;
+        wrapper.remove();
+    });
+
     // Navbar Logo (No white bg, text fallback if missing)
     document.querySelectorAll('nav a').forEach(link => {
         if (link.textContent.trim().includes('Paisa Plus')) {
@@ -28,19 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Footer Logo
-    document.querySelectorAll('footer').forEach(footer => {
-        if (!footer.querySelector('.footer-logo')) {
-            const logoDiv = document.createElement('div');
-            logoDiv.className = 'footer-logo mb-3 flex justify-center';
-            logoDiv.innerHTML = `<a href="${isSubFolder ? '../index.html' : 'index.html'}"><img data-logo="footer" src="${logoPath}" alt="Paisa Plus" class="h-10 w-auto object-contain"></a>`;
-            footer.prepend(logoDiv);
-            const img = logoDiv.querySelector('img');
-            img.onerror = () => logoDiv.remove();
-        }
-    });
-
-    // Homepage Hero Logo
+    // Homepage Hero Logo (only on homepage)
     if (!isSubFolder && (window.location.pathname.endsWith('/') || window.location.pathname.endsWith('index.html'))) {
         const hero = document.querySelector('main .text-center');
         if (hero && !hero.querySelector('.hero-logo')) {
@@ -83,7 +77,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             };
 
-            // Start flood-fill from all 4 corners
             pushIfWhite(0, 0);
             pushIfWhite(w - 1, 0);
             pushIfWhite(0, h - 1);
@@ -92,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
             while (queue.length) {
                 const [x, y] = queue.pop();
                 const idx = y * w + x;
-                data[idx * 4 + 3] = 0; // Make transparent
+                data[idx * 4 + 3] = 0;
                 if (x > 0) pushIfWhite(x - 1, y);
                 if (x < w - 1) pushIfWhite(x + 1, y);
                 if (y > 0) pushIfWhite(x, y - 1);
@@ -105,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 el.src = transparentUrl;
             });
         } catch (e) {
-            // Fallback to original PNG if canvas blocked
+            // Fallback
         }
     };
     rawImg.src = logoPath;

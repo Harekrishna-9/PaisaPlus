@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Generate 20 Paisa Plus Blog Files</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white p-8">
+<div class="max-w-xl mx-auto bg-gray-800 p-6 rounded-xl border border-gray-700">
+    <h1 class="text-2xl font-bold text-green-400 mb-4">Paisa Plus Blog File Generator</h1>
+    <p class="text-gray-300 text-sm mb-4">Click the button below to download all 20 separate SEO-ready blog HTML files. Upload them into the <code>blogs/</code> folder of your GitHub repo.</p>
+    <button onclick="downloadAll()" class="w-full bg-green-500 hover:bg-green-600 text-gray-900 font-bold py-3 rounded-lg">Download All 20 Blog Files</button>
+    <p id="status" class="mt-4 text-green-400 text-sm"></p>
+</div>
+
+<script>
+const posts = [
+  { title: "How to Choose the Best Home Loan in 2024?", desc: "CIBIL score, interest rates, hidden charges and fixed vs floating home loans explained.", body: "<h2>1. Check Your CIBIL Score</h2><p>A CIBIL score of 750+ helps you get lower home loan interest rates from SBI, HDFC, and ICICI.</p><h2>2. Compare Interest Rates</h2><p>Even a 0.5% difference saves lakhs over 20 years. Use our <a href='../emi-calculator.html'>EMI Calculator</a>.</p><h2>3. Hidden Charges</h2><p>Watch processing fees, legal charges, and valuation fees.</p><h2>Fixed vs Floating</h2><ul><li><strong>Fixed:</strong> Constant EMI.</li><li><strong>Floating:</strong> Changes with repo rate; best for long tenures.</li></ul>" },
+  { title: "SIP vs Lump Sum: Which is Better?", desc: "Compare monthly SIP investing vs one-time lump sum investment in mutual funds.", body: "<h2>SIP Investing</h2><p>A Systematic Investment Plan averages out purchase cost across market cycles via Rupee Cost Averaging.</p><h2>Lump Sum Investing</h2><p>Best when deploying surplus cash during undervalued markets.</p><h2>Verdict</h2><p>Salaried investors should prefer SIP for 10+ year goals. Use our <a href='../sip-calculator.html'>SIP Calculator</a>.</p>" },
+  { title: "What is GST? Complete Guide to CGST, SGST & IGST", desc: "Understand GST slabs 0%, 5%, 12%, 18%, 28% and intra-state vs inter-state tax split.", body: "<h2>GST Slabs</h2><ul><li>0%: Essentials</li><li>5%: Basic goods</li><li>12%: Processed foods</li><li>18%: IT & services</li><li>28%: Luxury & tobacco</li></ul><h2>CGST vs SGST vs IGST</h2><p>Intra-state splits equally into CGST + SGST. Inter-state uses IGST. Check <a href='../gst-calculator.html'>GST Calculator</a>.</p>" },
+  { title: "FD vs RD: Which Savings Instrument Should You Pick?", desc: "Fixed Deposit vs Recurring Deposit interest rates and suitability.", body: "<h2>FD Overview</h2><p>Lump sum deposit with guaranteed 6.5%-7.5% returns.</p><h2>RD Overview</h2><p>Monthly deposits ideal for salaried savers.</p><p>Calculate maturity with <a href='../fd-calculator.html'>FD Calculator</a>.</p>" },
+  { title: "How to Calculate EMI and Reduce Your Loan Burden", desc: "Learn the EMI formula and ways to lower monthly payments.", body: "<h2>EMI Formula</h2><p>EMI = P x R x (1+R)^N / [(1+R)^N-1].</p><h2>Tips to Reduce EMI</h2><ul><li>Higher down payment</li><li>750+ CIBIL score</li><li>Part prepayment</li></ul><p>Try <a href='../emi-calculator.html'>EMI Calculator</a>.</p>" },
+  { title: "Old vs New Income Tax Regime Comparison", desc: "Compare tax slabs and deductions under 80C vs New Regime.", body: "<h2>New Regime</h2><p>Lower slab rates, standard deduction ₹75,000, no 80C deductions.</p><h2>Old Regime</h2><p>Higher slabs but allows 80C, HRA, 80D and home loan interest deductions.</p>" },
+  { title: "7 Benefits of Starting SIP Early in Your 20s", desc: "Why compounding rewards young investors massively.", body: "<h2>Compounding Advantage</h2><p>Starting at 22 vs 32 can more than double your retirement corpus.</p><p>Use <a href='../sip-calculator.html'>SIP Calculator</a> to test.</p>" },
+  { title: "What is Rupee Cost Averaging in SIP?", desc: "How buying more units when markets fall reduces average cost.", body: "<h2>How It Works</h2><p>Fixed monthly investment buys more units at low NAV and fewer at high NAV, lowering break-even cost.</p>" },
+  { title: "How CIBIL Score Affects Your Loan EMI", desc: "How 750+ score saves lakhs in interest.", body: "<h2>CIBIL Impact</h2><p>Score 750+ gets best rates (~8.4%), while sub-650 gets expensive or rejected loans.</p>" },
+  { title: "Step-Up SIP vs Regular SIP", desc: "Increase SIP yearly with salary hikes to grow faster.", body: "<h2>Step-Up SIP</h2><p>Increasing SIP by 10% yearly can add 50%+ extra maturity corpus over 20 years.</p>" },
+  { title: "Cumulative vs Non-Cumulative FD", desc: "Reinvest interest vs monthly payout FDs.", body: "<h2>Cumulative FD</h2><p>Compounds quarterly; paid at maturity.</p><h2>Non-Cumulative FD</h2><p>Monthly/quarterly interest payouts for regular income.</p>" },
+  { title: "GST on Online Shopping & Services in India", desc: "GST on Swiggy, Zomato, Amazon, mobile bills.", body: "<h2>Common GST Rates</h2><ul><li>Food apps: 5%</li><li>Electronics: 18%</li><li>Mobile bills: 18%</li></ul>" },
+  { title: "Home Loan Prepayment: Pay or Invest?", desc: "Bonus dilemma: prepay loan or invest in mutual funds.", body: "<h2>Comparison</h2><p>Prepaying 8.5% loan gives tax-free 8.5% saving; equity SIP may yield 12% long-term.</p>" },
+  { title: "What is PPF and How to Calculate Returns?", desc: "15-year tax-free Public Provident Fund guide.", body: "<h2>PPF Rules</h2><p>₹500 to ₹1.5 lakh/year, EEE tax status, ~7.1% sovereign guaranteed interest.</p>" },
+  { title: "Emergency Fund: How Much to Save Before Loan?", desc: "Save 6-12 months expenses before taking EMI.", body: "<h2>Why It Matters</h2><p>Protects your EMI and CIBIL score during job loss or medical emergencies.</p>" },
+  { title: "Understanding Compound Interest & Rule of 72", desc: "How interest on interest grows wealth.", body: "<h2>Rule of 72</h2><p>Divide 72 by return rate to find years to double money. At 12%, money doubles in 6 years.</p>" },
+  { title: "Car Loan EMI: Tips to Get Lower Interest", desc: "5 tips to reduce car loan EMI.", body: "<h2>Tips</h2><ul><li>Pay 25% down payment</li><li>Keep tenure 3-5 years</li><li>Compare PSU bank vs dealer finance</li></ul>" },
+  { title: "Tax Benefits on Home Loan Under 24(b) & 80C", desc: "Save tax on home loan interest and principal.", body: "<h2>Section 24(b)</h2><p>Up to ₹2 lakh interest deduction in Old Regime.</p><h2>Section 80C</h2><p>Up to ₹1.5 lakh principal repayment deduction.</p>" },
+  { title: "Debt-to-Income Ratio & Loan Eligibility", desc: "How FOIR determines loan approval.", body: "<h2>FOIR Rule</h2><p>Banks cap total EMIs at 40%-50% of net monthly income.</p>" },
+  { title: "Beginner's Guide to Mutual Funds in India", desc: "Equity, Debt, Hybrid and Index funds explained.", body: "<h2>Types</h2><ul><li>Large Cap: Stable 10-12%</li><li>Mid/Small Cap: High growth, high risk</li><li>Index Funds: Low cost Nifty 50</li><li>Debt Funds: Stable 6-7%</li></ul>" }
+];
+
+function makeHtml(i, post) {
+  const num = i + 1;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${post.title} | Paisa Plus</title>
+<meta name="description" content="${post.desc}">
+<link rel="canonical" href="https://paisaplus.in/blogs/post-${num}.html">
+<script src="https://cdn.tailwindcss.com"><\/script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="bg-gray-900 text-white antialiased min-h-screen flex flex-col">
+<nav class="bg-gray-800 border-b border-gray-700 p-4">
+  <div class="max-w-6xl mx-auto flex justify-between items-center">
+    <a href="../index.html" class="text-2xl font-bold text-green-400">Paisa Plus</a>
+    <div class="flex gap-3 text-sm">
+      <a href="../emi-calculator.html">EMI</a><a href="../sip-calculator.html">SIP</a><a href="../gst-calculator.html">GST</a><a href="../fd-calculator.html">FD</a><a href="../blog.html">Blog</a>
+    </div>
+  </div>
+</nav>
+<main class="flex-grow max-w-3xl mx-auto w-full p-4 md:p-8">
+  <div class="bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-700 shadow-xl">
+    <a href="../blog.html" class="text-gray-400 hover:text-white text-sm">&larr; Back to All Blogs</a>
+    <h1 class="text-3xl font-bold mt-4 mb-2 text-white">${num}. ${post.title}</h1>
+    <p class="text-gray-500 text-sm mb-6 border-b border-gray-700 pb-4">By Paisa Plus Editorial Team</p>
+    <div class="seo-content">${post.body}</div>
+  </div>
+</main>
+<footer class="bg-gray-800 text-center p-6 border-t border-gray-700 text-gray-500 text-sm mt-auto">
+  &copy; <span id="year"></span> Paisa Plus | <a href="../privacy-policy.html">Privacy</a> | <a href="../disclaimer.html">Disclaimer</a>
+</footer>
+<script src="../assets/common.js"><\/script>
+</body>
+</html>`;
+}
+
+function downloadAll() {
+  posts.forEach((post, i) => {
+    setTimeout(() => {
+      const blob = new Blob([makeHtml(i, post)], { type: "text/html" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `post-${i + 1}.html`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }, i * 200);
+  });
+  document.getElementById("status").textContent = "Downloading 20 files... Check your Downloads folder!";
+}
+<\/script>
+</body>
+</html>

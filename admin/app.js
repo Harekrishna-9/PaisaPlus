@@ -3,7 +3,10 @@ import {
   getAuth,
   signInWithEmailAndPassword,
   signOut,
-  onAuthStateChanged
+  onAuthStateChanged,
+  updatePassword,
+  EmailAuthProvider,
+  reauthenticateWithCredential
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
   getFirestore,
@@ -14,7 +17,8 @@ import {
   updateDoc,
   deleteDoc,
   getDoc,
-  setDoc
+  setDoc,
+  deleteField
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -31,40 +35,54 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-// ================= STATE =================
 let blogs = [];
 let messages = [];
-let settings = { site_title: "Paisa Plus", contact_email: "", adsense_code: "" };
-let activeSection = "overview";
+let settings = {
+  site_title: "Paisa Plus",
+  contact_email: "",
+  adsense_code: "",
+  adsense_enabled: true,
+  announcement: "",
+  announcement_enabled: false,
+  maintenance_mode: false,
+  maintenance_message: "We are performing scheduled maintenance. Please check back soon.",
+  calculator_rates: {
+    emi_rate: 8.5, emi_years: 20,
+    sip_rate: 12, sip_years: 10,
+    fd_rate: 7.1, fd_years: 5
+  },
+  affiliates: {
+    emi: { enabled: false, title: "", text: "", imageUrl: "", url: "", btnText: "Apply Now" },
+    sip: { enabled: false, title: "", text: "", imageUrl: "", url: "", btnText: "Start SIP" },
+    gst: { enabled: false, title: "", text: "", imageUrl: "", url: "", btnText: "Learn More" },
+    fd: { enabled: false, title: "", text: "", imageUrl: "", url: "", btnText: "View Offers" }
+  }
+};
+let stats = { emi: 0, sip: 0, gst: 0, fd: 0, total: 0 };
+let logs = [];
 let confirmCallback = null;
 
-// ================= HELPERS =================
 const $ = (id) => document.getElementById(id);
 
 function escapeHtml(str) {
   return String(str || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
-
+function slugify(text) {
+  return String(text || "").toLowerCase().trim()
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
 function formatDate(iso) {
   if (!iso) return "—";
   const d = new Date(iso);
-  if (isNaN(d)) return "—";
-  return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+  return isNaN(d) ? "—" : d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
 }
-
 function formatDateTime(iso) {
   if (!iso) return "";
   const d = new Date(iso);
-  if (isNaN(d)) return "";
-  return d.toLocaleString("en-IN", {
-    day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
-  });
+  return isNaN(d) ? "" : d.toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
-
 function showToast(message, type = "success") {
   const container = $("toast-container");
   const toast = document.createElement("div");
@@ -72,25 +90,21 @@ function showToast(message, type = "success") {
   toast.innerHTML = `<span>${escapeHtml(message)}</span><button class="opacity-70 hover:opacity-100">&times;</button>`;
   toast.querySelector("button").addEventListener("click", () => toast.remove());
   container.appendChild(toast);
-  setTimeout(() => toast.remove(), 4000);
+  setTimeout(() => toast.remove(), 4200);
 }
-
-function openConfirm(title, text, onConfirm) {
+function openConfirm(title, text, onConfirm, btnLabel = "Confirm") {
   $("confirm-title").textContent = title;
   $("confirm-text").textContent = text;
+  $("confirm-ok").textContent = btnLabel;
   confirmCallback = onConfirm;
   const modal = $("confirm-modal");
-  modal.classList.remove("hidden");
-  modal.classList.add("flex");
+  modal.classList.remove("hidden"); modal.classList.add("flex");
 }
-
 function closeConfirm() {
   const modal = $("confirm-modal");
-  modal.classList.add("hidden");
-  modal.classList.remove("flex");
+  modal.classList.add("hidden"); modal.classList.remove("flex");
   confirmCallback = null;
 }
-
 $("confirm-cancel").addEventListener("click", closeConfirm);
 $("confirm-backdrop").addEventListener("click", closeConfirm);
 $("confirm-ok").addEventListener("click", async () => {
@@ -98,6 +112,18 @@ $("confirm-ok").addEventListener("click", async () => {
   closeConfirm();
   if (cb) await cb();
 });
+
+// ================= AUDIT LOG HELPER =================
+async function logAction(action, details) {
+  try {
+    await addDoc(collection(db, "logs"), {
+      action,
+      details,
+      by: auth.currentUser?.email || "admin",
+      createdAt: new Date().toISOString()
+    });
+  } catch (e) {}
+}
 
 // ================= AUTH =================
 $("toggle-pass").addEventListener("click", () => {
@@ -112,21 +138,17 @@ $("login-form").addEventListener("submit", async (e) => {
   const email = $("admin-email").value.trim();
   const password = $("admin-pass").value;
   const errBox = $("login-error");
-  const btnText = $("login-btn-text");
-  const spinner = $("login-spinner");
-
+  $("login-btn-text").textContent = "Signing in...";
+  $("login-spinner").classList.remove("hidden");
   errBox.classList.add("hidden");
-  btnText.textContent = "Signing in...";
-  spinner.classList.remove("hidden");
-
   try {
     await signInWithEmailAndPassword(auth, email, password);
   } catch (err) {
-    errBox.textContent = err.message || "Login failed. Check your email/password.";
+    errBox.textContent = err.message || "Login failed";
     errBox.classList.remove("hidden");
   } finally {
-    btnText.textContent = "Sign In to Console";
-    spinner.classList.add("hidden");
+    $("login-btn-text").textContent = "Sign In to Console";
+    $("login-spinner").classList.add("hidden");
   }
 });
 
@@ -146,15 +168,15 @@ onAuthStateChanged(auth, async (user) => {
 
 // ================= NAVIGATION =================
 const sectionMeta = {
-  overview: { title: "Overview", subtitle: "Real-time metrics from Firebase Firestore" },
-  blogs: { title: "Blogs Manager", subtitle: "Create, edit and delete dynamic SEO articles" },
-  messages: { title: "Inbox Messages", subtitle: "Messages submitted from the public Contact page" },
-  settings: { title: "Site & AdSense", subtitle: "Global website configuration" }
+  overview: { title: "Overview & Stats", subtitle: "Real-time metrics, tool usage & audit trail" },
+  blogs: { title: "Blogs Manager", subtitle: "Draft, schedule, publish & manage SEO articles" },
+  messages: { title: "Inbox Messages", subtitle: "Read/unread, star, search and export inquiries" },
+  rates: { title: "Rates & Affiliate Banners", subtitle: "Dynamic calculator defaults and monetization banners" },
+  settings: { title: "Site, Security & Backup", subtitle: "AdSense, ticker, maintenance, password & backups" }
 };
 
 function switchSection(name) {
-  activeSection = name;
-  ["overview", "blogs", "messages", "settings"].forEach(sec => {
+  ["overview", "blogs", "messages", "rates", "settings"].forEach(sec => {
     $(`section-${sec}`).classList.toggle("hidden", sec !== name);
   });
   document.querySelectorAll(".nav-btn").forEach(btn => {
@@ -164,36 +186,28 @@ function switchSection(name) {
   $("page-subtitle").textContent = sectionMeta[name]?.subtitle || "";
   closeSidebarMobile();
 }
+document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => switchSection(btn.dataset.section)));
+document.querySelectorAll("[data-goto]").forEach(btn => btn.addEventListener("click", () => switchSection(btn.dataset.goto)));
 
-document.querySelectorAll(".nav-btn").forEach(btn => {
-  btn.addEventListener("click", () => switchSection(btn.dataset.section));
-});
-
-document.querySelectorAll("[data-goto]").forEach(btn => {
-  btn.addEventListener("click", () => switchSection(btn.dataset.goto));
-});
-
-// Mobile sidebar
 function openSidebarMobile() {
   $("sidebar").classList.remove("-translate-x-full");
   $("sidebar-overlay").classList.remove("hidden");
 }
 function closeSidebarMobile() {
-  if (window.innerWidth < 1024) {
-    $("sidebar").classList.add("-translate-x-full");
-  }
+  if (window.innerWidth < 1024) $("sidebar").classList.add("-translate-x-full");
   $("sidebar-overlay").classList.add("hidden");
 }
 $("open-sidebar").addEventListener("click", openSidebarMobile);
 $("close-sidebar").addEventListener("click", closeSidebarMobile);
 $("sidebar-overlay").addEventListener("click", closeSidebarMobile);
 
-// ================= DATA LOADING =================
+// ================= LOAD DATA =================
 async function loadAllData() {
-  await Promise.all([loadBlogs(), loadMessages(), loadSettings()]);
+  await Promise.all([loadBlogs(), loadMessages(), loadSettings(), loadStats(), loadLogs()]);
   renderOverview();
   renderBlogsTable();
   renderMessagesList();
+  populateRatesAndAffiliatesForm();
 }
 
 $("refresh-btn").addEventListener("click", async () => {
@@ -204,82 +218,137 @@ $("refresh-btn").addEventListener("click", async () => {
 async function loadBlogs() {
   try {
     const snap = await getDocs(collection(db, "blogs"));
-    blogs = snap.docs
-      .map(d => ({ id: d.id, ...d.data() }))
+    blogs = snap.docs.map(d => ({ id: d.id, views: 0, ...d.data() }))
       .sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
-  } catch (e) {
-    showToast("Failed to load blogs: " + e.message, "error");
-  }
+  } catch (e) { showToast("Blogs load error: " + e.message, "error"); }
 }
 
 async function loadMessages() {
   try {
     const snap = await getDocs(collection(db, "messages"));
-    messages = snap.docs
-      .map(d => ({ id: d.id, ...d.data() }))
+    messages = snap.docs.map(d => ({ id: d.id, read: false, starred: false, ...d.data() }))
       .sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
-  } catch (e) {
-    showToast("Failed to load messages: " + e.message, "error");
-  }
+  } catch (e) { showToast("Messages load error: " + e.message, "error"); }
 }
 
 async function loadSettings() {
   try {
     const snap = await getDoc(doc(db, "settings", "site"));
     if (snap.exists()) {
-      settings = { ...settings, ...snap.data() };
+      const d = snap.data();
+      settings = {
+        ...settings,
+        ...d,
+        calculator_rates: { ...settings.calculator_rates, ...(d.calculator_rates || {}) },
+        affiliates: {
+          emi: { ...settings.affiliates.emi, ...(d.affiliates?.emi || {}) },
+          sip: { ...settings.affiliates.sip, ...(d.affiliates?.sip || {}) },
+          gst: { ...settings.affiliates.gst, ...(d.affiliates?.gst || {}) },
+          fd:  { ...settings.affiliates.fd,  ...(d.affiliates?.fd  || {}) }
+        }
+      };
     }
     $("set-title").value = settings.site_title || "Paisa Plus";
     $("set-email").value = settings.contact_email || "";
     $("set-adsense").value = settings.adsense_code || "";
+    $("set-adsense-enabled").checked = settings.adsense_enabled !== false;
+    $("set-announcement").value = settings.announcement || "";
+    $("set-announcement-enabled").checked = Boolean(settings.announcement_enabled);
+    $("set-maintenance").checked = Boolean(settings.maintenance_mode);
+    $("set-maintenance-msg").value = settings.maintenance_message || "";
   } catch (e) {}
 }
 
-// ================= OVERVIEW RENDER =================
+async function loadStats() {
+  try {
+    const snap = await getDoc(doc(db, "stats", "tools"));
+    if (snap.exists()) {
+      const d = snap.data();
+      stats = { emi: d.emi || 0, sip: d.sip || 0, gst: d.gst || 0, fd: d.fd || 0, total: d.total || 0 };
+    }
+  } catch (e) {}
+}
+
+async function loadLogs() {
+  try {
+    const snap = await getDocs(collection(db, "logs"));
+    logs = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""))
+      .slice(0, 30);
+  } catch (e) {}
+}
+
+// ================= OVERVIEW =================
 function renderOverview() {
   $("stat-blogs").textContent = blogs.length;
-  $("stat-messages").textContent = messages.length;
+  const pubCount = blogs.filter(b => (b.status || "published") === "published").length;
+  const draftCount = blogs.filter(b => b.status === "draft").length;
+  const schedCount = blogs.filter(b => b.status === "scheduled").length;
+  $("stat-blogs-sub").textContent = `Published: ${pubCount} | Drafts: ${draftCount} | Scheduled: ${schedCount}`;
   $("nav-blog-count").textContent = blogs.length;
-  $("nav-msg-count").textContent = messages.length;
 
-  const categories = new Set(blogs.map(b => (b.category || "Finance").trim()));
-  $("stat-categories").textContent = categories.size;
+  $("stat-messages").textContent = messages.length;
+  const unread = messages.filter(m => !m.read).length;
+  $("stat-messages-sub").textContent = `Unread: ${unread}`;
+  $("nav-msg-count").textContent = unread || messages.length;
 
-  const hasAdsense = Boolean(settings.adsense_code && settings.adsense_code.trim());
-  $("stat-adsense").textContent = hasAdsense ? "Active" : "Not Set";
+  $("stat-tool-total").textContent = stats.total;
+  $("stat-site-status").textContent = settings.maintenance_mode ? "Maintenance" : "Live";
+  $("stat-adsense-sub").textContent = (settings.adsense_code && settings.adsense_enabled) ? "AdSense: Active" : "AdSense: Not Set";
+
+  // Tool usage bars
+  const maxVal = Math.max(stats.emi, stats.sip, stats.gst, stats.fd, 1);
+  const tools = [
+    { key: "emi", label: "EMI Calculator", color: "bg-red-500", val: stats.emi },
+    { key: "sip", label: "SIP Calculator", color: "bg-purple-500", val: stats.sip },
+    { key: "gst", label: "GST Calculator", color: "bg-blue-500", val: stats.gst },
+    { key: "fd", label: "FD Calculator", color: "bg-yellow-500", val: stats.fd }
+  ];
+  $("tool-usage-bars").innerHTML = tools.map(t => `
+    <div>
+      <div class="flex justify-between text-xs mb-1">
+        <span class="text-slate-300 font-semibold">${t.label}</span>
+        <span class="text-slate-400">${t.val} uses</span>
+      </div>
+      <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+        <div class="${t.color} h-full rounded-full" style="width:${Math.round((t.val / maxVal) * 100)}%"></div>
+      </div>
+    </div>
+  `).join("");
+
+  // Top viewed blogs
+  const topBlogs = [...blogs].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 5);
+  $("top-viewed-blogs").innerHTML = topBlogs.length
+    ? topBlogs.map(b => `
+      <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/70 border border-slate-800">
+        <span class="text-sm text-slate-200 truncate pr-2">${escapeHtml(b.title)}</span>
+        <span class="text-xs font-bold text-emerald-400 shrink-0">${b.views || 0} views</span>
+      </div>`).join("")
+    : `<p class="text-slate-500 text-sm">No blog views recorded yet.</p>`;
 
   // Recent Blogs
-  const rb = $("overview-recent-blogs");
-  if (!blogs.length) {
-    rb.innerHTML = `<p class="text-slate-500 text-sm">No blogs yet. Import the 20 default blogs above.</p>`;
-  } else {
-    rb.innerHTML = blogs.slice(0, 5).map(b => `
+  $("overview-recent-blogs").innerHTML = blogs.length
+    ? blogs.slice(0, 5).map(b => `
       <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-900/70 border border-slate-800">
         <div class="min-w-0">
           <p class="text-sm font-semibold text-slate-100 truncate">${escapeHtml(b.title)}</p>
-          <span class="text-[11px] text-emerald-400">${escapeHtml(b.category || "Finance")}</span>
+          <span class="text-[11px] text-emerald-400">${escapeHtml(b.category || "Finance")} • ${b.status || "published"}</span>
         </div>
         <span class="text-[11px] text-slate-500 shrink-0">${formatDate(b.createdAt)}</span>
-      </div>
-    `).join("");
-  }
+      </div>`).join("")
+    : `<p class="text-slate-500 text-sm">No blogs yet.</p>`;
 
-  // Recent Messages
-  const rm = $("overview-recent-messages");
-  if (!messages.length) {
-    rm.innerHTML = `<p class="text-slate-500 text-sm">No contact messages received yet.</p>`;
-  } else {
-    rm.innerHTML = messages.slice(0, 5).map(m => `
-      <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800">
-        <div class="flex justify-between items-center">
-          <p class="text-sm font-semibold text-slate-100">${escapeHtml(m.name)}</p>
-          <span class="text-[11px] text-slate-500">${formatDate(m.createdAt)}</span>
+  // Audit Logs
+  $("overview-audit-logs").innerHTML = logs.length
+    ? logs.slice(0, 8).map(l => `
+      <div class="p-2.5 rounded-lg bg-slate-900/70 border border-slate-800 flex justify-between gap-2">
+        <div>
+          <span class="font-bold text-emerald-400">${escapeHtml(l.action)}</span>
+          <p class="text-slate-300">${escapeHtml(l.details)}</p>
         </div>
-        <p class="text-xs text-amber-300/90">${escapeHtml(m.email)}</p>
-        <p class="text-xs text-slate-400 mt-1 line-clamp-2">${escapeHtml(m.message)}</p>
-      </div>
-    `).join("");
-  }
+        <span class="text-slate-500 shrink-0">${formatDateTime(l.createdAt)}</span>
+      </div>`).join("")
+    : `<p class="text-slate-500">No admin actions logged yet.</p>`;
 }
 
 // ================= BLOGS MANAGER =================
@@ -292,55 +361,80 @@ function populateCategoryFilter() {
   if ([...select.options].some(o => o.value === current)) select.value = current;
 }
 
+function getEffectiveStatus(b) {
+  const st = b.status || "published";
+  if (st === "scheduled" && b.publishAt) {
+    return new Date(b.publishAt) <= new Date() ? "published" : "scheduled";
+  }
+  return st;
+}
+
 function renderBlogsTable() {
   populateCategoryFilter();
   const q = ($("blog-search").value || "").toLowerCase().trim();
   const cat = $("blog-category-filter").value || "ALL";
+  const stFilter = $("blog-status-filter").value || "ALL";
 
   const filtered = blogs.filter(b => {
+    const eff = getEffectiveStatus(b);
     const matchCat = cat === "ALL" || (b.category || "Finance").trim() === cat;
+    const matchSt = stFilter === "ALL" || eff === stFilter;
     const matchText = !q ||
       (b.title || "").toLowerCase().includes(q) ||
-      (b.description || "").toLowerCase().includes(q) ||
-      (b.category || "").toLowerCase().includes(q);
-    return matchCat && matchText;
+      (b.slug || "").toLowerCase().includes(q) ||
+      (b.description || "").toLowerCase().includes(q);
+    return matchCat && matchSt && matchText;
   });
 
   const tbody = $("blog-table-body");
   if (!filtered.length) {
-    tbody.innerHTML = `<tr><td colspan="4" class="px-5 py-8 text-center text-slate-400 text-sm">No blogs match your filter.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5" class="px-5 py-8 text-center text-slate-400 text-sm">No blogs match your filter.</td></tr>`;
     return;
   }
 
-  tbody.innerHTML = filtered.map(b => `
-    <tr class="hover:bg-slate-800/40 transition">
-      <td class="px-5 py-4">
-        <p class="font-semibold text-slate-100">${escapeHtml(b.title)}</p>
-        <p class="text-xs text-slate-500 truncate max-w-md">${escapeHtml(b.description || "")}</p>
-      </td>
-      <td class="px-5 py-4">
-        <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
-          ${escapeHtml(b.category || "Finance")}
-        </span>
-      </td>
-      <td class="px-5 py-4 text-xs text-slate-400 whitespace-nowrap">${formatDate(b.createdAt)}</td>
-      <td class="px-5 py-4 text-right whitespace-nowrap space-x-2">
-        <button data-edit="${b.id}" class="px-3 py-1.5 rounded-lg bg-blue-500/15 text-blue-300 hover:bg-blue-500/25 text-xs font-semibold">Edit</button>
-        <button data-del="${b.id}" class="px-3 py-1.5 rounded-lg bg-red-500/15 text-red-300 hover:bg-red-500/25 text-xs font-semibold">Delete</button>
-      </td>
-    </tr>
-  `).join("");
+  const badgeClass = {
+    published: "bg-emerald-500/15 text-emerald-300 border-emerald-500/25",
+    draft: "bg-slate-700/40 text-slate-300 border-slate-600/40",
+    scheduled: "bg-amber-500/15 text-amber-300 border-amber-500/25"
+  };
 
-  tbody.querySelectorAll("[data-edit]").forEach(btn =>
-    btn.addEventListener("click", () => openBlogModal(btn.dataset.edit))
-  );
-  tbody.querySelectorAll("[data-del]").forEach(btn =>
-    btn.addEventListener("click", () => askDeleteBlog(btn.dataset.del))
-  );
+  tbody.innerHTML = filtered.map(b => {
+    const eff = getEffectiveStatus(b);
+    const thumb = b.imageUrl
+      ? `<img src="${escapeHtml(b.imageUrl)}" alt="" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-slate-700">`
+      : `<div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-xs text-slate-500 shrink-0">P+</div>`;
+    return `
+      <tr class="hover:bg-slate-800/40 transition">
+        <td class="px-5 py-4">
+          <div class="flex items-center gap-3">
+            ${thumb}
+            <div class="min-w-0">
+              <p class="font-semibold text-slate-100 truncate max-w-sm">${escapeHtml(b.title)}</p>
+              <p class="text-xs text-slate-500 truncate max-w-sm">${escapeHtml(b.slug || slugify(b.title))}</p>
+            </div>
+          </div>
+        </td>
+        <td class="px-5 py-4">
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold border ${badgeClass[eff] || badgeClass.published}">${eff}</span>
+        </td>
+        <td class="px-5 py-4">
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-500/15 text-blue-300 border border-blue-500/25">${escapeHtml(b.category || "Finance")}</span>
+        </td>
+        <td class="px-5 py-4 text-xs text-slate-300 font-bold">${b.views || 0}</td>
+        <td class="px-5 py-4 text-right whitespace-nowrap space-x-2">
+          <button data-edit="${b.id}" class="px-3 py-1.5 rounded-lg bg-blue-500/15 text-blue-300 hover:bg-blue-500/25 text-xs font-semibold">Edit</button>
+          <button data-del="${b.id}" class="px-3 py-1.5 rounded-lg bg-red-500/15 text-red-300 hover:bg-red-500/25 text-xs font-semibold">Delete</button>
+        </td>
+      </tr>`;
+  }).join("");
+
+  tbody.querySelectorAll("[data-edit]").forEach(btn => btn.addEventListener("click", () => openBlogModal(btn.dataset.edit)));
+  tbody.querySelectorAll("[data-del]").forEach(btn => btn.addEventListener("click", () => askDeleteBlog(btn.dataset.del)));
 }
 
 $("blog-search").addEventListener("input", renderBlogsTable);
 $("blog-category-filter").addEventListener("change", renderBlogsTable);
+$("blog-status-filter").addEventListener("change", renderBlogsTable);
 
 // ================= BLOG MODAL =================
 function openBlogModal(id = null) {
@@ -351,27 +445,31 @@ function openBlogModal(id = null) {
     $("modal-heading").textContent = "Edit Blog Post";
     $("blog-id").value = post.id;
     $("blog-title").value = post.title || "";
+    $("blog-slug").value = post.slug || slugify(post.title);
     $("blog-category").value = post.category || "Finance";
+    $("blog-status").value = post.status || "published";
+    $("blog-publish-at").value = post.publishAt || "";
+    $("blog-image").value = post.imageUrl || "";
     $("blog-desc").value = post.description || "";
     $("blog-content").value = post.content || "";
   } else {
     $("modal-heading").textContent = "Add New Blog";
     $("blog-id").value = "";
     $("blog-title").value = "";
+    $("blog-slug").value = "";
     $("blog-category").value = "Finance";
+    $("blog-status").value = "published";
+    $("blog-publish-at").value = "";
+    $("blog-image").value = "";
     $("blog-desc").value = "";
     $("blog-content").value = "";
   }
-  modal.classList.remove("hidden");
-  modal.classList.add("flex");
+  modal.classList.remove("hidden"); modal.classList.add("flex");
 }
-
 function closeBlogModal() {
   const modal = $("blog-modal");
-  modal.classList.add("hidden");
-  modal.classList.remove("flex");
+  modal.classList.add("hidden"); modal.classList.remove("flex");
 }
-
 $("top-new-blog-btn").addEventListener("click", () => openBlogModal());
 $("blogs-add-btn").addEventListener("click", () => openBlogModal());
 $("close-blog-modal").addEventListener("click", closeBlogModal);
@@ -382,142 +480,305 @@ $("blog-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const id = $("blog-id").value;
   const title = $("blog-title").value.trim();
+  const slug = ($("blog-slug").value.trim() || slugify(title));
   const category = $("blog-category").value.trim() || "Finance";
+  const status = $("blog-status").value;
+  const publishAt = $("blog-publish-at").value;
+  const imageUrl = $("blog-image").value.trim();
   const description = $("blog-desc").value.trim();
   const content = $("blog-content").value.trim();
 
-  if (!title || !content) {
-    showToast("Title and Content are required", "error");
-    return;
-  }
+  if (!title || !content) { showToast("Title and Content are required", "error"); return; }
 
   const btn = $("save-blog-btn");
-  btn.disabled = true;
-  btn.textContent = "Saving...";
+  btn.disabled = true; btn.textContent = "Saving...";
 
   const payload = {
-    title,
-    category,
-    description,
-    content,
+    title, slug, category, status, publishAt, imageUrl, description, content,
     updatedAt: new Date().toISOString()
   };
 
   try {
     if (id) {
       await updateDoc(doc(db, "blogs", id), payload);
-      showToast("Blog updated successfully!");
+      await logAction("UPDATE_BLOG", `Updated blog: ${title}`);
+      showToast("Blog updated!");
     } else {
       payload.createdAt = new Date().toISOString();
+      payload.views = 0;
       await addDoc(collection(db, "blogs"), payload);
-      showToast("New blog published!");
+      await logAction("CREATE_BLOG", `Created blog (${status}): ${title}`);
+      showToast("New blog created!");
     }
     closeBlogModal();
-    await loadBlogs();
-    renderOverview();
-    renderBlogsTable();
+    await Promise.all([loadBlogs(), loadLogs()]);
+    renderOverview(); renderBlogsTable();
   } catch (err) {
     showToast("Save failed: " + err.message, "error");
   } finally {
-    btn.disabled = false;
-    btn.textContent = "Save & Publish";
+    btn.disabled = false; btn.textContent = "Save Blog";
   }
 });
 
 function askDeleteBlog(id) {
   const post = blogs.find(b => b.id === id);
-  openConfirm(
-    "Delete Blog Post?",
-    `"${post?.title || "This blog"}" will be permanently removed from Firestore.`,
-    async () => {
-      try {
-        await deleteDoc(doc(db, "blogs", id));
-        showToast("Blog deleted");
-        await loadBlogs();
-        renderOverview();
-        renderBlogsTable();
-      } catch (e) {
-        showToast("Delete failed: " + e.message, "error");
-      }
-    }
-  );
+  openConfirm("Delete Blog Post?", `"${post?.title || "This blog"}" will be permanently removed.`, async () => {
+    try {
+      await deleteDoc(doc(db, "blogs", id));
+      await logAction("DELETE_BLOG", `Deleted blog: ${post?.title || id}`);
+      showToast("Blog deleted");
+      await Promise.all([loadBlogs(), loadLogs()]);
+      renderOverview(); renderBlogsTable();
+    } catch (e) { showToast("Delete failed: " + e.message, "error"); }
+  }, "Delete");
 }
 
 // ================= MESSAGES INBOX =================
 function renderMessagesList() {
   const q = ($("msg-search").value || "").toLowerCase().trim();
+  const filter = $("msg-filter").value || "ALL";
   const list = $("messages-list");
 
-  const filtered = messages.filter(m =>
-    !q ||
-    (m.name || "").toLowerCase().includes(q) ||
-    (m.email || "").toLowerCase().includes(q) ||
-    (m.message || "").toLowerCase().includes(q)
-  );
+  const filtered = messages.filter(m => {
+    const matchQ = !q || (m.name || "").toLowerCase().includes(q) ||
+      (m.email || "").toLowerCase().includes(q) || (m.message || "").toLowerCase().includes(q);
+    const matchF = filter === "ALL" || (filter === "unread" && !m.read) || (filter === "starred" && m.starred);
+    return matchQ && matchF;
+  });
 
   if (!filtered.length) {
-    list.innerHTML = `
-      <div class="glass-panel p-10 rounded-2xl text-center text-slate-400 text-sm">
-        ${messages.length ? "No messages match your search." : "Inbox is empty. Messages sent from contact.html will appear here."}
-      </div>
-    `;
+    list.innerHTML = `<div class="glass-panel p-10 rounded-2xl text-center text-slate-400 text-sm">${messages.length ? "No messages match your filter." : "Inbox is empty."}</div>`;
     return;
   }
 
   list.innerHTML = filtered.map(m => `
-    <div class="glass-panel p-5 rounded-2xl flex flex-col md:flex-row md:items-start justify-between gap-4">
+    <div class="glass-panel p-5 rounded-2xl flex flex-col md:flex-row md:items-start justify-between gap-4 ${m.read ? "opacity-90" : "border-amber-500/40"}">
       <div class="space-y-1.5 min-w-0">
         <div class="flex flex-wrap items-center gap-2">
+          <button data-star="${m.id}" class="text-lg leading-none ${m.starred ? "text-amber-400" : "text-slate-600 hover:text-amber-300"}">${m.starred ? "★" : "☆"}</button>
           <h4 class="font-bold text-white">${escapeHtml(m.name)}</h4>
+          ${!m.read ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">UNREAD</span>` : ""}
           <span class="text-xs text-amber-300">&lt;${escapeHtml(m.email)}&gt;</span>
           <span class="text-xs text-slate-500">&bull; ${formatDateTime(m.createdAt)}</span>
         </div>
         <p class="text-sm text-slate-300 whitespace-pre-line pt-1">${escapeHtml(m.message)}</p>
       </div>
       <div class="flex md:flex-col gap-2 shrink-0">
-        <a href="mailto:${escapeHtml(m.email)}?subject=Re:%20Paisa%20Plus%20Inquiry"
-          class="px-3.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 text-xs font-semibold text-center">
-          Reply Mail
-        </a>
-        <button data-msgdel="${m.id}" class="px-3.5 py-1.5 rounded-lg bg-red-500/15 text-red-300 hover:bg-red-500/25 text-xs font-semibold">
-          Delete
-        </button>
+        <button data-toggle-read="${m.id}" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">${m.read ? "Mark Unread" : "Mark Read"}</button>
+        <a href="mailto:${escapeHtml(m.email)}?subject=Re:%20Paisa%20Plus%20Inquiry" class="px-3.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 text-xs font-semibold text-center">Reply Mail</a>
+        <button data-msgdel="${m.id}" class="px-3.5 py-1.5 rounded-lg bg-red-500/15 text-red-300 hover:bg-red-500/25 text-xs font-semibold">Delete</button>
       </div>
     </div>
   `).join("");
 
-  list.querySelectorAll("[data-msgdel]").forEach(btn =>
-    btn.addEventListener("click", () => {
-      openConfirm("Delete Message?", "This contact inquiry will be permanently deleted.", async () => {
-        try {
-          await deleteDoc(doc(db, "messages", btn.dataset.msgdel));
-          showToast("Message deleted");
-          await loadMessages();
-          renderOverview();
-          renderMessagesList();
-        } catch (e) {
-          showToast("Delete failed: " + e.message, "error");
-        }
-      });
-    })
-  );
+  list.querySelectorAll("[data-star]").forEach(btn => btn.addEventListener("click", async () => {
+    const m = messages.find(x => x.id === btn.dataset.star);
+    if (!m) return;
+    await updateDoc(doc(db, "messages", m.id), { starred: !m.starred });
+    await loadMessages(); renderOverview(); renderMessagesList();
+  }));
+
+  list.querySelectorAll("[data-toggle-read]").forEach(btn => btn.addEventListener("click", async () => {
+    const m = messages.find(x => x.id === btn.dataset.toggleRead);
+    if (!m) return;
+    await updateDoc(doc(db, "messages", m.id), { read: !m.read });
+    await loadMessages(); renderOverview(); renderMessagesList();
+  }));
+
+  list.querySelectorAll("[data-msgdel]").forEach(btn => btn.addEventListener("click", () => {
+    openConfirm("Delete Message?", "This inquiry will be permanently deleted.", async () => {
+      try {
+        await deleteDoc(doc(db, "messages", btn.dataset.msgdel));
+        await logAction("DELETE_MESSAGE", `Deleted message ${btn.dataset.msgdel}`);
+        showToast("Message deleted");
+        await Promise.all([loadMessages(), loadLogs()]);
+        renderOverview(); renderMessagesList();
+      } catch (e) { showToast("Delete failed: " + e.message, "error"); }
+    }, "Delete");
+  }));
 }
 
 $("msg-search").addEventListener("input", renderMessagesList);
+$("msg-filter").addEventListener("change", renderMessagesList);
 
-// ================= SETTINGS =================
-$("save-settings-btn").addEventListener("click", async () => {
-  const site_title = $("set-title").value.trim();
-  const contact_email = $("set-email").value.trim();
-  const adsense_code = $("set-adsense").value.trim();
+$("export-csv-btn").addEventListener("click", () => {
+  if (!messages.length) { showToast("No messages to export", "error"); return; }
+  const rows = [["Name", "Email", "Message", "Read", "Starred", "Date"]];
+  messages.forEach(m => {
+    rows.push([
+      m.name || "", m.email || "", (m.message || "").replace(/"/g, '""'),
+      m.read ? "Yes" : "No", m.starred ? "Yes" : "No", m.createdAt || ""
+    ]);
+  });
+  const csv = "\uFEFF" + rows.map(r => r.map(c => `"${c}"`).join(",")).join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `paisaplus-messages-${Date.now()}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast("Messages CSV exported!");
+});
+
+// ================= RATES & AFFILIATES =================
+function populateRatesAndAffiliatesForm() {
+  const r = settings.calculator_rates || {};
+  $("rate-emi-rate").value = r.emi_rate ?? 8.5;
+  $("rate-emi-years").value = r.emi_years ?? 20;
+  $("rate-sip-rate").value = r.sip_rate ?? 12;
+  $("rate-sip-years").value = r.sip_years ?? 10;
+  $("rate-fd-rate").value = r.fd_rate ?? 7.1;
+  $("rate-fd-years").value = r.fd_years ?? 5;
+
+  ["emi", "sip", "gst", "fd"].forEach(k => {
+    const a = settings.affiliates?.[k] || {};
+    $(`aff-${k}-enabled`).checked = Boolean(a.enabled);
+    $(`aff-${k}-title`).value = a.title || "";
+    $(`aff-${k}-text`).value = a.text || "";
+    $(`aff-${k}-image`).value = a.imageUrl || "";
+    $(`aff-${k}-url`).value = a.url || "";
+    $(`aff-${k}-btn`).value = a.btnText || "";
+  });
+}
+
+$("save-rates-btn").addEventListener("click", async () => {
+  const calculator_rates = {
+    emi_rate: parseFloat($("rate-emi-rate").value) || 8.5,
+    emi_years: parseFloat($("rate-emi-years").value) || 20,
+    sip_rate: parseFloat($("rate-sip-rate").value) || 12,
+    sip_years: parseFloat($("rate-sip-years").value) || 10,
+    fd_rate: parseFloat($("rate-fd-rate").value) || 7.1,
+    fd_years: parseFloat($("rate-fd-years").value) || 5
+  };
+  const affiliates = {};
+  ["emi", "sip", "gst", "fd"].forEach(k => {
+    affiliates[k] = {
+      enabled: $(`aff-${k}-enabled`).checked,
+      title: $(`aff-${k}-title`).value.trim(),
+      text: $(`aff-${k}-text`).value.trim(),
+      imageUrl: $(`aff-${k}-image`).value.trim(),
+      url: $(`aff-${k}-url`).value.trim(),
+      btnText: $(`aff-${k}-btn`).value.trim() || "Learn More"
+    };
+  });
 
   try {
-    await setDoc(doc(db, "settings", "site"), { site_title, contact_email, adsense_code }, { merge: true });
-    settings = { site_title, contact_email, adsense_code };
-    renderOverview();
-    showToast("Settings saved to Firestore!");
+    await setDoc(doc(db, "settings", "site"), { calculator_rates, affiliates }, { merge: true });
+    settings.calculator_rates = calculator_rates;
+    settings.affiliates = affiliates;
+    await logAction("UPDATE_RATES_AFFILIATES", "Updated calculator defaults and affiliate banners");
+    await loadLogs(); renderOverview();
+    showToast("Rates & Affiliate Banners saved!");
+  } catch (e) { showToast("Save error: " + e.message, "error"); }
+});
+
+// ================= SETTINGS, SECURITY, BACKUP =================
+$("save-settings-btn").addEventListener("click", async () => {
+  const payload = {
+    site_title: $("set-title").value.trim(),
+    contact_email: $("set-email").value.trim(),
+    adsense_code: $("set-adsense").value.trim(),
+    adsense_enabled: $("set-adsense-enabled").checked,
+    announcement: $("set-announcement").value.trim(),
+    announcement_enabled: $("set-announcement-enabled").checked,
+    maintenance_mode: $("set-maintenance").checked,
+    maintenance_message: $("set-maintenance-msg").value.trim()
+  };
+  try {
+    await setDoc(doc(db, "settings", "site"), payload, { merge: true });
+    settings = { ...settings, ...payload };
+    await logAction("UPDATE_SETTINGS", "Updated site/AdSense/announcement/maintenance settings");
+    await loadLogs(); renderOverview();
+    showToast("All settings saved!");
+  } catch (e) { showToast("Settings error: " + e.message, "error"); }
+});
+
+// Change Password
+$("change-pass-btn").addEventListener("click", async () => {
+  const cur = $("cur-pass").value;
+  const next = $("new-pass").value;
+  if (!cur || next.length < 6) { showToast("Enter current password and new password (min 6 chars)", "error"); return; }
+  try {
+    const user = auth.currentUser;
+    const cred = EmailAuthProvider.credential(user.email, cur);
+    await reauthenticateWithCredential(user, cred);
+    await updatePassword(user, next);
+    $("cur-pass").value = ""; $("new-pass").value = "";
+    await logAction("CHANGE_PASSWORD", "Admin password updated");
+    showToast("Password updated successfully!");
   } catch (e) {
-    showToast("Settings error: " + e.message, "error");
+    showToast("Password error: " + e.message, "error");
+  }
+});
+
+// Backup JSON
+$("download-backup-btn").addEventListener("click", async () => {
+  try {
+    const [bSnap, mSnap, sSnap, stSnap, lSnap] = await Promise.all([
+      getDocs(collection(db, "blogs")),
+      getDocs(collection(db, "messages")),
+      getDoc(doc(db, "settings", "site")),
+      getDoc(doc(db, "stats", "tools")),
+      getDocs(collection(db, "logs"))
+    ]);
+    const backup = {
+      exportedAt: new Date().toISOString(),
+      blogs: bSnap.docs.map(d => ({ id: d.id, ...d.data() })),
+      messages: mSnap.docs.map(d => ({ id: d.id, ...d.data() })),
+      settings: sSnap.exists() ? sSnap.data() : {},
+      stats: stSnap.exists() ? stSnap.data() : {},
+      logs: lSnap.docs.map(d => ({ id: d.id, ...d.data() }))
+    };
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `paisaplus-backup-${Date.now()}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    await logAction("BACKUP_DOWNLOAD", "Downloaded full JSON backup");
+    showToast("Backup JSON downloaded!");
+  } catch (e) { showToast("Backup error: " + e.message, "error"); }
+});
+
+// Restore JSON
+$("restore-backup-input").addEventListener("change", async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const data = JSON.parse(text);
+    openConfirm("Restore Backup?", "Blogs and settings from the JSON file will be added/merged into Firestore.", async () => {
+      let added = 0;
+      if (Array.isArray(data.blogs)) {
+        for (const b of data.blogs) {
+          const { id, ...rest } = b;
+          await addDoc(collection(db, "blogs"), {
+            title: rest.title || "Untitled",
+            slug: rest.slug || slugify(rest.title || "untitled"),
+            category: rest.category || "Finance",
+            status: rest.status || "published",
+            publishAt: rest.publishAt || "",
+            imageUrl: rest.imageUrl || "",
+            description: rest.description || "",
+            content: rest.content || "",
+            views: rest.views || 0,
+            createdAt: rest.createdAt || new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+          });
+          added++;
+        }
+      }
+      if (data.settings && typeof data.settings === "object") {
+        await setDoc(doc(db, "settings", "site"), data.settings, { merge: true });
+      }
+      await logAction("BACKUP_RESTORE", `Restored ${added} blogs and settings from JSON`);
+      await loadAllData();
+      showToast(`Backup restored! ${added} blogs imported.`);
+    }, "Restore");
+  } catch (err) {
+    showToast("Invalid JSON backup file", "error");
+  } finally {
+    e.target.value = "";
   }
 });
 
@@ -547,36 +808,34 @@ const DEFAULT_20_BLOGS = [
 
 $("seed-btn").addEventListener("click", () => {
   if (blogs.length >= 20) {
-    showToast("20 blogs already imported. Delete old ones first to re-seed.", "error");
+    showToast("20+ blogs already exist. Delete some first to re-seed.", "error");
     return;
   }
-  openConfirm(
-    "Import 20 Default Blogs?",
-    "This will add 20 financial guides to Firestore. Existing blogs won't be deleted.",
-    async () => {
-      const btn = $("seed-btn");
-      btn.disabled = true;
-      btn.textContent = "Importing...";
-      try {
-        const baseTime = Date.now();
-        for (let i = 0; i < DEFAULT_20_BLOGS.length; i++) {
-          const b = DEFAULT_20_BLOGS[i];
-          await addDoc(collection(db, "blogs"), {
-            ...b,
-            createdAt: new Date(baseTime - (20 - i) * 60000).toISOString(),
-            updatedAt: new Date().toISOString()
-          });
-        }
-        showToast("20 Blogs successfully imported!");
-        await loadBlogs();
-        renderOverview();
-        renderBlogsTable();
-      } catch (e) {
-        showToast("Import failed: " + e.message, "error");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Import 20 Default Blogs";
+  openConfirm("Import 20 Default Blogs?", "This adds 20 financial guides to Firestore.", async () => {
+    const btn = $("seed-btn");
+    btn.disabled = true; btn.textContent = "Importing...";
+    try {
+      const baseTime = Date.now();
+      for (let i = 0; i < DEFAULT_20_BLOGS.length; i++) {
+        const b = DEFAULT_20_BLOGS[i];
+        await addDoc(collection(db, "blogs"), {
+          ...b,
+          slug: slugify(b.title),
+          status: "published",
+          publishAt: "",
+          imageUrl: "",
+          views: 0,
+          createdAt: new Date(baseTime - (20 - i) * 60000).toISOString(),
+          updatedAt: new Date().toISOString()
+        });
       }
+      await logAction("SEED_BLOGS", "Imported 20 default blogs");
+      showToast("20 Blogs imported!");
+      await loadAllData();
+    } catch (e) {
+      showToast("Import failed: " + e.message, "error");
+    } finally {
+      btn.disabled = false; btn.textContent = "Import 20 Default Blogs";
     }
-  );
+  }, "Import");
 });

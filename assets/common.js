@@ -1,122 +1,299 @@
-// Paisa Plus Common JS - Navbar Logo Only (No Footer Logo), Year, Cookie Banner, Share
-document.addEventListener("DOMContentLoaded", () => {
-    const yearEl = document.getElementById("year");
-    if (yearEl) yearEl.textContent = new Date().getFullYear();
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  updateDoc,
+  increment
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const isSubFolder = window.location.pathname.includes('/blogs/');
-    const logoPath = isSubFolder ? '../assets/logo.png' : 'assets/logo.png';
+// ================= FIREBASE CONFIG =================
+const firebaseConfig = {
+  apiKey: "AIzaSyA7mH3R1sVZAiNiWFoM9dr_kprTpE_QiSU",
+  authDomain: "paisapluse-b46a4.firebaseapp.com",
+  projectId: "paisapluse-b46a4",
+  storageBucket: "paisapluse-b46a4.firebasestorage.app",
+  messagingSenderId: "50936394874",
+  appId: "1:50936394874:web:37b3c638e6fc7e9472f7c3",
+  measurementId: "G-GMZ4RE0ZKT"
+};
 
-    // Favicon
-    if (!document.querySelector('link[rel="icon"]')) {
-        const favicon = document.createElement('link');
-        favicon.rel = 'icon';
-        favicon.type = 'image/png';
-        favicon.href = logoPath;
-        document.head.appendChild(favicon);
-    }
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const db = getFirestore(app);
 
-    // Remove any existing footer logo (cleanup)
-    document.querySelectorAll('.footer-logo, footer img[data-logo="footer"]').forEach(el => {
-        const wrapper = el.closest('.footer-logo') || el.closest('a') || el;
-        wrapper.remove();
+// ================= GLOBAL HELPERS =================
+window.acceptCookies = function () {
+  localStorage.setItem("cookiesAccepted", "true");
+  const banner = document.getElementById("cookie-banner");
+  if (banner) banner.classList.add("hidden");
+};
+
+window.shareResult = function (title, text) {
+  const url = `https://wa.me/?text=${encodeURIComponent(
+    title + "\n\n" + text + "\n\nCalculated on Paisa Plus: https://paisaplus.in"
+  )}`;
+  window.open(url, "_blank");
+};
+
+// Tool usage tracker (emi, sip, gst, fd)
+window.trackToolUsage = async function (tool) {
+  if (!tool) return;
+  try {
+    await setDoc(
+      doc(db, "stats", "tools"),
+      {
+        [tool]: increment(1),
+        total: increment(1)
+      },
+      { merge: true }
+    );
+  } catch (e) {
+    // Silently ignore tracking errors
+  }
+};
+
+// Blog view tracker (once per session per blog)
+window.trackBlogView = async function (blogId) {
+  if (!blogId) return;
+  const key = `viewed_blog_${blogId}`;
+  if (sessionStorage.getItem(key)) return;
+  try {
+    await updateDoc(doc(db, "blogs", blogId), {
+      views: increment(1)
+    });
+    sessionStorage.setItem(key, "1");
+  } catch (e) {
+    // Silently ignore if blog doc missing or rules block
+  }
+};
+
+// ================= DOM & UI INIT =================
+function initCommonUI() {
+  // 1. Dynamic Footer Year
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  const isSubFolder = window.location.pathname.includes("/blogs/");
+  const logoPath = isSubFolder ? "../assets/logo.png" : "assets/logo.png";
+
+  // 2. Favicon
+  if (!document.querySelector('link[rel="icon"]')) {
+    const favicon = document.createElement("link");
+    favicon.rel = "icon";
+    favicon.type = "image/png";
+    favicon.href = logoPath;
+    document.head.appendChild(favicon);
+  }
+
+  // 3. Ensure no Footer Logo anywhere
+  document
+    .querySelectorAll('.footer-logo, footer img[data-logo="footer"]')
+    .forEach((el) => {
+      const wrapper = el.closest(".footer-logo") || el.closest("a") || el;
+      wrapper.remove();
     });
 
-    // Navbar Logo (No white bg, text fallback if missing)
-    document.querySelectorAll('nav a').forEach(link => {
-        if (link.textContent.trim().includes('Paisa Plus')) {
-            link.innerHTML = `<img data-logo="nav" src="${logoPath}" alt="Paisa Plus" class="h-10 md:h-12 w-auto object-contain">`;
-            link.classList.remove('text-2xl', 'font-bold', 'text-green-400', 'text-white', 'flex', 'items-center', 'gap-2');
-            link.classList.add('inline-flex', 'items-center');
-            const img = link.querySelector('img');
-            img.onerror = () => {
-                link.innerHTML = `<span class="text-2xl font-bold text-green-400">Paisa Plus</span>`;
-            };
-        }
-    });
-
-    // Homepage Hero Logo (only on homepage)
-    if (!isSubFolder && (window.location.pathname.endsWith('/') || window.location.pathname.endsWith('index.html'))) {
-        const hero = document.querySelector('main .text-center');
-        if (hero && !hero.querySelector('.hero-logo')) {
-            const heroLogo = document.createElement('div');
-            heroLogo.className = 'hero-logo mb-5 flex justify-center';
-            heroLogo.innerHTML = `<img data-logo="hero" src="${logoPath}" alt="Paisa Plus Logo" class="h-20 md:h-28 w-auto object-contain drop-shadow-lg">`;
-            hero.prepend(heroLogo);
-            const img = heroLogo.querySelector('img');
-            img.onerror = () => heroLogo.remove();
-        }
+  // 4. Navbar Logo replacement
+  document.querySelectorAll("nav a").forEach((link) => {
+    if (link.textContent.trim().includes("Paisa Plus")) {
+      link.innerHTML = `<img data-logo="nav" src="${logoPath}" alt="Paisa Plus" class="h-10 md:h-12 w-auto object-contain">`;
+      link.classList.remove(
+        "text-2xl",
+        "font-bold",
+        "text-green-400",
+        "text-white",
+        "flex",
+        "items-center",
+        "gap-2"
+      );
+      link.classList.add("inline-flex", "items-center");
+      const img = link.querySelector("img");
+      if (img) {
+        img.onerror = () => {
+          link.innerHTML = `<span class="text-2xl font-bold text-green-400">Paisa Plus</span>`;
+        };
+      }
     }
+  });
 
-    // Auto-remove outer white background from PNG using Canvas Flood-Fill
-    const rawImg = new Image();
-    rawImg.crossOrigin = "anonymous";
-    rawImg.onload = () => {
-        try {
-            const canvas = document.createElement('canvas');
-            const w = rawImg.naturalWidth;
-            const h = rawImg.naturalHeight;
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(rawImg, 0, 0);
-
-            const imgData = ctx.getImageData(0, 0, w, h);
-            const data = imgData.data;
-            const visited = new Uint8Array(w * h);
-            const queue = [];
-
-            const isWhite = (idx) => {
-                const p = idx * 4;
-                return data[p] > 232 && data[p + 1] > 232 && data[p + 2] > 232;
-            };
-            const pushIfWhite = (x, y) => {
-                const idx = y * w + x;
-                if (!visited[idx] && isWhite(idx)) {
-                    visited[idx] = 1;
-                    queue.push([x, y]);
-                }
-            };
-
-            pushIfWhite(0, 0);
-            pushIfWhite(w - 1, 0);
-            pushIfWhite(0, h - 1);
-            pushIfWhite(w - 1, h - 1);
-
-            while (queue.length) {
-                const [x, y] = queue.pop();
-                const idx = y * w + x;
-                data[idx * 4 + 3] = 0;
-                if (x > 0) pushIfWhite(x - 1, y);
-                if (x < w - 1) pushIfWhite(x + 1, y);
-                if (y > 0) pushIfWhite(x, y - 1);
-                if (y < h - 1) pushIfWhite(x, y + 1);
-            }
-
-            ctx.putImageData(imgData, 0, 0);
-            const transparentUrl = canvas.toDataURL("image/png");
-            document.querySelectorAll('img[data-logo]').forEach(el => {
-                el.src = transparentUrl;
-            });
-        } catch (e) {
-            // Fallback
-        }
-    };
-    rawImg.src = logoPath;
-
-    // Cookie Banner
-    const banner = document.getElementById("cookie-banner");
-    if (banner && !localStorage.getItem("cookiesAccepted")) {
-        banner.classList.remove("hidden");
+  // 5. Homepage Hero Logo (only on root index.html)
+  const isHome =
+    !isSubFolder &&
+    (window.location.pathname.endsWith("/") ||
+      window.location.pathname.endsWith("index.html"));
+  if (isHome) {
+    const hero = document.querySelector("main .text-center");
+    if (hero && !hero.querySelector(".hero-logo")) {
+      const heroLogo = document.createElement("div");
+      heroLogo.className = "hero-logo mb-5 flex justify-center";
+      heroLogo.innerHTML = `<img data-logo="hero" src="${logoPath}" alt="Paisa Plus Logo" class="h-20 md:h-28 w-auto object-contain drop-shadow-lg">`;
+      hero.prepend(heroLogo);
+      const img = heroLogo.querySelector("img");
+      if (img) img.onerror = () => heroLogo.remove();
     }
-});
+  }
 
-function acceptCookies() {
-    localStorage.setItem("cookiesAccepted", "true");
-    const banner = document.getElementById("cookie-banner");
-    if (banner) banner.classList.add("hidden");
+  // 6. Auto-remove outer white background from PNG logo (Flood-Fill Canvas)
+  const rawImg = new Image();
+  rawImg.crossOrigin = "anonymous";
+  rawImg.onload = () => {
+    try {
+      const canvas = document.createElement("canvas");
+      const w = rawImg.naturalWidth;
+      const h = rawImg.naturalHeight;
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(rawImg, 0, 0);
+
+      const imgData = ctx.getImageData(0, 0, w, h);
+      const data = imgData.data;
+      const visited = new Uint8Array(w * h);
+      const queue = [];
+
+      const isWhite = (idx) => {
+        const p = idx * 4;
+        return (
+          data[p] > 232 && data[p + 1] > 232 && data[p + 2] > 232
+        );
+      };
+
+      const pushIfWhite = (x, y) => {
+        const idx = y * w + x;
+        if (!visited[idx] && isWhite(idx)) {
+          visited[idx] = 1;
+          queue.push([x, y]);
+        }
+      };
+
+      pushIfWhite(0, 0);
+      pushIfWhite(w - 1, 0);
+      pushIfWhite(0, h - 1);
+      pushIfWhite(w - 1, h - 1);
+
+      while (queue.length) {
+        const [x, y] = queue.pop();
+        const idx = y * w + x;
+        data[idx * 4 + 3] = 0;
+        if (x > 0) pushIfWhite(x - 1, y);
+        if (x < w - 1) pushIfWhite(x + 1, y);
+        if (y > 0) pushIfWhite(x, y - 1);
+        if (y < h - 1) pushIfWhite(x, y + 1);
+      }
+
+      ctx.putImageData(imgData, 0, 0);
+      const transparentUrl = canvas.toDataURL("image/png");
+      document.querySelectorAll("img[data-logo]").forEach((el) => {
+        el.src = transparentUrl;
+      });
+    } catch (e) {
+      // Fallback to original logo if CORS/Canvas fails
+    }
+  };
+  rawImg.src = logoPath;
+
+  // 7. Cookie Consent Banner
+  const banner = document.getElementById("cookie-banner");
+  if (banner && !localStorage.getItem("cookiesAccepted")) {
+    banner.classList.remove("hidden");
+  }
 }
 
-function shareResult(title, text) {
-    const url = `https://wa.me/?text=${encodeURIComponent(title + "\n\n" + text + "\n\nCalculated on Paisa Plus: https://paisaplus.in")}`;
-    window.open(url, "_blank");
+// Run UI init immediately if DOM already loaded, else wait
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initCommonUI);
+} else {
+  initCommonUI();
 }
+
+// ================= FIREBASE PUBLIC SETTINGS =================
+(async () => {
+  try {
+    const snap = await getDoc(doc(db, "settings", "site"));
+    if (!snap.exists()) return;
+
+    const s = snap.data();
+    const isAdminPath = window.location.pathname.includes("/admin/");
+
+    // 1. Maintenance Mode Overlay
+    if (s.maintenance_mode && !isAdminPath) {
+      const overlay = document.createElement("div");
+      overlay.style.cssText =
+        "position:fixed;inset:0;z-index:99999;background:#0b1120;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:system-ui,sans-serif;";
+      const msg = (s.maintenance_message || "We will be back soon.")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      overlay.innerHTML = `<div>
+        <h1 style="font-size:1.8rem;color:#10b981;margin-bottom:12px;font-weight:800;">Under Maintenance</h1>
+        <p style="color:#cbd5e1;max-width:420px;line-height:1.6;">${msg}</p>
+      </div>`;
+      document.body.appendChild(overlay);
+      return;
+    }
+
+    // 2. Announcement Ticker
+    if (s.announcement_enabled && s.announcement && !isAdminPath) {
+      const nav = document.querySelector("nav");
+      if (nav && !document.getElementById("pp-announcement-bar")) {
+        const bar = document.createElement("div");
+        bar.id = "pp-announcement-bar";
+        bar.style.cssText =
+          "background:#065f46;color:#ecfdf5;text-align:center;padding:7px 14px;font-size:13px;font-weight:600;border-bottom:1px solid rgba(16,185,129,0.3);";
+        bar.textContent = s.announcement;
+        nav.insertAdjacentElement("afterend", bar);
+      }
+    }
+
+    // 3. AdSense Auto Ads
+    if (s.adsense_enabled !== false && s.adsense_code && !isAdminPath) {
+      const temp = document.createElement("div");
+      temp.innerHTML = s.adsense_code;
+      Array.from(temp.childNodes).forEach((node) => {
+        if (node.tagName === "SCRIPT") {
+          const sc = document.createElement("script");
+          sc.async = true;
+          if (node.src) sc.src = node.src;
+          else sc.textContent = node.textContent;
+          document.head.appendChild(sc);
+        } else {
+          document.head.appendChild(node);
+        }
+      });
+    }
+
+    // 4. Affiliate Banner Slots
+    if (!isAdminPath) {
+      const affs = s.affiliates || {};
+      document.querySelectorAll("[data-affiliate-slot]").forEach((slot) => {
+        const key = slot.getAttribute("data-affiliate-slot");
+        const a = affs[key];
+        if (!a || !a.enabled || !a.url) return;
+
+        const title = (a.title || "Recommended Offer").replace(/</g, "&lt;");
+        const text = (a.text || "").replace(/</g, "&lt;");
+        const btn = (a.btnText || "Apply Now").replace(/</g, "&lt;");
+        const imgHtml = a.imageUrl
+          ? `<img src="${a.imageUrl}" alt="" class="w-16 h-16 rounded-lg object-cover shrink-0">`
+          : "";
+
+        slot.innerHTML = `
+          <div class="mt-6 p-5 rounded-xl bg-gray-900 border border-green-500/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              ${imgHtml}
+              <div>
+                <h4 class="font-bold text-green-400 text-lg">${title}</h4>
+                <p class="text-gray-300 text-sm">${text}</p>
+              </div>
+            </div>
+            <a href="${a.url}" target="_blank" rel="noopener sponsored"
+               class="shrink-0 px-4 py-2 bg-green-500 hover:bg-green-600 text-gray-900 font-bold rounded-lg text-sm transition">
+              ${btn}
+            </a>
+          </div>`;
+      });
+    }
+  } catch (e) {
+    // Silently ignore if settings not created yet
+  }
+})();

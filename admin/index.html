@@ -17,45 +17,35 @@
   <div id="login-view" class="login-shell min-h-screen flex items-center justify-center p-4">
     <div class="login-card w-full max-w-md p-8 md:p-10 rounded-2xl">
       <div class="flex items-center gap-3 mb-8">
-        <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-extrabold text-xl">
-          P+
-        </div>
+        <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-extrabold text-xl">P+</div>
         <div>
           <h1 class="font-display text-2xl font-extrabold tracking-tight text-white">Paisa Plus</h1>
-          <p class="text-xs text-slate-400 uppercase tracking-widest">Admin Console</p>
+          <p class="text-xs text-slate-400 uppercase tracking-widest">Admin Console v2</p>
         </div>
       </div>
-
       <h2 class="text-xl font-bold text-white mb-1">Welcome back</h2>
-      <p class="text-sm text-slate-400 mb-6">Sign in with your Firebase Admin account to manage blogs, inbox and settings.</p>
-
+      <p class="text-sm text-slate-400 mb-6">Sign in with your Firebase Admin account to manage blogs, inbox, stats & settings.</p>
       <form id="login-form" class="space-y-4">
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Admin Email</label>
           <input type="email" id="admin-email" required placeholder="admin@paisaplus.in" autocomplete="username"
             class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-emerald-400 transition">
         </div>
-
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Password</label>
           <div class="relative">
             <input type="password" id="admin-pass" required placeholder="••••••••" autocomplete="current-password"
               class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 pr-12 text-white text-sm focus:outline-none focus:border-emerald-400 transition">
-            <button type="button" id="toggle-pass" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 hover:text-emerald-400 px-2 py-1">
-              Show
-            </button>
+            <button type="button" id="toggle-pass" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 hover:text-emerald-400 px-2 py-1">Show</button>
           </div>
         </div>
-
         <div id="login-error" class="hidden text-sm text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl px-4 py-3"></div>
-
         <button type="submit" id="login-btn"
           class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold py-3.5 rounded-xl transition shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2">
           <span id="login-btn-text">Sign In to Console</span>
           <span id="login-spinner" class="hidden w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin"></span>
         </button>
       </form>
-
       <div class="mt-6 pt-5 border-t border-slate-800 flex justify-between items-center text-xs text-slate-500">
         <a href="../index.html" class="hover:text-emerald-400 transition">&larr; Back to Paisa Plus</a>
         <span>Firebase Secure Auth</span>
@@ -65,17 +55,13 @@
 
   <!-- ================= DASHBOARD SHELL ================= -->
   <div id="dashboard-view" class="hidden min-h-screen flex">
-
-    <!-- Mobile Overlay -->
     <div id="sidebar-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden lg:hidden"></div>
 
     <!-- Sidebar -->
     <aside id="sidebar" class="sidebar fixed lg:static inset-y-0 left-0 z-50 w-64 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col">
       <div class="p-6 border-b border-slate-800/80 flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-extrabold">
-            P+
-          </div>
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-extrabold">P+</div>
           <div>
             <h1 class="font-display font-extrabold text-lg text-white leading-tight">Paisa Plus</h1>
             <span class="text-[10px] uppercase tracking-widest text-emerald-400 font-semibold">Premium Admin</span>
@@ -84,10 +70,10 @@
         <button id="close-sidebar" class="lg:hidden text-slate-400 hover:text-white p-1">&times;</button>
       </div>
 
-      <nav class="flex-1 p-4 space-y-1.5">
+      <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
         <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Workspace</p>
         <button data-section="overview" class="nav-btn active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Overview
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Overview & Stats
         </button>
         <button data-section="blogs" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
           <span class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-blue-400"></span> Blogs Manager</span>
@@ -97,15 +83,17 @@
           <span class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Inbox Messages</span>
           <span id="nav-msg-count" class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">0</span>
         </button>
+        <button data-section="rates" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <span class="w-2 h-2 rounded-full bg-teal-400"></span> Rates & Affiliate Banners
+        </button>
         <button data-section="settings" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
-          <span class="w-2 h-2 rounded-full bg-purple-400"></span> Site & AdSense
+          <span class="w-2 h-2 rounded-full bg-purple-400"></span> Site, Security & Backup
         </button>
       </nav>
 
       <div class="p-4 border-t border-slate-800/80 space-y-2">
         <a href="../index.html" target="_blank" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-300 hover:text-emerald-400 hover:border-emerald-500/40 transition">
-          <span>View Live Website</span>
-          <span>&nearr;</span>
+          <span>View Live Website</span><span>&nearr;</span>
         </a>
         <div class="flex items-center justify-between px-3 py-2 text-xs text-slate-400">
           <span id="admin-user-email" class="truncate max-w-[130px]">admin</span>
@@ -116,32 +104,24 @@
 
     <!-- Main Content -->
     <div class="flex-1 flex flex-col min-w-0">
-
-      <!-- Topbar -->
       <header class="sticky top-0 z-30 bg-[#0b1120]/85 backdrop-blur-md border-b border-slate-800/80 px-4 md:px-8 py-4 flex items-center justify-between gap-4">
         <div class="flex items-center gap-3">
           <button id="open-sidebar" class="lg:hidden p-2 rounded-lg bg-slate-800 text-slate-200 hover:text-white">&#9776;</button>
           <div>
-            <h2 id="page-title" class="font-display text-xl md:text-2xl font-extrabold text-white">Overview</h2>
+            <h2 id="page-title" class="font-display text-xl md:text-2xl font-extrabold text-white">Overview & Stats</h2>
             <p id="page-subtitle" class="text-xs text-slate-400 hidden sm:block">Real-time metrics from Firebase Firestore</p>
           </div>
         </div>
         <div class="flex items-center gap-2 md:gap-3">
-          <button id="refresh-btn" class="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">
-            &#8635; Refresh
-          </button>
-          <button id="top-new-blog-btn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-xs font-extrabold transition shadow-md shadow-emerald-500/20">
-            + New Blog
-          </button>
+          <button id="refresh-btn" class="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">&#8635; Refresh</button>
+          <button id="top-new-blog-btn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-xs font-extrabold transition shadow-md shadow-emerald-500/20">+ New Blog</button>
         </div>
       </header>
 
-      <!-- Sections Container -->
       <main class="flex-1 p-4 md:p-8 space-y-6 overflow-y-auto">
 
-        <!-- ========== OVERVIEW SECTION ========== -->
+        <!-- ========== OVERVIEW & ANALYTICS ========== -->
         <section id="section-overview" class="space-y-6 fade-in">
-          <!-- Stat Cards -->
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <div class="stat-card p-5 rounded-2xl">
               <div class="flex items-center justify-between mb-3">
@@ -149,49 +129,51 @@
                 <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-sm font-bold">B</span>
               </div>
               <p id="stat-blogs" class="font-display text-3xl font-extrabold text-white">0</p>
-              <p class="text-xs text-emerald-400 mt-2">Published in Firestore</p>
+              <p id="stat-blogs-sub" class="text-xs text-emerald-400 mt-2">Published: 0 | Drafts: 0</p>
             </div>
 
             <div class="stat-card p-5 rounded-2xl">
               <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Contact Messages</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Messages</span>
                 <span class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-sm font-bold">M</span>
               </div>
               <p id="stat-messages" class="font-display text-3xl font-extrabold text-white">0</p>
-              <p class="text-xs text-amber-400 mt-2">From Contact Form</p>
+              <p id="stat-messages-sub" class="text-xs text-amber-400 mt-2">Unread: 0</p>
             </div>
 
             <div class="stat-card p-5 rounded-2xl">
               <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Categories</span>
-                <span class="w-9 h-9 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center text-sm font-bold">C</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Tool Uses</span>
+                <span class="w-9 h-9 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center text-sm font-bold">U</span>
               </div>
-              <p id="stat-categories" class="font-display text-3xl font-extrabold text-white">0</p>
-              <p class="text-xs text-blue-400 mt-2">Unique blog topics</p>
+              <p id="stat-tool-total" class="font-display text-3xl font-extrabold text-white">0</p>
+              <p class="text-xs text-blue-400 mt-2">EMI / SIP / GST / FD</p>
             </div>
 
             <div class="stat-card p-5 rounded-2xl">
               <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">AdSense Status</span>
-                <span id="stat-adsense-badge" class="w-9 h-9 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-xs font-bold">ADS</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Site Status</span>
+                <span class="w-9 h-9 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-xs font-bold">SYS</span>
               </div>
-              <p id="stat-adsense" class="font-display text-2xl font-extrabold text-white">Not Set</p>
-              <p class="text-xs text-slate-400 mt-2">Managed in Settings</p>
+              <p id="stat-site-status" class="font-display text-xl font-extrabold text-white">Live</p>
+              <p id="stat-adsense-sub" class="text-xs text-slate-400 mt-2">AdSense: Not Set</p>
             </div>
           </div>
 
-          <!-- Quick Seed Banner -->
-          <div class="glass-panel p-5 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
-              <h3 class="font-bold text-white">First-Time Setup: Import 20 Default Blogs</h3>
-              <p class="text-xs text-slate-400 mt-1">One-click import of all 20 financial guides into Firestore. Duplicate protection included.</p>
+          <!-- Tool Usage & Top Blogs -->
+          <div class="grid lg:grid-cols-2 gap-6">
+            <div class="glass-panel p-6 rounded-2xl">
+              <h3 class="font-bold text-white mb-4">Calculator Usage Breakdown</h3>
+              <div id="tool-usage-bars" class="space-y-3 text-sm"></div>
             </div>
-            <button id="seed-btn" class="shrink-0 px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-sm font-bold transition shadow-lg shadow-purple-600/20">
-              Import 20 Default Blogs
-            </button>
+
+            <div class="glass-panel p-6 rounded-2xl">
+              <h3 class="font-bold text-white mb-4">Top Viewed Blogs</h3>
+              <div id="top-viewed-blogs" class="space-y-3 text-sm text-slate-400">Loading...</div>
+            </div>
           </div>
 
-          <!-- Recent Activity Grid -->
+          <!-- Recent Activity + Audit Log -->
           <div class="grid lg:grid-cols-2 gap-6">
             <div class="glass-panel p-6 rounded-2xl">
               <div class="flex items-center justify-between mb-4">
@@ -203,27 +185,40 @@
 
             <div class="glass-panel p-6 rounded-2xl">
               <div class="flex items-center justify-between mb-4">
-                <h3 class="font-bold text-white">Latest Messages</h3>
-                <button data-goto="messages" class="text-xs font-semibold text-amber-400 hover:underline">Open Inbox &rarr;</button>
+                <h3 class="font-bold text-white">Latest Audit Logs</h3>
+                <span class="text-[11px] text-slate-500">Admin activity trail</span>
               </div>
-              <div id="overview-recent-messages" class="space-y-3 text-sm text-slate-400">Loading...</div>
+              <div id="overview-audit-logs" class="space-y-2 text-xs text-slate-400 max-h-60 overflow-y-auto">Loading...</div>
             </div>
+          </div>
+
+          <!-- Seed Banner -->
+          <div class="glass-panel p-5 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h3 class="font-bold text-white">First-Time Setup: Import 20 Default Blogs</h3>
+              <p class="text-xs text-slate-400 mt-1">One-click import with duplicate protection into Firestore.</p>
+            </div>
+            <button id="seed-btn" class="shrink-0 px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-sm font-bold transition shadow-lg shadow-purple-600/20">Import 20 Default Blogs</button>
           </div>
         </section>
 
-        <!-- ========== BLOGS SECTION ========== -->
+        <!-- ========== BLOGS MANAGER ========== -->
         <section id="section-blogs" class="hidden space-y-5 fade-in">
           <div class="glass-panel p-4 rounded-2xl flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
             <div class="flex flex-1 flex-col sm:flex-row gap-3">
-              <input type="text" id="blog-search" placeholder="Search blogs by title, category or description..."
+              <input type="text" id="blog-search" placeholder="Search blogs by title, slug, category..."
                 class="flex-1 bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
-              <select id="blog-category-filter" class="bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
+              <select id="blog-category-filter" class="bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-white">
                 <option value="ALL">All Categories</option>
               </select>
+              <select id="blog-status-filter" class="bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-white">
+                <option value="ALL">All Status</option>
+                <option value="published">Published</option>
+                <option value="draft">Draft</option>
+                <option value="scheduled">Scheduled</option>
+              </select>
             </div>
-            <button id="blogs-add-btn" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition shrink-0">
-              + Add New Blog
-            </button>
+            <button id="blogs-add-btn" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition shrink-0">+ Add New Blog</button>
           </div>
 
           <div class="glass-panel rounded-2xl overflow-hidden">
@@ -231,9 +226,10 @@
               <table class="w-full text-sm text-left">
                 <thead class="bg-slate-900/70 text-xs uppercase tracking-wider text-slate-400 border-b border-slate-800">
                   <tr>
-                    <th class="px-5 py-3.5">Title</th>
+                    <th class="px-5 py-3.5">Blog</th>
+                    <th class="px-5 py-3.5">Status</th>
                     <th class="px-5 py-3.5">Category</th>
-                    <th class="px-5 py-3.5">Date</th>
+                    <th class="px-5 py-3.5">Views</th>
                     <th class="px-5 py-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
@@ -243,46 +239,188 @@
           </div>
         </section>
 
-        <!-- ========== MESSAGES SECTION ========== -->
+        <!-- ========== INBOX MESSAGES ========== -->
         <section id="section-messages" class="hidden space-y-5 fade-in">
-          <div class="glass-panel p-4 rounded-2xl flex items-center justify-between gap-3">
-            <input type="text" id="msg-search" placeholder="Search messages by sender name, email or content..."
-              class="flex-1 bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+          <div class="glass-panel p-4 rounded-2xl flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+            <div class="flex flex-1 gap-3">
+              <input type="text" id="msg-search" placeholder="Search messages by name, email or text..."
+                class="flex-1 bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+              <select id="msg-filter" class="bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-white">
+                <option value="ALL">All Messages</option>
+                <option value="unread">Unread Only</option>
+                <option value="starred">Starred Only</option>
+              </select>
+            </div>
+            <button id="export-csv-btn" class="px-4 py-2.5 rounded-xl bg-amber-500/20 border border-amber-500/40 hover:bg-amber-500/30 text-amber-300 font-bold text-sm transition shrink-0">Export CSV</button>
           </div>
           <div id="messages-list" class="space-y-4"></div>
         </section>
 
-        <!-- ========== SETTINGS SECTION ========== -->
-        <section id="section-settings" class="hidden space-y-6 fade-in">
-          <div class="glass-panel p-6 md:p-8 rounded-2xl max-w-3xl space-y-5">
+        <!-- ========== RATES & AFFILIATE BANNERS ========== -->
+        <section id="section-rates" class="hidden space-y-6 fade-in">
+          <!-- Calculator Default Rates -->
+          <div class="glass-panel p-6 md:p-8 rounded-2xl space-y-5">
             <div>
-              <h3 class="font-display text-xl font-bold text-white">Site & AdSense Configuration</h3>
-              <p class="text-xs text-slate-400 mt-1">Saved to Firestore <code class="text-emerald-400">settings/site</code> and automatically loaded on all pages via <code class="text-emerald-400">assets/common.js</code>.</p>
+              <h3 class="font-display text-xl font-bold text-white">Dynamic Calculator Default Rates</h3>
+              <p class="text-xs text-slate-400 mt-1">These defaults pre-fill calculator inputs and maintain consistency across the site.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">EMI Default Interest (%)</label>
+                <input type="number" step="0.1" id="rate-emi-rate" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">EMI Default Tenure (Yrs)</label>
+                <input type="number" id="rate-emi-years" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">SIP Default Return (%)</label>
+                <input type="number" step="0.5" id="rate-sip-rate" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">SIP Default Years</label>
+                <input type="number" id="rate-sip-years" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">FD Default Rate (%)</label>
+                <input type="number" step="0.1" id="rate-fd-rate" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">FD Default Years</label>
+                <input type="number" id="rate-fd-years" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white text-sm">
+              </div>
+            </div>
+          </div>
+
+          <!-- Affiliate Banners per Tool -->
+          <div class="glass-panel p-6 md:p-8 rounded-2xl space-y-6">
+            <div>
+              <h3 class="font-display text-xl font-bold text-white">Affiliate Banner Manager</h3>
+              <p class="text-xs text-slate-400 mt-1">Shown below calculator results if the page has a <code class="text-emerald-400">&lt;div data-affiliate-slot="emi"&gt;&lt;/div&gt;</code> placeholder.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <!-- EMI Affiliate -->
+              <div class="bg-slate-900/70 p-4 rounded-xl border border-slate-800 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-bold text-emerald-400">EMI / Loan Affiliate</h4>
+                  <label class="inline-flex items-center gap-2 text-xs"><input type="checkbox" id="aff-emi-enabled" class="accent-emerald-500"> Enabled</label>
+                </div>
+                <input type="text" id="aff-emi-title" placeholder="Banner Title (e.g. Compare Home Loans)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+                <input type="text" id="aff-emi-text" placeholder="Short text / offer details" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+                <input type="url" id="aff-emi-image" placeholder="Image URL (optional)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+                <input type="url" id="aff-emi-url" placeholder="Affiliate Link URL (https://...)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+                <input type="text" id="aff-emi-btn" placeholder="Button Text (e.g. Check Offers)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+              </div>
+
+              <!-- SIP Affiliate -->
+              <div class="bg-slate-900/70 p-4 rounded-xl border border-slate-800 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-bold text-purple-400">SIP / Mutual Fund Affiliate</h4>
+                  <label class="inline-flex items-center gap-2 text-xs"><input type="checkbox" id="aff-sip-enabled" class="accent-purple-500"> Enabled</label>
+                </div>
+                <input type="text" id="aff-sip-title" placeholder="Banner Title" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+                <input type="text" id="aff-sip-text" placeholder="Short text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+                <input type="url" id="aff-sip-image" placeholder="Image URL (optional)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+                <input type="url" id="aff-sip-url" placeholder="Affiliate Link URL" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+                <input type="text" id="aff-sip-btn" placeholder="Button Text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+              </div>
+
+              <!-- GST Affiliate -->
+              <div class="bg-slate-900/70 p-4 rounded-xl border border-slate-800 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-bold text-blue-400">GST / Business Affiliate</h4>
+                  <label class="inline-flex items-center gap-2 text-xs"><input type="checkbox" id="aff-gst-enabled" class="accent-blue-500"> Enabled</label>
+                </div>
+                <input type="text" id="aff-gst-title" placeholder="Banner Title" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+                <input type="text" id="aff-gst-text" placeholder="Short text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+                <input type="url" id="aff-gst-image" placeholder="Image URL (optional)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+                <input type="url" id="aff-gst-url" placeholder="Affiliate Link URL" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+                <input type="text" id="aff-gst-btn" placeholder="Button Text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+              </div>
+
+              <!-- FD Affiliate -->
+              <div class="bg-slate-900/70 p-4 rounded-xl border border-slate-800 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-bold text-yellow-400">FD / Savings Affiliate</h4>
+                  <label class="inline-flex items-center gap-2 text-xs"><input type="checkbox" id="aff-fd-enabled" class="accent-yellow-500"> Enabled</label>
+                </div>
+                <input type="text" id="aff-fd-title" placeholder="Banner Title" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+                <input type="text" id="aff-fd-text" placeholder="Short text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+                <input type="url" id="aff-fd-image" placeholder="Image URL (optional)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+                <input type="url" id="aff-fd-url" placeholder="Affiliate Link URL" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+                <input type="text" id="aff-fd-btn" placeholder="Button Text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+              </div>
+            </div>
+
+            <button id="save-rates-btn" class="px-6 py-3 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-teal-500/15">
+              Save Rates & Affiliate Banners
+            </button>
+          </div>
+        </section>
+
+        <!-- ========== SETTINGS, SECURITY & BACKUP ========== -->
+        <section id="section-settings" class="hidden space-y-6 fade-in">
+          <!-- Site & AdSense -->
+          <div class="glass-panel p-6 md:p-8 rounded-2xl max-w-4xl space-y-5">
+            <h3 class="font-display text-xl font-bold text-white">Site, AdSense & Announcement</h3>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Site Title</label>
+                <input type="text" id="set-title" value="Paisa Plus" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Contact Email</label>
+                <input type="email" id="set-email" placeholder="contact@paisaplus.in" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white text-sm">
+              </div>
             </div>
 
             <div class="grid md:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Site Title</label>
-                <input type="text" id="set-title" value="Paisa Plus"
-                  class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-emerald-400">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Announcement Ticker Text</label>
+                <input type="text" id="set-announcement" placeholder="e.g. Budget 2026: New income tax slabs updated" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white text-sm">
               </div>
-              <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Contact Email</label>
-                <input type="email" id="set-email" placeholder="contact@paisaplus.in"
-                  class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-emerald-400">
+              <div class="flex items-end gap-6 pb-2">
+                <label class="inline-flex items-center gap-2 text-sm"><input type="checkbox" id="set-announcement-enabled" class="accent-emerald-500"> Ticker Enabled</label>
+                <label class="inline-flex items-center gap-2 text-sm"><input type="checkbox" id="set-adsense-enabled" class="accent-emerald-500"> AdSense Enabled</label>
               </div>
             </div>
 
             <div>
               <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Google AdSense Auto Ads Script</label>
-              <textarea id="set-adsense" rows="5" placeholder="<script async src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXX' crossorigin='anonymous'></script>"
-                class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white font-mono text-xs focus:outline-none focus:border-emerald-400"></textarea>
-              <p class="text-[11px] text-slate-500 mt-1.5">Paste your AdSense verification/auto-ads script. It will automatically inject on every public page.</p>
+              <textarea id="set-adsense" rows="4" placeholder="<script async src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXX' crossorigin='anonymous'></script>" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white font-mono text-xs"></textarea>
             </div>
 
-            <button id="save-settings-btn" class="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-amber-500/15">
-              Save Settings
-            </button>
+            <div class="border-t border-slate-800 pt-5 space-y-3">
+              <h4 class="font-bold text-red-400">Maintenance Mode</h4>
+              <label class="inline-flex items-center gap-2 text-sm"><input type="checkbox" id="set-maintenance" class="accent-red-500"> Enable Maintenance Overlay on Public Website</label>
+              <input type="text" id="set-maintenance-msg" placeholder="Custom maintenance notice message..." class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white text-sm">
+            </div>
+
+            <button id="save-settings-btn" class="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/15">Save All Settings</button>
+          </div>
+
+          <!-- Security: Change Password -->
+          <div class="glass-panel p-6 md:p-8 rounded-2xl max-w-4xl space-y-4">
+            <h3 class="font-display text-xl font-bold text-white">Admin Security: Change Password</h3>
+            <div class="grid md:grid-cols-2 gap-4">
+              <input type="password" id="cur-pass" placeholder="Current Password" class="bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white text-sm">
+              <input type="password" id="new-pass" placeholder="New Password (min 6 chars)" class="bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white text-sm">
+            </div>
+            <button id="change-pass-btn" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm">Update Password</button>
+          </div>
+
+          <!-- Backup & Restore -->
+          <div class="glass-panel p-6 md:p-8 rounded-2xl max-w-4xl space-y-4">
+            <h3 class="font-display text-xl font-bold text-white">Backup & Restore (JSON)</h3>
+            <p class="text-xs text-slate-400">Download a full JSON snapshot of Blogs, Messages, Settings, Stats & Logs, or restore blogs/settings from a backup file.</p>
+            <div class="flex flex-wrap gap-3 items-center">
+              <button id="download-backup-btn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm">Download Backup JSON</button>
+              <label class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-sm cursor-pointer">
+                Restore from JSON
+                <input type="file" id="restore-backup-input" accept="application/json" class="hidden">
+              </label>
+            </div>
           </div>
         </section>
 
@@ -290,14 +428,14 @@
     </div>
   </div>
 
-  <!-- ================= BLOG EDITOR MODAL ================= -->
+  <!-- ================= BLOG MODAL ================= -->
   <div id="blog-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
     <div class="modal-backdrop absolute inset-0 bg-black/75 backdrop-blur-sm" id="blog-modal-backdrop"></div>
     <div class="modal-panel relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl p-6 md:p-8">
       <div class="flex items-center justify-between mb-6">
         <div>
           <h3 id="modal-heading" class="font-display text-2xl font-extrabold text-white">Add New Blog</h3>
-          <p class="text-xs text-slate-400">HTML tags allowed inside content: h2, h3, p, ul, li, strong, a</p>
+          <p class="text-xs text-slate-400">Draft, schedule or publish instantly. HTML tags allowed in content.</p>
         </div>
         <button id="close-blog-modal" class="p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white">&times;</button>
       </div>
@@ -307,42 +445,54 @@
         <div class="grid md:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Blog Title *</label>
-            <input type="text" id="blog-title" required placeholder="e.g. How to Save Tax in 2026?"
-              class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-emerald-400">
+            <input type="text" id="blog-title" required class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white text-sm">
           </div>
           <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">URL Slug (optional)</label>
+            <input type="text" id="blog-slug" placeholder="e.g. best-home-loan-2026" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white text-sm">
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4">
+          <div>
             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Category</label>
-            <input type="text" id="blog-category" value="Finance" list="category-suggestions"
-              class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-emerald-400">
+            <input type="text" id="blog-category" value="Finance" list="category-suggestions" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white text-sm">
             <datalist id="category-suggestions">
-              <option value="Loans"></option>
-              <option value="Investing"></option>
-              <option value="Taxation"></option>
-              <option value="Savings"></option>
-              <option value="Personal Finance"></option>
+              <option value="Loans"></option><option value="Investing"></option><option value="Taxation"></option><option value="Savings"></option><option value="Personal Finance"></option>
             </datalist>
           </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Status</label>
+            <select id="blog-status" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white text-sm">
+              <option value="published">Published</option>
+              <option value="draft">Draft</option>
+              <option value="scheduled">Scheduled</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Publish Date (if scheduled)</label>
+            <input type="datetime-local" id="blog-publish-at" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white text-sm">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Featured Image URL (optional)</label>
+          <input type="url" id="blog-image" placeholder="https://..." class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white text-sm">
         </div>
 
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Short Description (SEO Meta) *</label>
-          <input type="text" id="blog-desc" required placeholder="A concise 120-160 character summary for Google search..."
-            class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-emerald-400">
+          <input type="text" id="blog-desc" required class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white text-sm">
         </div>
 
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Article Content (HTML) *</label>
-          <textarea id="blog-content" rows="10" required placeholder="<h2>Introduction</h2><p>Write your detailed guide here...</p>"
-            class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white font-mono text-xs focus:outline-none focus:border-emerald-400"></textarea>
+          <textarea id="blog-content" rows="9" required class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-3 text-white font-mono text-xs"></textarea>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800">
-          <button type="button" id="cancel-blog-modal" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold">
-            Cancel
-          </button>
-          <button type="submit" id="save-blog-btn" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20">
-            Save & Publish
-          </button>
+          <button type="button" id="cancel-blog-modal" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold">Cancel</button>
+          <button type="submit" id="save-blog-btn" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20">Save Blog</button>
         </div>
       </form>
     </div>
@@ -356,12 +506,12 @@
       <p id="confirm-text" class="text-sm text-slate-400 mb-6">This action cannot be undone.</p>
       <div class="flex gap-3 justify-center">
         <button id="confirm-cancel" class="px-5 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-sm font-semibold flex-1">Cancel</button>
-        <button id="confirm-ok" class="px-5 py-2.5 rounded-xl bg-red-500 hover:bg-red-400 text-white text-sm font-bold flex-1">Delete</button>
+        <button id="confirm-ok" class="px-5 py-2.5 rounded-xl bg-red-500 hover:bg-red-400 text-white text-sm font-bold flex-1">Confirm</button>
       </div>
     </div>
   </div>
 
-  <!-- ================= TOAST CONTAINER ================= -->
+  <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-[60] space-y-2"></div>
 
   <script type="module" src="app.js"></script>

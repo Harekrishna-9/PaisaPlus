@@ -2,14 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Generate 20 Paisa Plus Blog Files</title>
+<title>Generate Paisa Plus Blogs ZIP</title>
 <script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 </head>
 <body class="bg-gray-900 text-white p-8">
 <div class="max-w-xl mx-auto bg-gray-800 p-6 rounded-xl border border-gray-700">
-    <h1 class="text-2xl font-bold text-green-400 mb-4">Paisa Plus Blog File Generator</h1>
-    <p class="text-gray-300 text-sm mb-4">Click the button below to download all 20 separate SEO-ready blog HTML files. Upload them into the <code>blogs/</code> folder of your GitHub repo.</p>
-    <button onclick="downloadAll()" class="w-full bg-green-500 hover:bg-green-600 text-gray-900 font-bold py-3 rounded-lg">Download All 20 Blog Files</button>
+    <h1 class="text-2xl font-bold text-green-400 mb-4">Paisa Plus Blog ZIP Generator</h1>
+    <p class="text-gray-300 text-sm mb-4">Click below to download <strong>one ZIP file</strong> containing all 20 blog HTML files inside the <code>blogs/</code> folder.</p>
+    <button onclick="downloadZip()" class="w-full bg-green-500 hover:bg-green-600 text-gray-900 font-bold py-3 rounded-lg">Download Blogs ZIP</button>
     <p id="status" class="mt-4 text-green-400 text-sm"></p>
 </div>
 
@@ -75,18 +76,20 @@ function makeHtml(i, post) {
 </html>`;
 }
 
-function downloadAll() {
+async function downloadZip() {
+  document.getElementById("status").textContent = "Generating ZIP... please wait";
+  const zip = new JSZip();
+  const folder = zip.folder("blogs");
   posts.forEach((post, i) => {
-    setTimeout(() => {
-      const blob = new Blob([makeHtml(i, post)], { type: "text/html" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `post-${i + 1}.html`;
-      a.click();
-      URL.revokeObjectURL(a.href);
-    }, i * 200);
+    folder.file(`post-${i + 1}.html`, makeHtml(i, post));
   });
-  document.getElementById("status").textContent = "Downloading 20 files... Check your Downloads folder!";
+  const blob = await zip.generateAsync({ type: "blob" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "PaisaPlus-Blogs.zip";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  document.getElementById("status").textContent = "Downloaded! Check your Downloads folder.";
 }
 <\/script>
 </body>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FD Calculator - Fixed Deposit Maturity & Interest | Paisa Plus</title>
+    <meta name="description" content="Free online FD Calculator India. Calculate fixed deposit maturity amount and interest earned with quarterly compounding.">
+    <link rel="canonical" href="https://paisaplus.in/fd-calculator.html">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="bg-gray-900 text-white antialiased min-h-screen flex flex-col">
+
+    <nav class="bg-gray-800 border-b border-gray-700 p-4 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <a href="index.html" class="text-2xl font-bold text-green-400">Paisa Plus</a>
+            <div class="flex flex-wrap gap-3 text-sm md:text-base">
+                <a href="emi-calculator.html" class="hover:text-green-400">EMI</a>
+                <a href="sip-calculator.html" class="hover:text-green-400">SIP</a>
+                <a href="gst-calculator.html" class="hover:text-green-400">GST</a>
+                <a href="fd-calculator.html" class="text-green-400 font-bold">FD</a>
+                <a href="blog.html" class="hover:text-green-400">Blog</a>
+                <a href="faq.html" class="hover:text-green-400">FAQ</a>
+                <a href="about.html" class="text-gray-400 hover:text-green-400">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-4xl mx-auto w-full p-4 md:p-8">
+        <div class="bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-700 shadow-xl">
+            <a href="index.html" class="text-gray-400 hover:text-white mb-4 inline-block text-sm">&larr; Back to Home</a>
+            <h1 class="text-3xl font-bold mb-6 text-green-400">FD Calculator</h1>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-gray-400 mb-1 text-sm">Total Investment (₹)</label>
+                    <input type="number" id="fd-amount" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 100000">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-400 mb-1 text-sm">Interest Rate (%)</label>
+                        <input type="number" id="fd-rate" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 7.1">
+                    </div>
+                    <div>
+                        <label class="block text-gray-400 mb-1 text-sm">Time Period (Years)</label>
+                        <input type="number" id="fd-years" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 5">
+                    </div>
+                </div>
+                <button onclick="calculateFD()" class="w-full bg-green-500 hover:bg-green-600 text-gray-900 font-bold py-3 rounded-lg transition mt-4">Calculate FD Returns</button>
+            </div>
+
+            <div id="fd-result" class="mt-6 bg-gray-900 p-6 rounded-lg border border-gray-700 hidden"></div>
+
+            <div class="seo-content mt-10 border-t border-gray-700 pt-6">
+                <h2>What is an FD Calculator?</h2>
+                <p>A Fixed Deposit (FD) offers guaranteed returns with zero market risk. Our FD calculator uses quarterly compounding—the standard used by Indian banks like SBI, HDFC, and ICICI.</p>
+                <h3>FD Formula</h3>
+                <p class="bg-gray-900 p-3 rounded font-mono text-green-300 text-sm">M = P × (1 + r/4)^(4 × t)</p>
+                <p>Read: <a href="blogs/post-4.html">FD vs RD: Which Savings Instrument Should You Pick?</a></p>
+            </div>
+        </div>
+    </main>
+
+    <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700 p-4 text-sm text-gray-300 flex flex-wrap justify-between items-center gap-3 z-50 hidden">
+        <span>We use cookies. <a href="privacy-policy.html" class="text-green-400 underline">Privacy Policy</a></span>
+        <button onclick="acceptCookies()" class="bg-green-500 text-gray-900 font-bold px-4 py-2 rounded-lg">Accept</button>
+    </div>
+
+    <footer class="bg-gray-800 text-center p-6 border-t border-gray-700 text-gray-500 text-sm mt-auto">
+        <div class="mb-3 flex flex-wrap justify-center gap-4">
+            <a href="about.html" class="hover:text-white">About</a>
+            <a href="blog.html" class="hover:text-white">Blog</a>
+            <a href="contact.html" class="hover:text-white">Contact</a>
+            <a href="privacy-policy.html" class="hover:text-white">Privacy</a>
+            <a href="terms-and-conditions.html" class="hover:text-white">Terms</a>
+            <a href="disclaimer.html" class="hover:text-white">Disclaimer</a>
+        </div>
+        &copy; <span id="year"></span> Paisa Plus.
+    </footer>
+
+    <script src="assets/common.js"></script>
+    <script>
+        function calculateFD() {
+            const P = parseFloat(document.getElementById('fd-amount').value);
+            const r = parseFloat(document.getElementById('fd-rate').value) / 100;
+            const t = parseFloat(document.getElementById('fd-years').value);
+            const resultDiv = document.getElementById('fd-result');
+            if (isNaN(P) || isNaN(r) || isNaN(t) || P <= 0 || r <= 0 || t <= 0) { alert("Kripya sahi values daalein!"); return; }
+            const n = 4;
+            const maturity = P * Math.pow((1 + (r / n)), (n * t));
+            const interest = maturity - P;
+            const resultText = `Invested: ₹${P.toFixed(0)}\nInterest: ₹${interest.toFixed(0)}\nMaturity: ₹${maturity.toFixed(0)}`;
+            resultDiv.innerHTML = `<h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">FD Breakdown</h3>
+                <div class="space-y-2 mb-4">
+                    <div class="flex justify-between"><span>Invested:</span> <span>₹${P.toFixed(0)}</span></div>
+                    <div class="flex justify-between"><span>Interest Earned:</span> <span class="text-green-400">₹${interest.toFixed(0)}</span></div>
+                    <div class="flex justify-between border-t border-gray-700 pt-2"><span>Maturity:</span> <span class="font-bold text-green-400 text-xl">₹${maturity.toFixed(0)}</span></div>
+                </div>
+                <button onclick="shareResult('FD Calculation', '${resultText}')" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg text-sm">Share on WhatsApp</button>`;
+            resultDiv.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

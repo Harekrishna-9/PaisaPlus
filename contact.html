@@ -4,31 +4,102 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us - Paisa Plus</title>
-    <meta name="description" content="Contact Paisa Plus for feedback, questions or business inquiries.">
+    <meta name="description" content="Contact Paisa Plus for feedback, questions, or business inquiries.">
     <link rel="canonical" href="https://paisaplus.in/contact.html">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="bg-gray-900 text-white antialiased min-h-screen flex flex-col">
+
     <nav class="bg-gray-800 border-b border-gray-700 p-4">
         <div class="max-w-6xl mx-auto flex justify-between items-center">
             <a href="index.html" class="text-2xl font-bold text-green-400">Paisa Plus</a>
-            <a href="index.html" class="text-sm text-gray-300">&larr; Home</a>
+            <a href="index.html" class="text-sm text-gray-300 hover:text-green-400">&larr; Home</a>
         </div>
     </nav>
+
     <main class="flex-grow max-w-2xl mx-auto w-full p-6">
-        <div class="bg-gray-800 p-8 rounded-xl border border-gray-700">
-            <h1 class="text-3xl font-bold text-green-400 mb-4">Contact Us</h1>
-            <p class="text-gray-400 text-sm mb-6">Email us directly at <strong>contact@paisaplus.in</strong> or use the form below (connect Formspree ID for live submissions).</p>
-            <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="space-y-4">
-                <input type="text" name="name" required placeholder="Your Name" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white">
-                <input type="email" name="email" required placeholder="Your Email" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white">
-                <textarea name="message" rows="4" required placeholder="Your Message" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white"></textarea>
-                <button type="submit" class="w-full bg-green-500 text-gray-900 font-bold py-3 rounded-lg">Send Message</button>
+        <div class="bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-700 shadow-xl">
+            <h1 class="text-3xl font-bold text-green-400 mb-3">Contact Us</h1>
+            <p class="text-gray-400 text-sm mb-6">Have a question, feedback, or business inquiry? Fill out the form below and it will be sent directly to our Admin Panel.</p>
+
+            <form id="contact-form" class="space-y-4">
+                <div>
+                    <label class="block text-gray-400 text-sm mb-1">Your Name</label>
+                    <input type="text" id="c-name" required placeholder="Enter your full name" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400">
+                </div>
+                <div>
+                    <label class="block text-gray-400 text-sm mb-1">Your Email</label>
+                    <input type="email" id="c-email" required placeholder="Enter your email address" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400">
+                </div>
+                <div>
+                    <label class="block text-gray-400 text-sm mb-1">Your Message</label>
+                    <textarea id="c-message" rows="4" required placeholder="Write your question or feedback here..." class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-green-500 hover:bg-green-600 text-gray-900 font-bold py-3 rounded-lg transition">Send Message</button>
+                <p id="form-msg" class="text-sm hidden"></p>
             </form>
+
+            <div class="mt-6 pt-6 border-t border-gray-700 text-xs text-gray-500">
+                We usually respond within 24–48 hours. Your details are never shared with third parties.
+            </div>
         </div>
     </main>
-    <footer class="bg-gray-800 text-center p-6 text-gray-500 text-sm">&copy; <span id="year"></span> Paisa Plus</footer>
+
+    <footer class="bg-gray-800 text-center p-6 border-t border-gray-700 text-gray-500 text-sm mt-auto">
+        &copy; <span id="year"></span> Paisa Plus | <a href="privacy-policy.html" class="hover:text-white">Privacy Policy</a> | <a href="disclaimer.html" class="hover:text-white">Disclaimer</a>
+    </footer>
+
+    <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA7mH3R1sVZAiNiWFoM9dr_kprTpE_QiSU",
+      authDomain: "paisapluse-b46a4.firebaseapp.com",
+      projectId: "paisapluse-b46a4",
+      storageBucket: "paisapluse-b46a4.firebasestorage.app",
+      messagingSenderId: "50936394874",
+      appId: "1:50936394874:web:37b3c638e6fc7e9472f7c3",
+      measurementId: "G-GMZ4RE0ZKT"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    document.getElementById("contact-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("c-name").value.trim();
+      const email = document.getElementById("c-email").value.trim();
+      const message = document.getElementById("c-message").value.trim();
+      const msgEl = document.getElementById("form-msg");
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+      msgEl.classList.add("hidden");
+
+      try {
+        await addDoc(collection(db, "messages"), {
+          name,
+          email,
+          message,
+          createdAt: new Date().toISOString()
+        });
+        msgEl.textContent = "✅ Message bhej diya gaya! Hum jaldi reply karenge.";
+        msgEl.className = "text-sm text-green-400";
+        e.target.reset();
+      } catch (err) {
+        console.error("Firestore error:", err);
+        msgEl.textContent = "❌ Error: " + err.message;
+        msgEl.className = "text-sm text-red-400";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Message";
+        msgEl.classList.remove("hidden");
+      }
+    });
+    </script>
     <script src="assets/common.js"></script>
 </body>
 </html>

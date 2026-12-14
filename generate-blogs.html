@@ -11,7 +11,7 @@
     <h1 class="text-2xl font-bold text-green-400 mb-4">Paisa Plus Blog ZIP Generator</h1>
     <p class="text-gray-300 text-sm mb-4">Click below to download <strong>one ZIP file</strong> containing all 20 blog HTML files inside the <code>blogs/</code> folder.</p>
     <button onclick="downloadZip()" class="w-full bg-green-500 hover:bg-green-600 text-gray-900 font-bold py-3 rounded-lg">Download Blogs ZIP</button>
-    <p id="status" class="mt-4 text-green-400 text-sm"></p>
+    <p id="status" class="mt-4 text-green-400 text-sm font-semibold"></p>
 </div>
 
 <script>
@@ -77,20 +77,27 @@ function makeHtml(i, post) {
 }
 
 async function downloadZip() {
-  document.getElementById("status").textContent = "Generating ZIP... please wait";
-  const zip = new JSZip();
-  const folder = zip.folder("blogs");
-  posts.forEach((post, i) => {
-    folder.file(`post-${i + 1}.html`, makeHtml(i, post));
-  });
-  const blob = await zip.generateAsync({ type: "blob" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "PaisaPlus-Blogs.zip";
-  a.click();
-  URL.revokeObjectURL(a.href);
-  document.getElementById("status").textContent = "Downloaded! Check your Downloads folder.";
+  const status = document.getElementById("status");
+  try {
+    status.textContent = "ZIP ban rahi hai... 2 second wait karein";
+    const zip = new JSZip();
+    const folder = zip.folder("blogs");
+    posts.forEach((post, i) => {
+      folder.file(`post-${i + 1}.html`, makeHtml(i, post));
+    });
+    const blob = await zip.generateAsync({ type: "blob" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "PaisaPlus-Blogs.zip";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+    status.textContent = "✅ Download ho gaya! Apne PC ke Downloads folder (ya Ctrl+J) mein dekhein: PaisaPlus-Blogs.zip";
+  } catch (err) {
+    status.textContent = "Error: " + err.message;
+  }
 }
-<\/script>
+</script>
 </body>
 </html>

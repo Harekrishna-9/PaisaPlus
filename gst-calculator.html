@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GST Calculator - Add or Remove GST, CGST & SGST | Paisa Plus</title>
+    <meta name="description" content="Free online GST Calculator India. Add or remove GST at 5%, 12%, 18%, 28% and get instant CGST, SGST & IGST tax breakdown.">
+    <link rel="canonical" href="https://paisaplus.in/gst-calculator.html">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="bg-gray-900 text-white antialiased min-h-screen flex flex-col">
+
+    <nav class="bg-gray-800 border-b border-gray-700 p-4 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <a href="index.html" class="text-2xl font-bold text-green-400">Paisa Plus</a>
+            <div class="flex flex-wrap gap-3 text-sm md:text-base">
+                <a href="emi-calculator.html" class="hover:text-green-400">EMI</a>
+                <a href="sip-calculator.html" class="hover:text-green-400">SIP</a>
+                <a href="gst-calculator.html" class="text-green-400 font-bold">GST</a>
+                <a href="fd-calculator.html" class="hover:text-green-400">FD</a>
+                <a href="blog.html" class="hover:text-green-400">Blog</a>
+                <a href="faq.html" class="hover:text-green-400">FAQ</a>
+                <a href="about.html" class="text-gray-400 hover:text-green-400">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-4xl mx-auto w-full p-4 md:p-8">
+        <div class="bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-700 shadow-xl">
+            <a href="index.html" class="text-gray-400 hover:text-white mb-4 inline-block text-sm">&larr; Back to Home</a>
+            <h1 class="text-3xl font-bold mb-6 text-green-400">GST Calculator</h1>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-gray-400 mb-1 text-sm">Amount (₹)</label>
+                    <input type="number" id="gst-amount" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 10000">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-400 mb-1 text-sm">GST Rate (%)</label>
+                        <select id="gst-rate" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white">
+                            <option value="5">5%</option>
+                            <option value="12">12%</option>
+                            <option value="18" selected>18%</option>
+                            <option value="28">28%</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-400 mb-1 text-sm">GST Type</label>
+                        <select id="gst-type" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white">
+                            <option value="add">Add GST (Exclusive)</option>
+                            <option value="remove">Remove GST (Inclusive)</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="calculateGST()" class="w-full bg-green-500 hover:bg-green-600 text-gray-900 font-bold py-3 rounded-lg transition mt-4">Calculate GST</button>
+            </div>
+
+            <div id="gst-result" class="mt-6 bg-gray-900 p-6 rounded-lg border border-gray-700 hidden"></div>
+
+            <div class="seo-content mt-10 border-t border-gray-700 pt-6">
+                <h2>What is a GST Calculator?</h2>
+                <p>GST (Goods and Services Tax) is an indirect tax on the supply of goods and services in India. Use our GST calculator to add GST to base price or extract GST from an inclusive price.</p>
+                <h3>CGST, SGST & IGST</h3>
+                <ul>
+                    <li><strong>CGST:</strong> Central GST (half of GST on intra-state sales)</li>
+                    <li><strong>SGST:</strong> State GST (half on intra-state sales)</li>
+                    <li><strong>IGST:</strong> Integrated GST on inter-state sales</li>
+                </ul>
+                <p>Learn more: <a href="blogs/post-3.html">Complete Guide to GST Slabs, CGST, SGST & IGST</a></p>
+            </div>
+        </div>
+    </main>
+
+    <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700 p-4 text-sm text-gray-300 flex flex-wrap justify-between items-center gap-3 z-50 hidden">
+        <span>We use cookies. <a href="privacy-policy.html" class="text-green-400 underline">Privacy Policy</a></span>
+        <button onclick="acceptCookies()" class="bg-green-500 text-gray-900 font-bold px-4 py-2 rounded-lg">Accept</button>
+    </div>
+
+    <footer class="bg-gray-800 text-center p-6 border-t border-gray-700 text-gray-500 text-sm mt-auto">
+        <div class="mb-3 flex flex-wrap justify-center gap-4">
+            <a href="about.html" class="hover:text-white">About</a>
+            <a href="blog.html" class="hover:text-white">Blog</a>
+            <a href="contact.html" class="hover:text-white">Contact</a>
+            <a href="privacy-policy.html" class="hover:text-white">Privacy</a>
+            <a href="terms-and-conditions.html" class="hover:text-white">Terms</a>
+            <a href="disclaimer.html" class="hover:text-white">Disclaimer</a>
+        </div>
+        &copy; <span id="year"></span> Paisa Plus.
+    </footer>
+
+    <script src="assets/common.js"></script>
+    <script>
+        function calculateGST() {
+            const amount = parseFloat(document.getElementById('gst-amount').value);
+            const rate = parseFloat(document.getElementById('gst-rate').value);
+            const type = document.getElementById('gst-type').value;
+            const resultDiv = document.getElementById('gst-result');
+            if (isNaN(amount) || amount <= 0) { alert("Kripya sahi amount daalein!"); return; }
+            let base, gst, total;
+            if (type === 'add') { base = amount; gst = (amount * rate) / 100; total = base + gst; }
+            else { total = amount; base = amount - (amount * (rate / (100 + rate))); gst = total - base; }
+            const resultText = `Base: ₹${base.toFixed(2)}\nCGST: ₹${(gst/2).toFixed(2)}\nSGST: ₹${(gst/2).toFixed(2)}\nTotal: ₹${total.toFixed(2)}`;
+            resultDiv.innerHTML = `<h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">Tax Breakdown</h3>
+                <div class="space-y-2 mb-4">
+                    <div class="flex justify-between"><span>Base Amount:</span> <span>₹${base.toFixed(2)}</span></div>
+                    <div class="flex justify-between"><span>CGST (${rate/2}%):</span> <span class="text-red-400">₹${(gst/2).toFixed(2)}</span></div>
+                    <div class="flex justify-between"><span>SGST (${rate/2}%):</span> <span class="text-red-400">₹${(gst/2).toFixed(2)}</span></div>
+                    <div class="flex justify-between border-t border-gray-700 pt-2"><span>Total:</span> <span class="font-bold text-green-400 text-xl">₹${total.toFixed(2)}</span></div>
+                </div>
+                <button onclick="shareResult('GST Calculation', '${resultText}')" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg text-sm">Share on WhatsApp</button>`;
+            resultDiv.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

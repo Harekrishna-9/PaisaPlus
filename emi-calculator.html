@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMI Calculator - Home, Car & Personal Loan EMI | Paisa Plus</title>
+    <meta name="description" content="Free online EMI Calculator for Home Loan, Car Loan and Personal Loan in India. Calculate monthly EMI, total interest and total payment instantly.">
+    <link rel="canonical" href="https://paisaplus.in/emi-calculator.html">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="bg-gray-900 text-white antialiased min-h-screen flex flex-col">
+
+    <nav class="bg-gray-800 border-b border-gray-700 p-4 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <a href="index.html" class="text-2xl font-bold text-green-400 flex items-center gap-2">Paisa Plus</a>
+            <div class="flex flex-wrap gap-3 text-sm md:text-base">
+                <a href="emi-calculator.html" class="text-green-400 font-bold">EMI</a>
+                <a href="sip-calculator.html" class="hover:text-green-400 transition">SIP</a>
+                <a href="gst-calculator.html" class="hover:text-green-400 transition">GST</a>
+                <a href="fd-calculator.html" class="hover:text-green-400 transition">FD</a>
+                <a href="blog.html" class="hover:text-green-400 transition">Blog</a>
+                <a href="faq.html" class="hover:text-green-400 transition">FAQ</a>
+                <a href="about.html" class="text-gray-400 hover:text-green-400 transition">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-4xl mx-auto w-full p-4 md:p-8">
+        <div class="bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-700 shadow-xl">
+            <a href="index.html" class="text-gray-400 hover:text-white mb-4 inline-block text-sm">&larr; Back to Home</a>
+            <h1 class="text-3xl font-bold mb-6 text-green-400">EMI Calculator</h1>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-gray-400 mb-1 text-sm">Loan Amount (₹)</label>
+                    <input type="number" id="emi-principal" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 500000">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-400 mb-1 text-sm">Interest Rate (%)</label>
+                        <input type="number" id="emi-rate" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 8.5">
+                    </div>
+                    <div>
+                        <label class="block text-gray-400 mb-1 text-sm">Tenure (Years)</label>
+                        <input type="number" id="emi-years" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 20">
+                    </div>
+                </div>
+                <button onclick="calculateEMI()" class="w-full bg-green-500 hover:bg-green-600 text-gray-900 font-bold py-3 rounded-lg transition mt-4">Calculate EMI</button>
+            </div>
+
+            <div id="emi-result" class="mt-6 bg-gray-900 p-6 rounded-lg border border-gray-700 hidden"></div>
+
+            <div class="seo-content mt-10 border-t border-gray-700 pt-6">
+                <h2>What is an EMI Calculator?</h2>
+                <p>An EMI (Equated Monthly Installment) Calculator helps you calculate the fixed monthly payment toward a Home Loan, Car Loan, Personal Loan, or Education Loan. It gives an accurate breakdown of principal and interest over the loan tenure.</p>
+                <h3>EMI Formula</h3>
+                <p class="bg-gray-900 p-3 rounded font-mono text-green-300 text-sm">EMI = P x R x (1+R)^N / [(1+R)^N-1]</p>
+                <ul>
+                    <li><strong>P:</strong> Principal loan amount</li>
+                    <li><strong>R:</strong> Monthly interest rate (Annual / 12 / 100)</li>
+                    <li><strong>N:</strong> Loan tenure in months</li>
+                </ul>
+                <h3>Why Use Paisa Plus EMI Calculator?</h3>
+                <p>Instantly compare bank loan offers from SBI, HDFC, ICICI and avoid manual calculation errors. Check our guide on <a href="blogs/post-1.html">How to Choose the Best Home Loan in 2024</a>.</p>
+            </div>
+
+            <div class="mt-8 border-t border-gray-700 pt-6">
+                <h3 class="text-xl font-bold mb-3">FAQs</h3>
+                <details class="mb-2 text-gray-400 cursor-pointer border-b border-gray-700 pb-2">
+                    <summary class="font-semibold text-gray-300">Does prepaying a loan reduce my EMI?</summary>
+                    <p class="mt-2 text-sm">Yes, part-prepayment reduces your principal, which lowers either your EMI or loan tenure.</p>
+                </details>
+            </div>
+        </div>
+    </main>
+
+    <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700 p-4 text-sm text-gray-300 flex flex-wrap justify-between items-center gap-3 z-50 hidden">
+        <span>We use cookies and Google AdSense. <a href="privacy-policy.html" class="text-green-400 underline">Privacy Policy</a></span>
+        <button onclick="acceptCookies()" class="bg-green-500 text-gray-900 font-bold px-4 py-2 rounded-lg">Accept</button>
+    </div>
+
+    <footer class="bg-gray-800 text-center p-6 border-t border-gray-700 text-gray-500 text-sm mt-auto">
+        <div class="mb-3 flex flex-wrap justify-center gap-4">
+            <a href="about.html" class="hover:text-white">About Us</a>
+            <a href="blog.html" class="hover:text-white">Blog</a>
+            <a href="faq.html" class="hover:text-white">FAQs</a>
+            <a href="contact.html" class="hover:text-white">Contact Us</a>
+            <a href="privacy-policy.html" class="hover:text-white">Privacy Policy</a>
+            <a href="terms-and-conditions.html" class="hover:text-white">Terms & Conditions</a>
+            <a href="disclaimer.html" class="hover:text-white">Disclaimer</a>
+        </div>
+        &copy; <span id="year"></span> Paisa Plus.
+    </footer>
+
+    <script src="assets/common.js"></script>
+    <script>
+        function calculateEMI() {
+            const P = parseFloat(document.getElementById('emi-principal').value);
+            const rate = parseFloat(document.getElementById('emi-rate').value);
+            const years = parseFloat(document.getElementById('emi-years').value);
+            const resultDiv = document.getElementById('emi-result');
+            if (isNaN(P) || isNaN(rate) || isNaN(years) || P <= 0 || rate <= 0 || years <= 0) { alert("Kripya sahi values daalein!"); return; }
+            const r = (rate / 12) / 100;
+            const n = years * 12;
+            const emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+            const totalPayment = emi * n;
+            const totalInterest = totalPayment - P;
+            const resultText = `Monthly EMI: ₹${emi.toFixed(0)}\nTotal Interest: ₹${totalInterest.toFixed(0)}\nTotal Payment: ₹${totalPayment.toFixed(0)}`;
+            resultDiv.innerHTML = `<h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">Loan Breakdown</h3>
+                <div class="space-y-2 mb-4">
+                    <div class="flex justify-between"><span class="text-gray-400">Monthly EMI:</span> <span class="font-bold text-green-400 text-xl">₹${emi.toFixed(0)}</span></div>
+                    <div class="flex justify-between"><span class="text-gray-400">Principal:</span> <span>₹${P.toFixed(0)}</span></div>
+                    <div class="flex justify-between"><span class="text-gray-400">Total Interest:</span> <span class="text-red-400">₹${totalInterest.toFixed(0)}</span></div>
+                    <div class="flex justify-between border-t border-gray-700 pt-2"><span>Total Payment:</span> <span>₹${totalPayment.toFixed(0)}</span></div>
+                </div>
+                <button onclick="shareResult('EMI Calculation', '${resultText}')" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg text-sm">Share on WhatsApp</button>`;
+            resultDiv.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

@@ -39,17 +39,20 @@
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label class="block text-gray-400 mb-1 text-sm">Expected Return (%)</label>
-                        <input type="number" id="sip-rate" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 12">
+                        <input type="number" step="0.5" id="sip-rate" value="12" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 12">
                     </div>
                     <div>
                         <label class="block text-gray-400 mb-1 text-sm">Time Period (Years)</label>
-                        <input type="number" id="sip-years" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 10">
+                        <input type="number" id="sip-years" value="10" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 10">
                     </div>
                 </div>
                 <button onclick="calculateSIP()" class="w-full bg-green-500 hover:bg-green-600 text-gray-900 font-bold py-3 rounded-lg transition mt-4">Calculate Returns</button>
             </div>
 
             <div id="sip-result" class="mt-6 bg-gray-900 p-6 rounded-lg border border-gray-700 hidden"></div>
+
+            <!-- Affiliate Banner Slot -->
+            <div data-affiliate-slot="sip"></div>
 
             <div class="seo-content mt-10 border-t border-gray-700 pt-6">
                 <h2>What is a SIP Calculator?</h2>
@@ -62,7 +65,7 @@
                     <li><strong>i:</strong> Monthly return rate</li>
                     <li><strong>n:</strong> Total months</li>
                 </ul>
-                <p>Read our guide: <a href="blogs/post-2.html">SIP vs Lump Sum: Which is Better?</a></p>
+                <p>Read our guide: <a href="blog.html">SIP vs Lump Sum: Which is Better?</a></p>
             </div>
         </div>
     </main>
@@ -84,29 +87,60 @@
         &copy; <span id="year"></span> Paisa Plus.
     </footer>
 
-    <script src="assets/common.js"></script>
-    <script>
-        function calculateSIP() {
-            const P = parseFloat(document.getElementById('sip-amount').value);
-            const r = parseFloat(document.getElementById('sip-rate').value);
-            const years = parseFloat(document.getElementById('sip-years').value);
-            const resultDiv = document.getElementById('sip-result');
-            if (isNaN(P) || isNaN(r) || isNaN(years) || P <= 0 || years <= 0) { alert("Kripya sahi values daalein!"); return; }
-            const n = years * 12;
-            const i = (r / 100) / 12;
-            let maturityValue = i === 0 ? P * n : P * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
-            const invested = P * n;
-            const wealth = maturityValue - invested;
-            const resultText = `Invested: ₹${invested.toFixed(0)}\nWealth Gained: ₹${wealth.toFixed(0)}\nMaturity Value: ₹${maturityValue.toFixed(0)}`;
-            resultDiv.innerHTML = `<h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">Wealth Breakdown</h3>
-                <div class="space-y-2 mb-4">
-                    <div class="flex justify-between"><span class="text-gray-400">Invested:</span> <span>₹${invested.toFixed(0)}</span></div>
-                    <div class="flex justify-between"><span class="text-gray-400">Wealth Gained:</span> <span class="text-green-400">₹${wealth.toFixed(0)}</span></div>
-                    <div class="flex justify-between border-t border-gray-700 pt-2"><span>Maturity Value:</span> <span class="font-bold text-green-400 text-xl">₹${maturityValue.toFixed(0)}</span></div>
-                </div>
-                <button onclick="shareResult('SIP Calculation', '${resultText}')" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg text-sm">Share on WhatsApp</button>`;
-            resultDiv.classList.remove('hidden');
+    <script type="module">
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA7mH3R1sVZAiNiWFoM9dr_kprTpE_QiSU",
+      authDomain: "paisapluse-b46a4.firebaseapp.com",
+      projectId: "paisapluse-b46a4",
+      storageBucket: "paisapluse-b46a4.firebasestorage.app",
+      messagingSenderId: "50936394874",
+      appId: "1:50936394874:web:37b3c638e6fc7e9472f7c3",
+      measurementId: "G-GMZ4RE0ZKT"
+    };
+    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    (async () => {
+      try {
+        const snap = await getDoc(doc(db, "settings", "site"));
+        if (snap.exists()) {
+          const rates = snap.data().calculator_rates || {};
+          if (rates.sip_rate) document.getElementById("sip-rate").value = rates.sip_rate;
+          if (rates.sip_years) document.getElementById("sip-years").value = rates.sip_years;
         }
+      } catch (e) {}
+    })();
+
+    window.calculateSIP = function() {
+        const P = parseFloat(document.getElementById('sip-amount').value);
+        const r = parseFloat(document.getElementById('sip-rate').value);
+        const years = parseFloat(document.getElementById('sip-years').value);
+        const resultDiv = document.getElementById('sip-result');
+        if (isNaN(P) || isNaN(r) || isNaN(years) || P <= 0 || years <= 0) {
+            alert("Kripya sahi values daalein!"); return;
+        }
+        const n = years * 12;
+        const i = (r / 100) / 12;
+        let maturityValue = i === 0 ? P * n : P * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
+        const invested = P * n;
+        const wealth = maturityValue - invested;
+        const resultText = `Invested: ₹${invested.toFixed(0)}\nWealth Gained: ₹${wealth.toFixed(0)}\nMaturity Value: ₹${maturityValue.toFixed(0)}`;
+
+        resultDiv.innerHTML = `<h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">Wealth Breakdown</h3>
+            <div class="space-y-2 mb-4">
+                <div class="flex justify-between"><span class="text-gray-400">Invested:</span> <span>₹${invested.toFixed(0)}</span></div>
+                <div class="flex justify-between"><span class="text-gray-400">Wealth Gained:</span> <span class="text-green-400">₹${wealth.toFixed(0)}</span></div>
+                <div class="flex justify-between border-t border-gray-700 pt-2"><span>Maturity Value:</span> <span class="font-bold text-green-400 text-xl">₹${maturityValue.toFixed(0)}</span></div>
+            </div>
+            <button onclick="shareResult('SIP Calculation', '${resultText}')" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg text-sm">Share on WhatsApp</button>`;
+        resultDiv.classList.remove('hidden');
+
+        if (window.trackToolUsage) window.trackToolUsage('sip');
+    };
     </script>
+    <script type="module" src="assets/common.js"></script>
 </body>
 </html>

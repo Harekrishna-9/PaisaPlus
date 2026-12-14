@@ -3,718 +3,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paisa Plus - Smart Finance Tools, Calculators & Guides</title>
-    <meta name="description" content="Free online EMI, SIP, FD and GST calculators for India. Read 20+ financial guides, tips and resources to manage your money better with Paisa Plus.">
-    <meta name="keywords" content="EMI calculator, SIP calculator, GST calculator, FD calculator, financial tools India, paisa plus, finance blog india, home loan guide, mutual fund sip">
-    <!-- Tailwind CSS -->
+    <title>Paisa Plus - Free EMI, SIP, GST & FD Calculators India</title>
+    <meta name="description" content="Free online EMI, SIP, FD and GST calculators for India. Fast, accurate financial tools and 20+ guides for smart Indians.">
+    <link rel="canonical" href="https://paisaplus.in/">
     <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        .fade-in { animation: fadeIn 0.3s ease-in-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        details > summary { list-style: none; }
-        details > summary::-webkit-details-marker { display: none; }
-        details[open] summary ~ * { animation: fadeIn 0.3s ease-in-out; }
-        .seo-content h2 { font-size: 1.4rem; font-weight: bold; color: #4ade80; margin-bottom: 0.75rem; margin-top: 1.75rem; }
-        .seo-content h3 { font-size: 1.15rem; font-weight: bold; color: #f3f4f6; margin-bottom: 0.5rem; margin-top: 1.25rem; }
-        .seo-content p { color: #d1d5db; margin-bottom: 1rem; line-height: 1.7; font-size: 0.95rem; }
-        .seo-content ul { list-style-type: disc; padding-left: 1.5rem; color: #d1d5db; margin-bottom: 1rem; font-size: 0.95rem; }
-        .seo-content li { margin-bottom: 0.4rem; }
-    </style>
+    <link rel="stylesheet" href="assets/style.css">
 </head>
-<body class="bg-gray-900 text-white font-sans antialiased min-h-screen flex flex-col">
+<body class="bg-gray-900 text-white antialiased min-h-screen flex flex-col">
 
-    <!-- Navbar -->
     <nav class="bg-gray-800 border-b border-gray-700 p-4 sticky top-0 z-50">
         <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
-            <a href="#" onclick="showPage('home')" class="text-2xl font-bold text-green-400 flex items-center gap-2">
+            <a href="index.html" class="text-2xl font-bold text-green-400 flex items-center gap-2">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
                 Paisa Plus
             </a>
-            <div class="flex flex-wrap gap-3 text-sm md:text-base items-center">
-                <a href="#" onclick="showPage('emi')" class="hover:text-green-400 transition">EMI</a>
-                <a href="#" onclick="showPage('sip')" class="hover:text-green-400 transition">SIP</a>
-                <a href="#" onclick="showPage('gst')" class="hover:text-green-400 transition">GST</a>
-                <a href="#" onclick="showPage('fd')" class="hover:text-green-400 transition">FD</a>
-                <a href="#" onclick="showPage('blog')" class="hover:text-green-400 transition font-semibold text-green-400">Blog (20+)</a>
-                <a href="#" onclick="showPage('faq')" class="hover:text-green-400 transition">FAQ</a>
-                <a href="#" onclick="showPage('about')" class="text-gray-400 hover:text-green-400 transition">About</a>
+            <div class="flex flex-wrap gap-3 text-sm md:text-base">
+                <a href="emi-calculator.html" class="hover:text-green-400 transition">EMI</a>
+                <a href="sip-calculator.html" class="hover:text-green-400 transition">SIP</a>
+                <a href="gst-calculator.html" class="hover:text-green-400 transition">GST</a>
+                <a href="fd-calculator.html" class="hover:text-green-400 transition">FD</a>
+                <a href="blog.html" class="hover:text-green-400 transition font-semibold text-green-400">Blog</a>
+                <a href="faq.html" class="hover:text-green-400 transition">FAQ</a>
+                <a href="about.html" class="text-gray-400 hover:text-green-400 transition">About</a>
             </div>
         </div>
     </nav>
 
-    <!-- Main Content Area -->
     <main class="flex-grow max-w-6xl mx-auto w-full p-4 md:p-8">
+        <div class="text-center mb-12 mt-6">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Your Everyday <span class="text-green-400">Financial Calculators</span></h1>
+            <p class="text-gray-400 text-lg">Fast, accurate, and 100% free tools for smart Indians.</p>
+        </div>
 
-        <!-- ================= HOME PAGE ================= -->
-        <section id="home-page" class="fade-in">
-            <div class="text-center mb-12 mt-8">
-                <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Your Everyday <span class="text-green-400">Financial Calculators</span></h1>
-                <p class="text-gray-400 text-lg">Fast, accurate, and 100% free tools for smart Indians.</p>
-            </div>
-            
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-                <!-- EMI Card -->
-                <div onclick="showPage('emi')" class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-green-400 cursor-pointer transition transform hover:-translate-y-1 shadow-lg">
-                    <div class="bg-red-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-red-400">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-                    </div>
-                    <h2 class="text-xl font-bold mb-2">EMI Calculator</h2>
-                    <p class="text-gray-400 text-sm">Calculate monthly EMI for Home, Car & Personal loans.</p>
-                </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+            <a href="emi-calculator.html" class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-green-400 transition transform hover:-translate-y-1 shadow-lg block">
+                <div class="bg-red-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-red-400 font-bold">₹</div>
+                <h2 class="text-xl font-bold mb-2">EMI Calculator</h2>
+                <p class="text-gray-400 text-sm">Calculate monthly EMI for Home, Car & Personal loans.</p>
+            </a>
+            <a href="sip-calculator.html" class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-green-400 transition transform hover:-translate-y-1 shadow-lg block">
+                <div class="bg-purple-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-purple-400 font-bold">📈</div>
+                <h2 class="text-xl font-bold mb-2">SIP Calculator</h2>
+                <p class="text-gray-400 text-sm">Calculate mutual fund investment returns and wealth.</p>
+            </a>
+            <a href="gst-calculator.html" class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-green-400 transition transform hover:-translate-y-1 shadow-lg block">
+                <div class="bg-blue-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-blue-400 font-bold">%</div>
+                <h2 class="text-xl font-bold mb-2">GST Calculator</h2>
+                <p class="text-gray-400 text-sm">Add or remove GST, get breakdown of CGST & SGST.</p>
+            </a>
+            <a href="fd-calculator.html" class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-green-400 transition transform hover:-translate-y-1 shadow-lg block">
+                <div class="bg-yellow-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-yellow-400 font-bold">🏦</div>
+                <h2 class="text-xl font-bold mb-2">FD Calculator</h2>
+                <p class="text-gray-400 text-sm">Calculate fixed deposit maturity amount & interest.</p>
+            </a>
+        </div>
 
-                <!-- SIP Card -->
-                <div onclick="showPage('sip')" class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-green-400 cursor-pointer transition transform hover:-translate-y-1 shadow-lg">
-                    <div class="bg-purple-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-purple-400">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path></svg>
-                    </div>
-                    <h2 class="text-xl font-bold mb-2">SIP Calculator</h2>
-                    <p class="text-gray-400 text-sm">Calculate mutual fund investment returns and wealth.</p>
-                </div>
-
-                <!-- GST Card -->
-                <div onclick="showPage('gst')" class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-green-400 cursor-pointer transition transform hover:-translate-y-1 shadow-lg">
-                    <div class="bg-blue-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-blue-400">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-                    </div>
-                    <h2 class="text-xl font-bold mb-2">GST Calculator</h2>
-                    <p class="text-gray-400 text-sm">Add or remove GST, get breakdown of CGST & SGST.</p>
-                </div>
-
-                <!-- FD Card -->
-                <div onclick="showPage('fd')" class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-green-400 cursor-pointer transition transform hover:-translate-y-1 shadow-lg">
-                    <div class="bg-yellow-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-yellow-400">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    </div>
-                    <h2 class="text-xl font-bold mb-2">FD Calculator</h2>
-                    <p class="text-gray-400 text-sm">Calculate fixed deposit maturity amount & interest.</p>
-                </div>
-            </div>
-
-            <!-- Home Page SEO Content -->
-            <div class="seo-content bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-700">
-                <h2>Why Financial Planning is Important for Every Indian?</h2>
-                <p>Financial planning is not just for the wealthy; it is a necessity for everyone. Whether you are a salaried employee, a business owner, or a student, managing your money effectively ensures a secure future. Tools like <strong>EMI calculators</strong>, <strong>SIP calculators</strong>, and <strong>FD calculators</strong> act as your first step towards financial literacy.</p>
-                <p>At Paisa Plus, our mission is to democratize financial knowledge. By providing free, accurate, and easy-to-use calculators along with 20+ in-depth financial guides, we help you make informed decisions without any complex math.</p>
-                
-                <h3>How to Use Paisa Plus Tools?</h3>
-                <ul>
-                    <li><strong>Step 1:</strong> Choose the calculator you need (EMI, SIP, GST, or FD) from the menu above.</li>
-                    <li><strong>Step 2:</strong> Enter your values like Principal Amount, Interest Rate, and Tenure.</li>
-                    <li><strong>Step 3:</strong> Click "Calculate" to see an instant breakdown of your investments or loans.</li>
-                    <li><strong>Step 4:</strong> Use the WhatsApp share button to save or share your results.</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- ================= EMI PAGE ================= -->
-        <section id="emi-page" class="hidden fade-in max-w-4xl mx-auto">
-            <div class="bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-700 shadow-xl">
-                <button onclick="showPage('home')" class="text-gray-400 hover:text-white mb-4 flex items-center gap-1 text-sm">&larr; Back to Home</button>
-                <h1 class="text-3xl font-bold mb-6 text-green-400">EMI Calculator</h1>
-                
-                <div class="space-y-4">
-                    <div>
-                        <label class="block text-gray-400 mb-1 text-sm">Loan Amount (₹)</label>
-                        <input type="number" id="emi-principal" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 500000">
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-gray-400 mb-1 text-sm">Interest Rate (%)</label>
-                            <input type="number" id="emi-rate" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 8.5">
-                        </div>
-                        <div>
-                            <label class="block text-gray-400 mb-1 text-sm">Tenure (Years)</label>
-                            <input type="number" id="emi-years" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 20">
-                        </div>
-                    </div>
-                    <button onclick="calculateEMI()" class="w-full bg-green-500 hover:bg-green-600 text-gray-900 font-bold py-3 rounded-lg transition mt-4">Calculate EMI</button>
-                </div>
-
-                <div id="emi-result" class="mt-6 bg-gray-900 p-6 rounded-lg border border-gray-700 hidden"></div>
-
-                <div class="seo-content mt-10 border-t border-gray-700 pt-6">
-                    <h2>What is an EMI Calculator?</h2>
-                    <p>An EMI (Equated Monthly Installment) Calculator is a simple online tool that helps you calculate the fixed amount you need to pay to your lender every month to repay a loan. Whether you are taking a Home Loan, Car Loan, Personal Loan, or Education Loan, an EMI calculator gives you an accurate picture of your monthly financial obligation.</p>
-                    
-                    <h3>How is EMI Calculated?</h3>
-                    <p>The mathematical formula used to calculate EMI is:</p>
-                    <p class="bg-gray-900 p-3 rounded font-mono text-green-300 text-sm">EMI = P x R x (1+R)^N / [(1+R)^N-1]</p>
-                    <ul>
-                        <li><strong>P (Principal):</strong> The total amount you borrow.</li>
-                        <li><strong>R (Interest Rate):</strong> The monthly interest rate (Annual rate divided by 12 months).</li>
-                        <li><strong>N (Tenure):</strong> The total number of months you have to repay the loan.</li>
-                    </ul>
-
-                    <h3>Why use the Paisa Plus EMI Calculator?</h3>
-                    <p>Manual calculation is time-consuming and prone to errors. With Paisa Plus, you can instantly see your monthly EMI, the total interest you will pay over the loan tenure, and the total payment amount. This helps you plan your budget better and compare different loan offers from various banks like SBI, HDFC, and ICICI.</p>
-                </div>
-
-                <div class="mt-8 border-t border-gray-700 pt-6">
-                    <h3 class="text-xl font-bold mb-3 text-white">FAQs</h3>
-                    <details class="mb-2 text-gray-400 cursor-pointer border-b border-gray-700 pb-2"><summary class="font-semibold text-gray-300">Does prepaying a loan reduce my EMI?</summary><p class="mt-2 text-sm">Yes, making a part-prepayment reduces your principal amount, which can either reduce your EMI or your loan tenure depending on the bank's policy.</p></details>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= SIP PAGE ================= -->
-        <section id="sip-page" class="hidden fade-in max-w-4xl mx-auto">
-            <div class="bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-700 shadow-xl">
-                <button onclick="showPage('home')" class="text-gray-400 hover:text-white mb-4 flex items-center gap-1 text-sm">&larr; Back to Home</button>
-                <h1 class="text-3xl font-bold mb-6 text-green-400">SIP Calculator</h1>
-                
-                <div class="space-y-4">
-                    <div>
-                        <label class="block text-gray-400 mb-1 text-sm">Monthly Investment (₹)</label>
-                        <input type="number" id="sip-amount" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 5000">
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-gray-400 mb-1 text-sm">Expected Return (%)</label>
-                            <input type="number" id="sip-rate" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 12">
-                        </div>
-                        <div>
-                            <label class="block text-gray-400 mb-1 text-sm">Time Period (Years)</label>
-                            <input type="number" id="sip-years" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 10">
-                        </div>
-                    </div>
-                    <button onclick="calculateSIP()" class="w-full bg-green-500 hover:bg-green-600 text-gray-900 font-bold py-3 rounded-lg transition mt-4">Calculate Returns</button>
-                </div>
-
-                <div id="sip-result" class="mt-6 bg-gray-900 p-6 rounded-lg border border-gray-700 hidden"></div>
-
-                <div class="seo-content mt-10 border-t border-gray-700 pt-6">
-                    <h2>What is a SIP Calculator?</h2>
-                    <p>A Systematic Investment Plan (SIP) is a disciplined way to invest in mutual funds where you invest a fixed amount regularly (monthly, quarterly, etc.). A SIP Calculator helps you estimate the future value of your mutual fund investments based on your monthly contribution, expected rate of return, and investment duration.</p>
-                    
-                    <h3>The Power of Compounding</h3>
-                    <p>SIP works on the principle of compounding. Our SIP calculator uses the following formula to estimate your wealth:</p>
-                    <p class="bg-gray-900 p-3 rounded font-mono text-green-300 text-sm">M = P × ({[1 + i]^n – 1} / i) × (1 + i)</p>
-                    <ul>
-                        <li><strong>M:</strong> Maturity Value (Total Wealth)</li>
-                        <li><strong>P:</strong> Monthly Investment Amount</li>
-                        <li><strong>i:</strong> Monthly rate of return (Annual rate / 12)</li>
-                        <li><strong>n:</strong> Total number of monthly installments</li>
-                    </ul>
-
-                    <h3>Benefits of Investing in SIP</h3>
-                    <ul>
-                        <li><strong>Rupee Cost Averaging:</strong> You buy more units when prices are low and fewer when prices are high.</li>
-                        <li><strong>Discipline:</strong> It instills a habit of saving regularly.</li>
-                        <li><strong>Flexibility:</strong> You can start with as low as ₹500.</li>
-                    </ul>
-                </div>
-
-                <div class="mt-8 border-t border-gray-700 pt-6">
-                    <h3 class="text-xl font-bold mb-3 text-white">FAQs</h3>
-                    <details class="mb-2 text-gray-400 cursor-pointer border-b border-gray-700 pb-2"><summary class="font-semibold text-gray-300">Is SIP better than Lump Sum investment?</summary><p class="mt-2 text-sm">SIP reduces the risk of market volatility through rupee cost averaging, making it generally safer for beginners compared to lump sum investments.</p></details>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= GST PAGE ================= -->
-        <section id="gst-page" class="hidden fade-in max-w-4xl mx-auto">
-            <div class="bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-700 shadow-xl">
-                <button onclick="showPage('home')" class="text-gray-400 hover:text-white mb-4 flex items-center gap-1 text-sm">&larr; Back to Home</button>
-                <h1 class="text-3xl font-bold mb-6 text-green-400">GST Calculator</h1>
-                
-                <div class="space-y-4">
-                    <div>
-                        <label class="block text-gray-400 mb-1 text-sm">Amount (₹)</label>
-                        <input type="number" id="gst-amount" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 10000">
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-gray-400 mb-1 text-sm">GST Rate (%)</label>
-                            <select id="gst-rate" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400">
-                                <option value="5">5%</option>
-                                <option value="12">12%</option>
-                                <option value="18" selected>18%</option>
-                                <option value="28">28%</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-gray-400 mb-1 text-sm">GST Type</label>
-                            <select id="gst-type" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400">
-                                <option value="add">Add GST (Exclusive)</option>
-                                <option value="remove">Remove GST (Inclusive)</option>
-                            </select>
-                        </div>
-                    </div>
-                    <button onclick="calculateGST()" class="w-full bg-green-500 hover:bg-green-600 text-gray-900 font-bold py-3 rounded-lg transition mt-4">Calculate GST</button>
-                </div>
-
-                <div id="gst-result" class="mt-6 bg-gray-900 p-6 rounded-lg border border-gray-700 hidden"></div>
-
-                <div class="seo-content mt-10 border-t border-gray-700 pt-6">
-                    <h2>What is a GST Calculator?</h2>
-                    <p>GST (Goods and Services Tax) is an indirect tax levied on the supply of goods and services in India. A GST Calculator helps businesses, shopkeepers, and consumers calculate the exact tax amount on a product or service. You can use it to either add GST to the base price (Exclusive) or extract GST from the final price (Inclusive).</p>
-                    
-                    <h3>Understanding CGST, SGST, and IGST</h3>
-                    <p>For intra-state transactions (within the same state), the GST is divided equally into two parts:</p>
-                    <ul>
-                        <li><strong>CGST (Central GST):</strong> Goes to the Central Government.</li>
-                        <li><strong>SGST (State GST):</strong> Goes to the State Government.</li>
-                    </ul>
-                    <p>For inter-state transactions (between two different states), <strong>IGST (Integrated GST)</strong> is charged, which is collected by the Central Government.</p>
-
-                    <h3>GST Slabs in India</h3>
-                    <ul>
-                        <li><strong>0%:</strong> Essential food items, healthcare, education.</li>
-                        <li><strong>5%:</strong> Basic necessities, some packaged food.</li>
-                        <li><strong>12%:</strong> Processed foods, business-class air tickets.</li>
-                        <li><strong>18%:</strong> Most services, electronics, IT products.</li>
-                        <li><strong>28%:</strong> Luxury items, automobiles, tobacco.</li>
-                    </ul>
-                </div>
-
-                <div class="mt-8 border-t border-gray-700 pt-6">
-                    <h3 class="text-xl font-bold mb-3 text-white">FAQs</h3>
-                    <details class="mb-2 text-gray-400 cursor-pointer border-b border-gray-700 pb-2"><summary class="font-semibold text-gray-300">Who needs to register for GST?</summary><p class="mt-2 text-sm">Businesses with an annual turnover exceeding ₹40 lakhs (for goods) and ₹20 lakhs (for services) must register for GST.</p></details>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= FD PAGE ================= -->
-        <section id="fd-page" class="hidden fade-in max-w-4xl mx-auto">
-            <div class="bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-700 shadow-xl">
-                <button onclick="showPage('home')" class="text-gray-400 hover:text-white mb-4 flex items-center gap-1 text-sm">&larr; Back to Home</button>
-                <h1 class="text-3xl font-bold mb-6 text-green-400">FD Calculator</h1>
-                
-                <div class="space-y-4">
-                    <div>
-                        <label class="block text-gray-400 mb-1 text-sm">Total Investment (₹)</label>
-                        <input type="number" id="fd-amount" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 100000">
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-gray-400 mb-1 text-sm">Interest Rate (%)</label>
-                            <input type="number" id="fd-rate" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 7.1">
-                        </div>
-                        <div>
-                            <label class="block text-gray-400 mb-1 text-sm">Time Period (Years)</label>
-                            <input type="number" id="fd-years" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 5">
-                        </div>
-                    </div>
-                    <button onclick="calculateFD()" class="w-full bg-green-500 hover:bg-green-600 text-gray-900 font-bold py-3 rounded-lg transition mt-4">Calculate FD Returns</button>
-                </div>
-
-                <div id="fd-result" class="mt-6 bg-gray-900 p-6 rounded-lg border border-gray-700 hidden"></div>
-
-                <div class="seo-content mt-10 border-t border-gray-700 pt-6">
-                    <h2>What is an FD Calculator?</h2>
-                    <p>A Fixed Deposit (FD) is one of the safest investment options in India. You deposit a lump sum amount with a bank or NBFC for a fixed tenure and earn a guaranteed interest rate. An FD Calculator helps you calculate the exact maturity amount and the interest you will earn at the end of the tenure.</p>
-                    
-                    <h3>How is FD Interest Calculated?</h3>
-                    <p>Most banks in India calculate FD interest using <strong>Quarterly Compounding</strong>. The formula is:</p>
-                    <p class="bg-gray-900 p-3 rounded font-mono text-green-300 text-sm">M = P × (1 + r/n)^(n × t)</p>
-                    <ul>
-                        <li><strong>M:</strong> Maturity Amount</li>
-                        <li><strong>P:</strong> Principal Amount (Your Investment)</li>
-                        <li><strong>r:</strong> Annual Interest Rate (in decimals)</li>
-                        <li><strong>n:</strong> Number of times interest is compounded per year (4 for quarterly)</li>
-                        <li><strong>t:</strong> Time in years</li>
-                    </ul>
-
-                    <h3>Cumulative vs Non-Cumulative FD</h3>
-                    <ul>
-                        <li><strong>Cumulative FD:</strong> Interest is reinvested, and you get the total amount at maturity. Best for wealth creation.</li>
-                        <li><strong>Non-Cumulative FD:</strong> Interest is paid out monthly or quarterly. Best for regular income.</li>
-                    </ul>
-                </div>
-
-                <div class="mt-8 border-t border-gray-700 pt-6">
-                    <h3 class="text-xl font-bold mb-3 text-white">FAQs</h3>
-                    <details class="mb-2 text-gray-400 cursor-pointer border-b border-gray-700 pb-2"><summary class="font-semibold text-gray-300">Is FD interest taxable?</summary><p class="mt-2 text-sm">Yes, the interest earned on FDs is fully taxable as per your income tax slab. Banks also deduct TDS if the interest exceeds ₹40,000 in a year.</p></details>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= BLOG LIST PAGE (20 POSTS) ================= -->
-        <section id="blog-page" class="hidden fade-in max-w-6xl mx-auto">
-            <button onclick="showPage('home')" class="text-gray-400 hover:text-white mb-4 flex items-center gap-1 text-sm">&larr; Back to Home</button>
-            <div class="mb-8 border-b border-gray-700 pb-4">
-                <h1 class="text-3xl md:text-4xl font-bold text-green-400">Financial Guides & Resources</h1>
-                <p class="text-gray-400 mt-2">Explore 20+ in-depth articles on loans, mutual funds, taxes, GST, and fixed deposits in India.</p>
-            </div>
-            
-            <!-- Dynamic Blog Grid Container -->
-            <div id="blog-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Populated by JS -->
-            </div>
-        </section>
-
-        <!-- ================= DYNAMIC ARTICLE VIEWER PAGE ================= -->
-        <section id="article-view-page" class="hidden fade-in max-w-4xl mx-auto bg-gray-800 p-6 md:p-10 rounded-xl border border-gray-700 shadow-xl">
-            <button onclick="showPage('blog')" class="text-gray-400 hover:text-white mb-6 flex items-center gap-1 text-sm">&larr; Back to All Blogs</button>
-            <div id="article-content"></div>
-        </section>
-
-        <!-- ================= FAQ PAGE ================= -->
-        <section id="faq-page" class="hidden fade-in max-w-3xl mx-auto bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-700 shadow-xl">
-            <button onclick="showPage('home')" class="text-gray-400 hover:text-white mb-4 flex items-center gap-1 text-sm">&larr; Back to Home</button>
-            <h1 class="text-3xl font-bold mb-6 text-green-400">Frequently Asked Questions</h1>
-            
-            <div class="space-y-4">
-                <details class="bg-gray-900 rounded-lg p-4 cursor-pointer border border-gray-700"><summary class="font-semibold text-gray-200 text-lg">Is Paisa Plus free to use?</summary><p class="mt-3 text-gray-400 text-sm">Yes, all the calculators and guides on Paisa Plus are 100% free. You do not need to create an account or pay any hidden charges.</p></details>
-                <details class="bg-gray-900 rounded-lg p-4 cursor-pointer border border-gray-700"><summary class="font-semibold text-gray-200 text-lg">How accurate are these financial calculators?</summary><p class="mt-3 text-gray-400 text-sm">Our calculators use standard mathematical formulas prescribed by banks and financial institutions in India. Results are for informational purposes only.</p></details>
-                <details class="bg-gray-900 rounded-lg p-4 cursor-pointer border border-gray-700"><summary class="font-semibold text-gray-200 text-lg">Do you save my financial data?</summary><p class="mt-3 text-gray-400 text-sm">Absolutely not. All calculations happen directly in your web browser. We do not store or transmit any numbers you enter.</p></details>
-                <details class="bg-gray-900 rounded-lg p-4 cursor-pointer border border-gray-700"><summary class="font-semibold text-gray-200 text-lg">How does Paisa Plus make money if it's free?</summary><p class="mt-3 text-gray-400 text-sm">We display advertisements (like Google AdSense) on our website. This helps us keep the tools and guides free for everyone.</p></details>
-            </div>
-        </section>
-
-        <!-- ================= ABOUT US PAGE ================= -->
-        <section id="about-page" class="hidden fade-in max-w-3xl mx-auto bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-700 shadow-xl">
-            <button onclick="showPage('home')" class="text-gray-400 hover:text-white mb-4 flex items-center gap-1 text-sm">&larr; Back to Home</button>
-            <h1 class="text-3xl font-bold mb-4 text-green-400">About Paisa Plus</h1>
-            <p class="text-gray-300 mb-4 leading-relaxed">Welcome to Paisa Plus, your trusted destination for fast, accurate, and free financial calculators and educational guides. Our mission is to simplify personal finance for every Indian.</p>
-            <p class="text-gray-300 mb-4 leading-relaxed">Whether you are planning a home loan, calculating your mutual fund SIP returns, or checking GST on a product, our tools are designed to give you instant results without any hassle.</p>
-            
-            <h3 class="text-xl font-bold text-white mt-6 mb-2">About the Author</h3>
-            <p class="text-gray-300 mb-4 leading-relaxed"><strong>Harekrishna Patel</strong> is a personal finance enthusiast and web developer. He created Paisa Plus to help everyday Indians make better financial decisions by providing free digital tools and in-depth guides.</p>
-            <p class="text-gray-300 leading-relaxed">We do not charge any fees for using our calculators. Our website is supported by advertisements.</p>
-        </section>
-
-        <!-- ================= CONTACT PAGE ================= -->
-        <section id="contact-page" class="hidden fade-in max-w-2xl mx-auto bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-700 shadow-xl">
-            <button onclick="showPage('home')" class="text-gray-400 hover:text-white mb-4 flex items-center gap-1 text-sm">&larr; Back to Home</button>
-            <h1 class="text-3xl font-bold mb-4 text-green-400">Contact Us</h1>
-            <p class="text-gray-400 mb-6 text-sm">Have any questions, feedback, or business inquiries? Fill out the form below or email us directly at <strong>contact@paisaplus.in</strong>.</p>
-            <form onsubmit="event.preventDefault(); alert('Thank you! Your message has been sent.');" class="space-y-4">
-                <div>
-                    <label class="block text-gray-400 text-sm mb-1">Your Name</label>
-                    <input type="text" required class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400">
-                </div>
-                <div>
-                    <label class="block text-gray-400 text-sm mb-1">Your Email</label>
-                    <input type="email" required class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400">
-                </div>
-                <div>
-                    <label class="block text-gray-400 text-sm mb-1">Message</label>
-                    <textarea rows="4" required class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400"></textarea>
-                </div>
-                <button type="submit" class="w-full bg-green-500 hover:bg-green-600 text-gray-900 font-bold py-3 rounded-lg transition">Send Message</button>
-            </form>
-        </section>
-
-        <!-- ================= PRIVACY POLICY PAGE ================= -->
-        <section id="privacy-page" class="hidden fade-in max-w-3xl mx-auto bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-700 shadow-xl">
-            <button onclick="showPage('home')" class="text-gray-400 hover:text-white mb-4 flex items-center gap-1 text-sm">&larr; Back to Home</button>
-            <h1 class="text-3xl font-bold mb-4 text-green-400">Privacy Policy</h1>
-            <p class="text-gray-300 mb-4 leading-relaxed">At Paisa Plus, accessible from paisaplus.in, one of our main priorities is the privacy of our visitors. This Privacy Policy document contains types of information that is collected and recorded by Paisa Plus and how we use it.</p>
-            <p class="text-gray-300 mb-4 leading-relaxed"><strong>Log Files:</strong> Paisa Plus follows a standard procedure of using log files. The information collected includes IP addresses, browser type, ISP, date and time stamp, referring/exit pages, and number of clicks.</p>
-            <p class="text-gray-300 leading-relaxed"><strong>Google DoubleClick DART Cookie:</strong> Google is a third-party vendor on our site. It uses cookies, known as DART cookies, to serve ads to our site visitors based upon their visit to our site and other sites on the internet.</p>
-        </section>
-
-        <!-- ================= TERMS PAGE ================= -->
-        <section id="terms-page" class="hidden fade-in max-w-3xl mx-auto bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-700 shadow-xl">
-            <button onclick="showPage('home')" class="text-gray-400 hover:text-white mb-4 flex items-center gap-1 text-sm">&larr; Back to Home</button>
-            <h1 class="text-3xl font-bold mb-4 text-green-400">Terms & Conditions</h1>
-            <p class="text-gray-300 mb-4 leading-relaxed">By accessing this website, we assume you accept these terms and conditions. Do not continue to use Paisa Plus if you do not agree to all of the terms stated on this page.</p>
-            <p class="text-gray-300 mb-4 leading-relaxed"><strong>License:</strong> Unless otherwise stated, Paisa Plus owns the intellectual property rights for all material on Paisa Plus. You may access this for your own personal use.</p>
-            <p class="text-gray-300 leading-relaxed"><strong>User Responsibilities:</strong> You must not use this website in any way that causes damage to the website or impairment of its availability.</p>
-        </section>
-
-        <!-- ================= DISCLAIMER PAGE ================= -->
-        <section id="disclaimer-page" class="hidden fade-in max-w-3xl mx-auto bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-700 shadow-xl">
-            <button onclick="showPage('home')" class="text-gray-400 hover:text-white mb-4 flex items-center gap-1 text-sm">&larr; Back to Home</button>
-            <h1 class="text-3xl font-bold mb-4 text-red-400">Financial Disclaimer</h1>
-            <p class="text-gray-300 mb-4 leading-relaxed">The information, calculators, and articles provided by Paisa Plus are for educational and informational purposes only. We are not a registered financial advisor, bank, or NBFC.</p>
-            <p class="text-gray-300 mb-4 leading-relaxed">Calculations are based on standard mathematical formulas. Actual figures may vary depending on your bank's specific policies, processing fees, and tax implications.</p>
-            <p class="text-gray-300 leading-relaxed">We recommend consulting a certified financial planner before making any investment or loan decisions.</p>
-        </section>
-
+        <div class="seo-content bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-700">
+            <h2>Why Financial Planning is Important for Every Indian?</h2>
+            <p>Financial planning is not just for the wealthy; it is a necessity for everyone. Whether you are a salaried employee, a business owner, or a student, managing your money effectively ensures a secure future. Tools like <strong>EMI calculators</strong>, <strong>SIP calculators</strong>, and <strong>FD calculators</strong> act as your first step towards financial literacy.</p>
+            <p>At Paisa Plus, our mission is to democratize financial knowledge. By providing free, accurate calculators and <a href="blog.html">20+ in-depth financial guides</a>, we help you make informed decisions without complex math.</p>
+            <h3>How to Use Paisa Plus Tools?</h3>
+            <ul>
+                <li><strong>Step 1:</strong> Choose the calculator you need (EMI, SIP, GST, or FD).</li>
+                <li><strong>Step 2:</strong> Enter your values like Principal Amount, Interest Rate, and Tenure.</li>
+                <li><strong>Step 3:</strong> Click "Calculate" to see an instant breakdown.</li>
+                <li><strong>Step 4:</strong> Share results on WhatsApp or read our detailed guides.</li>
+            </ul>
+        </div>
     </main>
 
-    <!-- Footer -->
+    <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700 p-4 text-sm text-gray-300 flex flex-wrap justify-between items-center gap-3 z-50 hidden">
+        <span>We use cookies and Google AdSense to improve your experience. <a href="privacy-policy.html" class="text-green-400 underline">Privacy Policy</a></span>
+        <button onclick="acceptCookies()" class="bg-green-500 hover:bg-green-600 text-gray-900 font-bold px-4 py-2 rounded-lg">Accept</button>
+    </div>
+
     <footer class="bg-gray-800 text-center p-6 border-t border-gray-700 text-gray-500 text-sm mt-auto">
         <div class="mb-3 flex flex-wrap justify-center gap-4">
-            <a href="#" onclick="showPage('about')" class="hover:text-white">About Us</a>
-            <a href="#" onclick="showPage('blog')" class="hover:text-white">Blog</a>
-            <a href="#" onclick="showPage('faq')" class="hover:text-white">FAQs</a>
-            <a href="#" onclick="showPage('contact')" class="hover:text-white">Contact Us</a>
-            <a href="#" onclick="showPage('privacy')" class="hover:text-white">Privacy Policy</a>
-            <a href="#" onclick="showPage('terms')" class="hover:text-white">Terms & Conditions</a>
-            <a href="#" onclick="showPage('disclaimer')" class="hover:text-white">Disclaimer</a>
+            <a href="about.html" class="hover:text-white">About Us</a>
+            <a href="blog.html" class="hover:text-white">Blog</a>
+            <a href="faq.html" class="hover:text-white">FAQs</a>
+            <a href="contact.html" class="hover:text-white">Contact Us</a>
+            <a href="privacy-policy.html" class="hover:text-white">Privacy Policy</a>
+            <a href="terms-and-conditions.html" class="hover:text-white">Terms & Conditions</a>
+            <a href="disclaimer.html" class="hover:text-white">Disclaimer</a>
         </div>
-        &copy; 2024 Paisa Plus. All rights reserved. Built for smart India.
+        &copy; <span id="year"></span> Paisa Plus. All rights reserved. Built for smart India.
     </footer>
-
-    <!-- JavaScript Logic -->
-    <script>
-        // ================= 20 COMPLETE SEO BLOG POSTS DATA =================
-        const blogPosts = [
-            {
-                id: 1, category: "Loans", date: "Dec 10, 2024", read: "4 min",
-                title: "How to Choose the Best Home Loan in 2024?",
-                excerpt: "Buying a home is a dream, but choosing the right loan is crucial. Learn about CIBIL scores, interest rates, and hidden charges.",
-                content: `<h2>1. Check Your CIBIL Score First</h2><p>Your credit score is the first thing a bank evaluates. A CIBIL score of 750 or above is considered excellent and helps you negotiate a lower interest rate. Always check your credit report before applying to multiple banks.</p><h2>2. Compare Interest Rates & ROI</h2><p>Even a 0.5% difference in interest rate can save you lakhs over a 20-year tenure. Use our <a href="#" onclick="showPage('emi')" class="text-green-400 underline">EMI Calculator</a> to compare monthly payments across SBI, HDFC, ICICI, and LIC HFL.</p><h2>3. Watch Out for Hidden Charges</h2><p>Apart from interest, lenders charge processing fees (0.25% to 1%), legal verification fees, and valuation charges. Ask for the sanction letter with a full fee breakdown upfront.</p><h2>4. Fixed vs Floating Interest Rate</h2><ul><li><strong>Fixed Rate:</strong> EMI stays constant, good for peace of mind.</li><li><strong>Floating Rate:</strong> Changes with RBI repo rate, usually cheaper over long tenures.</li></ul><p>For a 15-20 year home loan, a floating rate is generally preferred by experts.</p>`
-            },
-            {
-                id: 2, category: "Investing", date: "Dec 12, 2024", read: "5 min",
-                title: "SIP vs Lump Sum: Which is Better for Mutual Funds?",
-                excerpt: "Confused between investing monthly via SIP or all at once? We break down the pros and cons of both wealth creation strategies.",
-                content: `<h2>What is SIP Investing?</h2><p>A Systematic Investment Plan (SIP) allows you to invest a fixed amount every month into mutual funds. It averages out your purchase cost across market ups and downs, known as Rupee Cost Averaging.</p><h2>What is Lump Sum Investing?</h2><p>In Lump Sum, you invest a large one-time amount when you have surplus cash (like a bonus or inheritance). It works best when markets are undervalued or in a bull run.</p><h2>When Should You Choose SIP?</h2><ul><li>When you earn a regular monthly salary.</li><li>When you want to avoid timing the stock market.</li><li>For long-term goals like retirement or child education (10+ years).</li></ul><h2>When Should You Choose Lump Sum?</h2><ul><li>When you receive a windfall and markets are at fair value.</li><li>For short-term debt funds where volatility is low.</li></ul><p>Calculate how much your monthly SIP can grow using our <a href="#" onclick="showPage('sip')" class="text-green-400 underline">SIP Calculator</a>.</p>`
-            },
-            {
-                id: 3, category: "Taxation", date: "Dec 14, 2024", read: "5 min",
-                title: "What is GST? Complete Guide to GST Slabs, CGST, SGST & IGST",
-                excerpt: "Understand how Goods and Services Tax works in India, the 5 tax slabs, and how intra-state vs inter-state billing works.",
-                content: `<h2>Understanding GST in India</h2><p>Goods and Services Tax (GST) replaced multiple indirect taxes in 2017. It is a destination-based tax levied on every stage of supply of goods and services.</p><h2>The 5 GST Slabs</h2><ul><li><strong>0%:</strong> Essential food grains, milk, healthcare, education.</li><li><strong>5%:</strong> Packaged food, lifesaving drugs, economy air travel.</li><li><strong>12%:</strong> Butter, cheese, mobile phones (some categories), business class tickets.</li><li><strong>18%:</strong> IT services, restaurants, electronics, financial services.</li><li><strong>28%:</strong> Luxury cars, tobacco, aerated drinks.</li></ul><h2>CGST vs SGST vs IGST</h2><p>When a sale happens within the same state, 50% of GST goes to Centre (CGST) and 50% to State (SGST). When goods move across state borders, IGST is charged and later split between Centre and destination state.</p><p>Use our free <a href="#" onclick="showPage('gst')" class="text-green-400 underline">GST Calculator</a> to split tax accurately for invoices.</p>`
-            },
-            {
-                id: 4, category: "Savings", date: "Dec 15, 2024", read: "4 min",
-                title: "FD vs RD: Which Savings Instrument Should You Pick?",
-                excerpt: "Fixed Deposit vs Recurring Deposit: Compare interest rates, liquidity, compounding, and suitability for different goals.",
-                content: `<h2>Fixed Deposit (FD) Overview</h2><p>In an FD, you deposit a lump sum amount for a fixed tenure and earn guaranteed interest. Banks currently offer 6.5% to 7.5% to general citizens and up to 8% to senior citizens.</p><h2>Recurring Deposit (RD) Overview</h2><p>An RD lets you deposit a fixed amount every month for a chosen tenure (minimum 6 months). It is ideal for salaried individuals who want to build a corpus gradually.</p><h2>Key Differences</h2><ul><li><strong>Investment Mode:</strong> FD requires lump sum; RD requires monthly deposits.</li><li><strong>Interest Rate:</strong> Both offer similar rates, with FD slightly higher in some banks for longer tenures.</li><li><strong>Loan Facility:</strong> You can avail up to 90% loan against FD, and up to 80% against RD.</li></ul><p>Check exact maturity values with our <a href="#" onclick="showPage('fd')" class="text-green-400 underline">FD Calculator</a>.</p>`
-            },
-            {
-                id: 5, category: "Loans", date: "Dec 16, 2024", read: "4 min",
-                title: "How to Calculate EMI and Reduce Your Loan Burden",
-                excerpt: "Learn the EMI formula, how tenure affects interest cost, and smart ways to lower your monthly loan payment.",
-                content: `<h2>What Does EMI Stand For?</h2><p>EMI stands for Equated Monthly Installment—a fixed monthly payment comprising both principal and interest. In the initial years, a larger portion of your EMI goes toward interest.</p><h2>Smart Ways to Reduce EMI Burden</h2><ul><li><strong>Make a Higher Down Payment:</strong> Reduces principal, lowering monthly EMI.</li><li><strong>Improve CIBIL Score:</strong> A score above 750 can get you 0.5%–1% lower interest.</li><li><strong>Choose Shorter Tenure:</strong> Pay slightly higher EMI but save lakhs in total interest.</li><li><strong>Part Prepayment:</strong> Even one extra EMI a year can cut your tenure by 1-2 years.</li></ul><p>Use our <a href="#" onclick="showPage('emi')" class="text-green-400 underline">EMI Calculator</a> to test different loan amounts and tenures instantly.</p>`
-            },
-            {
-                id: 6, category: "Taxation", date: "Dec 17, 2024", read: "5 min",
-                title: "Income Tax Slabs: Old Regime vs New Regime Comparison",
-                excerpt: "Confused about which tax regime to opt for? Compare deductions under 80C vs lower slab rates in the New Tax Regime.",
-                content: `<h2>New Tax Regime Highlights</h2><p>The New Tax Regime offers lower slab rates with a standard deduction of ₹75,000 (salaried) and zero tax up to ₹7 lakh taxable income under rebate. However, most deductions like 80C, HRA, and home loan interest are not allowed.</p><h2>Old Tax Regime Highlights</h2><p>The Old Regime has higher slab rates but allows exemptions: Section 80C (₹1.5 lakh), 80D (health insurance), HRA, LTA, and Section 24(b) home loan interest up to ₹2 lakh.</p><h2>Which One Should You Choose?</h2><ul><li>Choose <strong>New Regime</strong> if you have few investments and want simple, lower rates.</li><li>Choose <strong>Old Regime</strong> if you claim substantial deductions (home loan + 80C + HRA + NPS).</li></ul><p>Always compare both before filing your ITR.</p>`
-            },
-            {
-                id: 7, category: "Investing", date: "Dec 18, 2024", read: "4 min",
-                title: "Top 7 Benefits of Starting a SIP Early in Your 20s",
-                excerpt: "Time is the biggest asset in compounding. Starting SIP at age 22 vs 30 can make a massive difference in final wealth.",
-                content: `<h2>1. The Magic of Compounding</h2><p>If you invest ₹5,000 per month from age 22 at 12% return, by age 60 you accumulate over ₹5.8 crore! Starting 10 years late cuts this corpus by more than half.</p><h2>2. Lower Monthly Commitment</h2><p>Starting early requires a much smaller monthly SIP to reach the same target compared to someone starting in their 30s.</p><h2>3. Habit of Financial Discipline</h2><p>When SIP gets deducted right after salary, you automatically adjust your lifestyle expenses around savings rather than saving what's left.</p><h2>4. Ride Market Volatility</h2><p>Long horizons allow you to recover from market crashes (2008, 2020) without panicking.</p><p>Test your own age-based SIP growth with our <a href="#" onclick="showPage('sip')" class="text-green-400 underline">SIP Calculator</a>.</p>`
-            },
-            {
-                id: 8, category: "Investing", date: "Dec 19, 2024", read: "4 min",
-                title: "What is Rupee Cost Averaging in SIP?",
-                excerpt: "Understand why buying mutual fund units at different prices every month reduces your average cost and risk.",
-                content: `<h2>How Rupee Cost Averaging Works</h2><p>In a SIP, you invest a fixed rupee amount every month. When the market falls (NAV is low), you automatically buy more units. When the market rises (NAV is high), you buy fewer units.</p><h2>Example</h2><p>Month 1: Invest ₹5,000 at NAV ₹50 -> 100 units.<br>Month 2: Invest ₹5,000 at NAV ₹40 -> 125 units.<br>Total units = 225 for ₹10,000, averaging NAV ₹44.44 instead of ₹50!</p><h2>Benefits</h2><ul><li>Removes emotional stress of timing the market.</li><li>Lowers break-even point during market corrections.</li><li>Works best in volatile equity funds.</li></ul>`
-            },
-            {
-                id: 9, category: "Loans", date: "Dec 20, 2024", read: "4 min",
-                title: "How Your CIBIL Score Affects Your Home Loan EMI",
-                excerpt: "A 750+ score can save you thousands every month. Here is how banks price your loan based on credit history.",
-                content: `<h2>Why Banks Care About CIBIL</h2><p>CIBIL score ranges from 300 to 900. It reflects your past repayment behavior. A score above 750 signals low default risk, making banks eager to lend at competitive rates.</p><h2>Interest Rate Impact</h2><ul><li><strong>750+ Score:</strong> Best rates (e.g., 8.4% p.a.)</li><li><strong>650-749 Score:</strong> Slightly higher rate (e.g., 9.0%+ p.a.)</li><li><strong>Below 650:</strong> High risk; loan may get rejected or priced very high.</li></ul><h2>How to Improve Your Score</h2><ul><li>Pay credit card bills before due date.</li><li>Keep credit utilization below 30%.</li><li>Avoid multiple loan inquiries in a short period.</li></ul>`
-            },
-            {
-                id: 10, category: "Investing", date: "Dec 21, 2024", read: "4 min",
-                title: "Step-Up SIP vs Regular SIP: Grow Wealth Faster",
-                excerpt: "As your salary increases, your SIP should too. Learn how Step-Up SIP boosts final wealth with minimal effort.",
-                content: `<h2>What is a Step-Up SIP?</h2><p>A Step-Up SIP (also called Top-Up SIP) allows you to increase your monthly investment amount by a fixed percentage (e.g., 10%) or amount every year.</p><h2>Example Calculation</h2><p>If you start with ₹10,000/month and step up by 10% annually for 20 years at 12% expected return, your final corpus can cross ₹1.8 crore compared to around ₹1 crore with a regular flat SIP.</p><h2>Why It Fits Salaried Professionals</h2><ul><li>Increments happen every year; stepping up aligns investments with income growth.</li><li>No need to open a new SIP; you simply modify the existing mandate.</li></ul><p>Plan your step-up numbers with our <a href="#" onclick="showPage('sip')" class="text-green-400 underline">SIP Calculator</a>.</p>`
-            },
-            {
-                id: 11, category: "Savings", date: "Dec 22, 2024", read: "4 min",
-                title: "Cumulative FD vs Non-Cumulative FD: Complete Breakdown",
-                excerpt: "Should you reinvest FD interest or take monthly payouts? Compare both options for tax and cash flow.",
-                content: `<h2>Cumulative Fixed Deposit</h2><p>Interest is compounded quarterly and paid at maturity. Because interest earns interest, returns are maximized. Ideal for long-term goals like retirement or buying a house.</p><h2>Non-Cumulative Fixed Deposit</h2><p>Interest is paid out monthly, quarterly, or annually. The principal stays fixed. Best for retirees or people seeking regular passive income.</p><h2>Tax Implications</h2><p>In Cumulative FD, TDS is deducted on accrued interest if it exceeds ₹40,000 (₹50,000 for senior citizens) per year. In non-cumulative, tax is due on actual payout received.</p>`
-            },
-            {
-                id: 12, category: "Taxation", date: "Dec 23, 2024", read: "4 min",
-                title: "GST on Online Shopping & Services in India Explained",
-                excerpt: "How much GST do you pay on Amazon, Flipkart, Swiggy, Zomato, and mobile bills? Get clear answers.",
-                content: `<h2>Common GST Rates on Digital Services</h2><ul><li><strong>Food Delivery Apps (Swiggy/Zomato):</strong> 5% GST + delivery fees.</li><li><strong>Restaurants AC/Dine-in:</strong> 5% GST without ITC (revised slab).</li><li><strong>Electronics & Apparel above ₹1,000:</strong> 18% GST.</li><li><strong>Mobile & Internet Bills:</strong> 18% GST.</li><li><strong>OTT Subscriptions & Online Ads:</strong> 18% GST.</li></ul><h2>How to Verify Your Invoice</h2><p>If you are a business owner, use our <a href="#" onclick="showPage('gst')" class="text-green-400 underline">GST Calculator</a> to verify that CGST and SGST are correctly split by the seller.</p>`
-            },
-            {
-                id: 13, category: "Loans", date: "Dec 24, 2024", read: "4 min",
-                title: "Home Loan Prepayment: Should You Prepay or Invest?",
-                excerpt: "Got a bonus? Decide whether paying off your home loan early beats investing in mutual funds.",
-                content: `<h2>Compare After-Tax Returns</h2><p>Prepaying a home loan at 8.5% gives a guaranteed, tax-free saving of 8.5%. If your mutual fund investment can generate 12% post-tax CAGR over the long term, investing may mathematically yield more corpus.</p><h2>When Prepayment Makes Sense</h2><ul><li>If your loan interest rate is high (10%+).</li><li>If you are close to retirement and want zero debt.</li><li>If you have adequate emergency fund and insurance in place.</li></ul><h2>Prepayment Charges</h2><p>Floating-rate home loans have zero prepayment charges as per RBI guidelines. Fixed-rate loans may charge 2%-3% penalty.</p>`
-            },
-            {
-                id: 14, category: "Savings", date: "Dec 25, 2024", read: "4 min",
-                title: "What is PPF (Public Provident Fund) and How to Calculate Returns?",
-                excerpt: "15-year sovereign guaranteed investment with EEE tax status. Learn PPF rules and wealth math.",
-                content: `<h2>PPF Features</h2><ul><li><strong>Tenure:</strong> 15 years (extendable in 5-year blocks).</li><li><strong>Investment Limit:</strong> ₹500 to ₹1.5 lakh per financial year.</li><li><strong>Tax Status:</strong> EEE—Exempt on investment, interest, and maturity.</li><li><strong>Interest Rate:</strong> Notified quarterly by Govt of India (~7.1% p.a.).</li></ul><h2>Who Should Invest in PPF?</h2><p>Risk-averse investors looking for guaranteed, tax-free returns and retirement security. You can open a PPF account at any major bank or post office.</p>`
-            },
-            {
-                id: 15, category: "Personal Finance", date: "Dec 26, 2024", read: "4 min",
-                title: "Emergency Fund: How Much Should You Save Before Taking a Loan?",
-                excerpt: "Before taking any big EMI, secure your finances with a 6-month emergency fund. Here is how to build it.",
-                content: `<h2>Why an Emergency Fund is Non-Negotiable</h2><p>Job loss, medical emergencies, or urgent home repairs can derail your EMI payments if you have no cash buffer. Missing EMIs hurts your CIBIL score badly.</p><h2>How Much Do You Need?</h2><p>Save at least <strong>6 months of essential monthly expenses</strong> (rent, groceries, EMIs, insurance premiums, school fees). If you are single or in a volatile industry, aim for 9-12 months.</p><h2>Where to Park It?</h2><ul><li>High-yield savings account.</li><li>Liquid mutual funds or sweep-in FDs for easy 24x7 liquidity.</li></ul>`
-            },
-            {
-                id: 16, category: "Investing", date: "Dec 27, 2024", read: "4 min",
-                title: "Understanding Compound Interest: The 8th Wonder of the World",
-                excerpt: "Compound interest earns interest on interest. Learn the Rule of 72 and how to harness it for long-term wealth.",
-                content: `<h2>What is Compound Interest?</h2><p>Unlike simple interest, compound interest calculates returns on your principal plus previously accumulated interest. Frequency of compounding (annual, quarterly, monthly) matters hugely.</p><h2>The Rule of 72</h2><p>Divide 72 by your annual return rate to know how many years it takes to double your money. At 12% return, money doubles every 6 years (72 / 12 = 6).</p><h2>Compounding Works Both Ways</h2><ul><li><strong>In Investments:</strong> Grows your SIP and FD wealth exponentially.</li><li><strong>In Credit Card Debt:</strong> Unpaid bills compound at 36%-42% annually—destroying wealth!</li></ul>`
-            },
-            {
-                id: 17, category: "Loans", date: "Dec 28, 2024", read: "4 min",
-                title: "Car Loan EMI Calculator: Tips to Get Lower Interest Rates",
-                excerpt: "Planning to buy a new car? Use these 5 practical tips to slash your car loan EMI and interest cost.",
-                content: `<h2>1. Pay a Bigger Down Payment</h2><p>Most banks finance 85%-90% of car on-road price. Paying 25%-30% down payment reduces loan amount and EMI significantly.</p><h2>2. Compare Bank vs Dealer Finance</h2><p>Dealer tie-ups offer instant approval but sometimes bundle higher interest with insurance commissions. Check rates at PSU banks like SBI and Bank of Baroda too.</p><h2>3. Choose Shorter Tenure (3-5 Years)</h2><p>Car loans for 7 years mean high depreciation risk and huge interest outgo. Keep tenure under 5 years.</p><p>Calculate your exact car EMI with our <a href="#" onclick="showPage('emi')" class="text-green-400 underline">EMI Calculator</a>.</p>`
-            },
-            {
-                id: 18, category: "Taxation", date: "Dec 29, 2024", read: "4 min",
-                title: "Tax Benefits on Home Loan EMI Under Section 24(b) & 80C",
-                excerpt: "How much tax can you save on home loan interest and principal repayment? Old regime rules explained.",
-                content: `<h2>Section 24(b): Interest Deduction</h2><p>Under the Old Tax Regime, self-occupied homeowners can claim up to <strong>₹2,00,000 per year</strong> deduction on home loan interest paid. For let-out property, there is no upper cap (subject to loss from house property set-off limits).</p><h2>Section 80C: Principal Repayment</h2><p>Principal repaid during the year qualifies for deduction up to ₹1.5 lakh under Section 80C (including stamp duty and registration charges for first-time buyers).</p><p>Note: These deductions are unavailable under the New Tax Regime.</p>`
-            },
-            {
-                id: 19, category: "Personal Finance", date: "Dec 30, 2024", read: "4 min",
-                title: "Debt-to-Income Ratio: How Banks Decide Your Loan Eligibility",
-                excerpt: "What is FOIR or DTI ratio? Find out how much EMI banks allow based on your net monthly salary.",
-                content: `<h2>What is Debt-to-Income Ratio?</h2><p>DTI (or FOIR—Fixed Obligation to Income Ratio) measures how much of your gross monthly income goes toward EMIs. Banks usually cap total EMIs at 40%-50% of net take-home salary.</p><h2>Example</h2><p>If your net monthly salary is ₹80,000 and existing EMIs are ₹10,000, your max additional EMI capacity is roughly ₹22,000–₹30,000 depending on bank policy.</p><h2>How to Improve Eligibility</h2><ul><li>Close small personal loans/credit card EMIs before applying.</li><li>Add a co-applicant (spouse/parent) with clean credit history.</li><li>Choose a longer tenure to lower monthly EMI.</li></ul>`
-            },
-            {
-                id: 20, category: "Investing", date: "Dec 31, 2024", read: "5 min",
-                title: "Beginner's Guide to Mutual Funds in India: Types & Returns",
-                excerpt: "New to mutual funds? Understand Equity, Debt, Hybrid, and Index funds before investing your hard-earned money.",
-                content: `<h2>What is a Mutual Fund?</h2><p>A mutual fund pools money from many investors and invests it in stocks, bonds, or gold based on the scheme's objective, managed by SEBI-registered AMCs.</p><h2>Major Types of Mutual Funds</h2><ul><li><strong>Large Cap Equity Funds:</strong> Invest in top 100 companies; lower volatility, 10%-12% long-term expectation.</li><li><strong>Mid/Small Cap Funds:</strong> Higher growth potential but high volatility; best via SIP for 7+ years.</li><li><strong>Index Funds:</strong> Passive funds tracking Nifty 50 or Sensex at low expense ratios.</li><li><strong>Debt Funds:</strong> Invest in bonds/g-secs for stable 6%-7% returns.</li><li><strong>Hybrid Funds:</strong> Mix of equity and debt for balanced risk.</li></ul><p>Estimate your mutual fund SIP corpus using our <a href="#" onclick="showPage('sip')" class="text-green-400 underline">SIP Calculator</a>.</p>`
-            }
-        ];
-
-        // Render Blog Grid on Load
-        function renderBlogGrid() {
-            const grid = document.getElementById('blog-grid');
-            grid.innerHTML = blogPosts.map(post => `
-                <div onclick="openArticle(${post.id})" class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden hover:border-green-400 transition cursor-pointer flex flex-col justify-between shadow-lg">
-                    <div>
-                        <div class="h-36 bg-gray-900 flex items-center justify-center border-b border-gray-700">
-                            <span class="text-4xl font-extrabold text-gray-700">P+</span>
-                        </div>
-                        <div class="p-5">
-                            <span class="text-xs font-semibold text-green-400 bg-green-400/10 px-2 py-1 rounded">${post.category}</span>
-                            <h2 class="text-lg font-bold mt-3 mb-2 hover:text-green-400 leading-snug">${post.title}</h2>
-                            <p class="text-gray-400 text-sm">${post.excerpt}</p>
-                        </div>
-                    </div>
-                    <div class="px-5 pb-4 pt-2 flex justify-between text-gray-500 text-xs border-t border-gray-700/60">
-                        <span>${post.date}</span>
-                        <span>${post.read} read</span>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // Open Single Article
-        function openArticle(id) {
-            const post = blogPosts.find(p => p.id === id);
-            if (!post) return;
-            document.getElementById('article-content').innerHTML = `
-                <span class="text-xs font-semibold text-green-400 bg-green-400/10 px-2.5 py-1 rounded">${post.category}</span>
-                <h1 class="text-3xl md:text-4xl font-bold mt-4 mb-3 text-white">${post.title}</h1>
-                <p class="text-gray-500 text-sm mb-6 border-b border-gray-700 pb-4">Published on ${post.date} | By Paisa Plus Editorial Team | ${post.read} read</p>
-                <div class="seo-content">${post.content}</div>
-                <div class="mt-8 pt-6 border-t border-gray-700 flex justify-between items-center">
-                    <button onclick="showPage('blog')" class="bg-gray-900 hover:bg-gray-700 text-white px-4 py-2 rounded-lg text-sm border border-gray-700">&larr; More Articles</button>
-                    <button onclick="shareResult('${post.title}', 'Read this great finance guide on Paisa Plus!')" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-bold">Share on WhatsApp</button>
-                </div>
-            `;
-            showPage('article-view');
-        }
-
-        // Navigation Logic
-        function showPage(pageId) {
-            const pages = ['home', 'gst', 'sip', 'emi', 'fd', 'about', 'privacy', 'faq', 'blog', 'article-view', 'terms', 'disclaimer', 'contact'];
-            pages.forEach(p => {
-                const el = document.getElementById(p + '-page');
-                if(el) el.classList.add('hidden');
-            });
-            const target = document.getElementById(pageId + '-page');
-            if(target) target.classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // WhatsApp Share Function
-        function shareResult(title, text) {
-            const url = `https://wa.me/?text=${encodeURIComponent(title + "\n\n" + text + "\n\nVisit Paisa Plus!")}`;
-            window.open(url, '_blank');
-        }
-
-        // 1. EMI Calculator
-        function calculateEMI() {
-            const P = parseFloat(document.getElementById('emi-principal').value);
-            const rate = parseFloat(document.getElementById('emi-rate').value);
-            const years = parseFloat(document.getElementById('emi-years').value);
-            const resultDiv = document.getElementById('emi-result');
-            if (isNaN(P) || isNaN(rate) || isNaN(years) || P <= 0 || rate <= 0 || years <= 0) { alert("Kripya sahi values daalein!"); return; }
-            const r = (rate / 12) / 100;
-            const n = years * 12;
-            const emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-            const totalPayment = emi * n;
-            const totalInterest = totalPayment - P;
-            const resultText = `Monthly EMI: ₹${emi.toFixed(0)}\nTotal Interest: ₹${totalInterest.toFixed(0)}\nTotal Payment: ₹${totalPayment.toFixed(0)}`;
-            resultDiv.innerHTML = `<h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">Loan Breakdown</h3>
-                <div class="space-y-2 mb-4">
-                    <div class="flex justify-between"><span class="text-gray-400">Monthly EMI:</span> <span class="font-bold text-green-400 text-xl">₹${emi.toFixed(0)}</span></div>
-                    <div class="flex justify-between"><span class="text-gray-400">Principal Amount:</span> <span class="font-semibold">₹${P.toFixed(0)}</span></div>
-                    <div class="flex justify-between"><span class="text-gray-400">Total Interest:</span> <span class="font-semibold text-red-400">₹${totalInterest.toFixed(0)}</span></div>
-                    <div class="flex justify-between pt-2 border-t border-gray-700 mt-2"><span class="text-gray-400">Total Payment:</span> <span class="font-semibold">₹${totalPayment.toFixed(0)}</span></div>
-                </div>
-                <button onclick="shareResult('EMI Calculation', '${resultText}')" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg transition text-sm">Share on WhatsApp</button>`;
-            resultDiv.classList.remove('hidden');
-        }
-
-        // 2. SIP Calculator
-        function calculateSIP() {
-            const P = parseFloat(document.getElementById('sip-amount').value);
-            const r = parseFloat(document.getElementById('sip-rate').value);
-            const years = parseFloat(document.getElementById('sip-years').value);
-            const resultDiv = document.getElementById('sip-result');
-            if (isNaN(P) || isNaN(r) || isNaN(years) || P <= 0 || years <= 0) { alert("Kripya sahi values daalein!"); return; }
-            const n = years * 12;
-            const i = (r / 100) / 12;
-            let maturityValue = i === 0 ? P * n : P * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
-            const invested = P * n;
-            const wealth = maturityValue - invested;
-            const resultText = `Invested: ₹${invested.toFixed(0)}\nWealth Gained: ₹${wealth.toFixed(0)}\nMaturity Value: ₹${maturityValue.toFixed(0)}`;
-            resultDiv.innerHTML = `<h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">Wealth Breakdown</h3>
-                <div class="space-y-2 mb-4">
-                    <div class="flex justify-between"><span class="text-gray-400">Invested Amount:</span> <span class="font-semibold">₹${invested.toFixed(0)}</span></div>
-                    <div class="flex justify-between"><span class="text-gray-400">Wealth Gained:</span> <span class="font-semibold text-green-400">₹${wealth.toFixed(0)}</span></div>
-                    <div class="flex justify-between pt-2 border-t border-gray-700 mt-2"><span class="text-gray-400">Maturity Value:</span> <span class="font-bold text-green-400 text-xl">₹${maturityValue.toFixed(0)}</span></div>
-                </div>
-                <button onclick="shareResult('SIP Calculation', '${resultText}')" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg transition text-sm">Share on WhatsApp</button>`;
-            resultDiv.classList.remove('hidden');
-        }
-
-        // 3. GST Calculator
-        function calculateGST() {
-            const amount = parseFloat(document.getElementById('gst-amount').value);
-            const rate = parseFloat(document.getElementById('gst-rate').value);
-            const type = document.getElementById('gst-type').value;
-            const resultDiv = document.getElementById('gst-result');
-            if (isNaN(amount) || amount <= 0) { alert("Kripya sahi amount daalein!"); return; }
-            let base, gst, total;
-            if (type === 'add') { base = amount; gst = (amount * rate) / 100; total = base + gst; }
-            else { total = amount; base = amount - (amount * (rate / (100 + rate))); gst = total - base; }
-            const resultText = `Base Amount: ₹${base.toFixed(2)}\nCGST: ₹${(gst/2).toFixed(2)}\nSGST: ₹${(gst/2).toFixed(2)}\nTotal: ₹${total.toFixed(2)}`;
-            resultDiv.innerHTML = `<h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">Tax Breakdown</h3>
-                <div class="space-y-2 mb-4">
-                    <div class="flex justify-between"><span class="text-gray-400">Base Amount:</span> <span class="font-semibold">₹${base.toFixed(2)}</span></div>
-                    <div class="flex justify-between"><span class="text-gray-400">CGST (${rate/2}%):</span> <span class="font-semibold text-red-400">₹${(gst/2).toFixed(2)}</span></div>
-                    <div class="flex justify-between"><span class="text-gray-400">SGST (${rate/2}%):</span> <span class="font-semibold text-red-400">₹${(gst/2).toFixed(2)}</span></div>
-                    <div class="flex justify-between pt-2 border-t border-gray-700 mt-2"><span class="text-gray-400">Total Amount:</span> <span class="font-bold text-green-400 text-xl">₹${total.toFixed(2)}</span></div>
-                </div>
-                <button onclick="shareResult('GST Calculation', '${resultText}')" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg transition text-sm">Share on WhatsApp</button>`;
-            resultDiv.classList.remove('hidden');
-        }
-
-        // 4. FD Calculator
-        function calculateFD() {
-            const P = parseFloat(document.getElementById('fd-amount').value);
-            const r = parseFloat(document.getElementById('fd-rate').value) / 100;
-            const t = parseFloat(document.getElementById('fd-years').value);
-            const resultDiv = document.getElementById('fd-result');
-            if (isNaN(P) || isNaN(r) || isNaN(t) || P <= 0 || r <= 0 || t <= 0) { alert("Kripya sahi values daalein!"); return; }
-            const n = 4;
-            const maturity = P * Math.pow((1 + (r / n)), (n * t));
-            const interest = maturity - P;
-            const resultText = `Invested Amount: ₹${P.toFixed(0)}\nInterest Earned: ₹${interest.toFixed(0)}\nMaturity Amount: ₹${maturity.toFixed(0)}`;
-            resultDiv.innerHTML = `<h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">FD Breakdown</h3>
-                <div class="space-y-2 mb-4">
-                    <div class="flex justify-between"><span class="text-gray-400">Invested Amount:</span> <span class="font-semibold">₹${P.toFixed(0)}</span></div>
-                    <div class="flex justify-between"><span class="text-gray-400">Interest Earned:</span> <span class="font-semibold text-green-400">₹${interest.toFixed(0)}</span></div>
-                    <div class="flex justify-between pt-2 border-t border-gray-700 mt-2"><span class="text-gray-400">Maturity Amount:</span> <span class="font-bold text-green-400 text-xl">₹${maturity.toFixed(0)}</span></div>
-                </div>
-                <button onclick="shareResult('FD Calculation', '${resultText}')" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg transition text-sm">Share on WhatsApp</button>`;
-            resultDiv.classList.remove('hidden');
-        }
-
-        // Initialize Blog Grid
-        renderBlogGrid();
-    </script>
+    <script src="assets/common.js"></script>
 </body>
 </html>

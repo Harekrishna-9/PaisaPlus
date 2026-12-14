@@ -59,6 +59,9 @@
 
             <div id="gst-result" class="mt-6 bg-gray-900 p-6 rounded-lg border border-gray-700 hidden"></div>
 
+            <!-- Affiliate Banner Slot -->
+            <div data-affiliate-slot="gst"></div>
+
             <div class="seo-content mt-10 border-t border-gray-700 pt-6">
                 <h2>What is a GST Calculator?</h2>
                 <p>GST (Goods and Services Tax) is an indirect tax on the supply of goods and services in India. Use our GST calculator to add GST to base price or extract GST from an inclusive price.</p>
@@ -68,7 +71,7 @@
                     <li><strong>SGST:</strong> State GST (half on intra-state sales)</li>
                     <li><strong>IGST:</strong> Integrated GST on inter-state sales</li>
                 </ul>
-                <p>Learn more: <a href="blogs/post-3.html">Complete Guide to GST Slabs, CGST, SGST & IGST</a></p>
+                <p>Learn more: <a href="blog.html">Complete Guide to GST Slabs, CGST, SGST & IGST</a></p>
             </div>
         </div>
     </main>
@@ -90,28 +93,30 @@
         &copy; <span id="year"></span> Paisa Plus.
     </footer>
 
-    <script src="assets/common.js"></script>
     <script>
-        function calculateGST() {
-            const amount = parseFloat(document.getElementById('gst-amount').value);
-            const rate = parseFloat(document.getElementById('gst-rate').value);
-            const type = document.getElementById('gst-type').value;
-            const resultDiv = document.getElementById('gst-result');
-            if (isNaN(amount) || amount <= 0) { alert("Kripya sahi amount daalein!"); return; }
-            let base, gst, total;
-            if (type === 'add') { base = amount; gst = (amount * rate) / 100; total = base + gst; }
-            else { total = amount; base = amount - (amount * (rate / (100 + rate))); gst = total - base; }
-            const resultText = `Base: ₹${base.toFixed(2)}\nCGST: ₹${(gst/2).toFixed(2)}\nSGST: ₹${(gst/2).toFixed(2)}\nTotal: ₹${total.toFixed(2)}`;
-            resultDiv.innerHTML = `<h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">Tax Breakdown</h3>
-                <div class="space-y-2 mb-4">
-                    <div class="flex justify-between"><span>Base Amount:</span> <span>₹${base.toFixed(2)}</span></div>
-                    <div class="flex justify-between"><span>CGST (${rate/2}%):</span> <span class="text-red-400">₹${(gst/2).toFixed(2)}</span></div>
-                    <div class="flex justify-between"><span>SGST (${rate/2}%):</span> <span class="text-red-400">₹${(gst/2).toFixed(2)}</span></div>
-                    <div class="flex justify-between border-t border-gray-700 pt-2"><span>Total:</span> <span class="font-bold text-green-400 text-xl">₹${total.toFixed(2)}</span></div>
-                </div>
-                <button onclick="shareResult('GST Calculation', '${resultText}')" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg text-sm">Share on WhatsApp</button>`;
-            resultDiv.classList.remove('hidden');
-        }
+    window.calculateGST = function() {
+        const amount = parseFloat(document.getElementById('gst-amount').value);
+        const rate = parseFloat(document.getElementById('gst-rate').value);
+        const type = document.getElementById('gst-type').value;
+        const resultDiv = document.getElementById('gst-result');
+        if (isNaN(amount) || amount <= 0) { alert("Kripya sahi amount daalein!"); return; }
+        let base, gst, total;
+        if (type === 'add') { base = amount; gst = (amount * rate) / 100; total = base + gst; }
+        else { total = amount; base = amount - (amount * (rate / (100 + rate))); gst = total - base; }
+        const resultText = `Base: ₹${base.toFixed(2)}\nCGST: ₹${(gst/2).toFixed(2)}\nSGST: ₹${(gst/2).toFixed(2)}\nTotal: ₹${total.toFixed(2)}`;
+        resultDiv.innerHTML = `<h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">Tax Breakdown</h3>
+            <div class="space-y-2 mb-4">
+                <div class="flex justify-between"><span>Base Amount:</span> <span>₹${base.toFixed(2)}</span></div>
+                <div class="flex justify-between"><span>CGST (${rate/2}%):</span> <span class="text-red-400">₹${(gst/2).toFixed(2)}</span></div>
+                <div class="flex justify-between"><span>SGST (${rate/2}%):</span> <span class="text-red-400">₹${(gst/2).toFixed(2)}</span></div>
+                <div class="flex justify-between border-t border-gray-700 pt-2"><span>Total:</span> <span class="font-bold text-green-400 text-xl">₹${total.toFixed(2)}</span></div>
+            </div>
+            <button onclick="shareResult('GST Calculation', '${resultText}')" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg text-sm">Share on WhatsApp</button>`;
+        resultDiv.classList.remove('hidden');
+
+        if (window.trackToolUsage) window.trackToolUsage('gst');
+    };
     </script>
+    <script type="module" src="assets/common.js"></script>
 </body>
 </html>

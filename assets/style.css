@@ -148,4 +148,144 @@ body.light-mode details p { color: #475569 !important; }
 body.light-mode input,
 body.light-mode select,
 body.light-mode textarea { color: #0f172a !important; }
+/* ================= FLOATING QUICK CALCULATOR (CHAT-STYLE) ================= */
+#pp-calc-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 24px;
+  z-index: 60;
+  width: 54px;
+  height: 54px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #10b981, #14b8a6);
+  color: #052e16;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+#pp-calc-fab:hover { transform: scale(1.06); box-shadow: 0 16px 34px rgba(16,185,129,0.45); }
+#pp-calc-fab:active { transform: scale(0.97); }
 
+#pp-calc-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 88px;
+  z-index: 60;
+  width: 296px;
+  max-width: calc(100vw - 24px);
+  background: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 16px;
+  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.55);
+  padding: 14px;
+  display: none;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+#pp-calc-panel.open { display: block; animation: ppCalcIn 0.18s ease-out; }
+@keyframes ppCalcIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.pp-calc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9ca3af;
+  margin-bottom: 8px;
+}
+#pp-calc-close {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+#pp-calc-close:hover { color: #ffffff; }
+
+.pp-calc-sub {
+  min-height: 16px;
+  text-align: right;
+  font-size: 11px;
+  color: #9ca3af;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pp-calc-display {
+  background: #111827;
+  border: 1px solid #374151;
+  border-radius: 10px;
+  padding: 10px 12px;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font-size: 26px;
+  font-weight: 700;
+  color: #f9fafb;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin-bottom: 10px;
+}
+.pp-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.pp-calc-btn {
+  padding: 12px 0;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  background: #374151;
+  color: #f9fafb;
+  border: 1px solid #4b5563;
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.08s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pp-calc-btn:hover { background: #4b5563; }
+.pp-calc-btn:active { transform: scale(0.95); }
+.pp-calc-btn.op { background: #0d9488; color: #ffffff; border-color: #0f766e; }
+.pp-calc-btn.op:hover { background: #0f766e; }
+.pp-calc-btn.eq { background: #10b981; color: #052e16; border-color: #059669; }
+.pp-calc-btn.eq:hover { background: #059669; }
+.pp-calc-btn.clear { background: #dc2626; color: #ffffff; border-color: #b91c1c; }
+.pp-calc-btn.clear:hover { background: #b91c1c; }
+
+/* Light theme support */
+body.light-mode #pp-calc-panel {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.18);
+}
+body.light-mode .pp-calc-head { color: #64748b; }
+body.light-mode .pp-calc-sub { color: #64748b; }
+body.light-mode .pp-calc-display {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+body.light-mode .pp-calc-btn {
+  background: #e2e8f0;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+body.light-mode .pp-calc-btn:hover { background: #cbd5e1; }
+body.light-mode .pp-calc-btn.op { background: #0d9488; color: #ffffff; border-color: #0f766e; }
+body.light-mode .pp-calc-btn.eq { background: #10b981; color: #052e16; border-color: #059669; }
+body.light-mode .pp-calc-btn.clear { background: #dc2626; color: #ffffff; border-color: #b91c1c; }

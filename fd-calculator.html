@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FD Calculator - Fixed Deposit Maturity & Interest | Paisa Plus</title>
+    <title>FD Calculator - Fixed Deposit Maturity &amp; Interest | Paisa Plus</title>
     <meta name="description" content="Free online FD Calculator India. Calculate fixed deposit maturity amount and interest earned with quarterly compounding.">
     <link rel="canonical" href="https://paisaplus.in/fd-calculator.html">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -51,15 +51,66 @@
 
             <div id="fd-result" class="mt-6 bg-gray-900 p-6 rounded-lg border border-gray-700 hidden"></div>
 
-            <!-- Affiliate Banner Slot -->
             <div data-affiliate-slot="fd"></div>
 
             <div class="seo-content mt-10 border-t border-gray-700 pt-6">
                 <h2>What is an FD Calculator?</h2>
-                <p>A Fixed Deposit (FD) offers guaranteed returns with zero market risk. Our FD calculator uses quarterly compounding—the standard used by Indian banks like SBI, HDFC, and ICICI.</p>
-                <h3>FD Formula</h3>
+                <p>A <strong>Fixed Deposit (FD) Calculator</strong> helps you compute the maturity amount and total interest you will earn on a lump-sum bank deposit over a chosen tenure. Fixed Deposits are among the safest savings instruments in India, offering predetermined interest rates and zero exposure to equity market volatility. Deposits up to ₹5 lakh per bank per depositor are insured by DICGC (an RBI subsidiary), making them a cornerstone of emergency funds and conservative portfolios.</p>
+                <p>Whether you are comparing SBI, HDFC, ICICI, Bank of Baroda, post office time deposits, or small finance bank FDs, our calculator gives accurate maturity estimates using the quarterly compounding method followed by almost all Indian banks.</p>
+
+                <h3>How FD Interest is Calculated (Quarterly Compounding)</h3>
+                <p>Most cumulative FDs compound interest every quarter:</p>
                 <p class="bg-gray-900 p-3 rounded font-mono text-green-300 text-sm">M = P × (1 + r/4)^(4 × t)</p>
-                <p>Read: <a href="blog.html">FD vs RD: Which Savings Instrument Should You Pick?</a></p>
+                <ul>
+                    <li><strong>M:</strong> Maturity Amount</li>
+                    <li><strong>P:</strong> Principal Deposit Amount</li>
+                    <li><strong>r:</strong> Annual Interest Rate (in decimal, e.g., 7.1% = 0.071)</li>
+                    <li><strong>4:</strong> Four quarterly compounding periods per year</li>
+                    <li><strong>t:</strong> Tenure in Years</li>
+                </ul>
+
+                <h3>Real Example: ₹5,00,000 FD at 7.1% for 5 Years</h3>
+                <ul>
+                    <li>Principal: ₹5,00,000</li>
+                    <li>Estimated Maturity: ~₹7,11,800</li>
+                    <li>Interest Earned: ~₹2,11,800</li>
+                    <li>Effective Annual Yield: ~7.30% due to quarterly compounding</li>
+                </ul>
+                <p>Even a small difference of 0.25%–0.50% in FD rates across banks can add thousands of rupees over a 5–10 year tenure, so comparing offers before booking is worthwhile.</p>
+
+                <h3>Cumulative vs Non-Cumulative FDs</h3>
+                <ul>
+                    <li><strong>Cumulative FD:</strong> Interest is compounded quarterly and paid along with principal at maturity—best for wealth creation and long-term goals.</li>
+                    <li><strong>Non-Cumulative FD:</strong> Interest is paid out monthly, quarterly, or annually—ideal for retirees and senior citizens seeking regular income. However, total return is lower because payouts do not compound.</li>
+                </ul>
+
+                <h3>Senior Citizen FD Benefits</h3>
+                <p>Most Indian banks offer an additional <strong>0.50% to 0.75% interest</strong> to senior citizens on fixed deposits, along with a higher TDS exemption threshold of ₹50,000 per financial year (compared to ₹40,000 for general citizens). Special schemes like Senior Citizen Savings Scheme (SCSS) and Pradhan Mantri Vaya Vandana Yojana also offer competitive government-backed rates.</p>
+
+                <h3>Taxation and TDS on FD Interest</h3>
+                <ul>
+                    <li>FD interest is taxable as “Income from Other Sources” as per your income slab.</li>
+                    <li>Banks deduct 10% TDS if annual interest exceeds ₹40,000 (₹50,000 for senior citizens).</li>
+                    <li>Submit Form 15G or 15H if your total income is below the taxable limit to avoid TDS.</li>
+                    <li>Tax-saving 5-year FDs qualify for Section 80C deduction up to ₹1.5 lakh under the Old Tax Regime (interest remains taxable).</li>
+                </ul>
+
+                <h3>Premature Withdrawal &amp; Loan Against FD</h3>
+                <p>Both cumulative and non-cumulative FDs can be closed prematurely, usually with a 0.5%–1% interest rate penalty. Alternatively, you can take a loan or overdraft up to 90% of your FD value without breaking the deposit, typically at 1%–2% above the FD rate. Always keep 6 months’ expenses in an easily accessible FD or liquid fund for emergencies.</p>
+
+                <h3>FD Calculator FAQs</h3>
+                <details class="mb-2 text-gray-400 cursor-pointer border-b border-gray-700 pb-2">
+                    <summary class="font-semibold text-gray-300">Is FD interest taxable?</summary>
+                    <p class="mt-2 text-sm">Yes, FD interest is fully taxable as per your slab rate. TDS applies if annual interest exceeds ₹40,000 (₹50,000 for senior citizens).</p>
+                </details>
+                <details class="mb-2 text-gray-400 cursor-pointer border-b border-gray-700 pb-2">
+                    <summary class="font-semibold text-gray-300">What is the difference between FD and RD?</summary>
+                    <p class="mt-2 text-sm">FD requires a one-time lump-sum deposit, while RD requires fixed monthly deposits. FDs allow full capital to compound from Day 1; RDs help build discipline from monthly income.</p>
+                </details>
+                <details class="mb-2 text-gray-400 cursor-pointer border-b border-gray-700 pb-2">
+                    <summary class="font-semibold text-gray-300">Are FDs safe in India?</summary>
+                    <p class="mt-2 text-sm">Yes. Bank deposits up to ₹5 lakh per bank per depositor are insured by DICGC, making them very low risk.</p>
+                </details>
             </div>
         </div>
     </main>
@@ -84,7 +135,6 @@
     <script type="module">
     import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
     const firebaseConfig = {
       apiKey: "AIzaSyA7mH3R1sVZAiNiWFoM9dr_kprTpE_QiSU",
       authDomain: "paisapluse-b46a4.firebaseapp.com",
@@ -92,11 +142,10 @@
       storageBucket: "paisapluse-b46a4.firebasestorage.app",
       messagingSenderId: "50936394874",
       appId: "1:50936394874:web:37b3c638e6fc7e9472f7c3",
-      measurementId: "G-GMZ4RE0ZKT"
+      measurementGclid: "G-GMZ4RE0ZKT"
     };
     const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
     const db = getFirestore(app);
-
     (async () => {
       try {
         const snap = await getDoc(doc(db, "settings", "site"));
@@ -107,20 +156,16 @@
         }
       } catch (e) {}
     })();
-
     window.calculateFD = function() {
         const P = parseFloat(document.getElementById('fd-amount').value);
         const r = parseFloat(document.getElementById('fd-rate').value) / 100;
         const t = parseFloat(document.getElementById('fd-years').value);
         const resultDiv = document.getElementById('fd-result');
-        if (isNaN(P) || isNaN(r) || isNaN(t) || P <= 0 || r <= 0 || t <= 0) {
-            alert("Kripya sahi values daalein!"); return;
-        }
+        if (isNaN(P) || isNaN(r) || isNaN(t) || P <= 0 || r <= 0 || t <= 0) { alert("Kripya sahi values daalein!"); return; }
         const n = 4;
         const maturity = P * Math.pow((1 + (r / n)), (n * t));
         const interest = maturity - P;
         const resultText = `Invested: ₹${P.toFixed(0)}\nInterest: ₹${interest.toFixed(0)}\nMaturity: ₹${maturity.toFixed(0)}`;
-
         resultDiv.innerHTML = `<h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">FD Breakdown</h3>
             <div class="space-y-2 mb-4">
                 <div class="flex justify-between"><span>Invested:</span> <span>₹${P.toFixed(0)}</span></div>
@@ -129,7 +174,6 @@
             </div>
             <button onclick="shareResult('FD Calculation', '${resultText}')" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg text-sm">Share on WhatsApp</button>`;
         resultDiv.classList.remove('hidden');
-
         if (window.trackToolUsage) window.trackToolUsage('fd');
     };
     </script>

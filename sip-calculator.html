@@ -4,120 +4,99 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SIP Calculator - Mutual Fund Return Calculator | Paisa Plus</title>
-    <meta name="description" content="Free online SIP Calculator for mutual funds in India. Estimate monthly investment returns, wealth gained, and maturity value instantly.">
+    <meta name="description" content="Free online SIP Calculator for mutual funds in India. Estimate monthly investment returns, wealth gained, and maturity value instantly with growth chart.">
     <link rel="canonical" href="https://paisaplus.in/sip-calculator.html">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="assets/style.css">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"Are SIP returns guaranteed?","acceptedAnswer":{"@type":"Answer","text":"No. Mutual funds are subject to market risks. SIP calculator shows illustrative projections based on assumed return."}},
+      {"@type":"Question","name":"Is SIP better than lump sum investment?","acceptedAnswer":{"@type":"Answer","text":"For salaried investors, SIP reduces timing risk via rupee cost averaging. Lump sum can suit windfalls or STP strategies."}},
+      {"@type":"Question","name":"How are SIP gains taxed in India?","acceptedAnswer":{"@type":"Answer","text":"Each SIP installment has its own holding period. Equity funds held over 12 months attract LTCG; up to 12 months attract STCG as per prevailing rules."}}
+    ]}
+    </script>
 </head>
 <body class="bg-gray-900 text-white antialiased min-h-screen flex flex-col">
 
     <nav class="bg-gray-800 border-b border-gray-700 p-4 sticky top-0 z-50">
         <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
             <a href="index.html" class="text-2xl font-bold text-green-400">Paisa Plus</a>
-            <div class="flex flex-wrap gap-3 text-sm md:text-base">
-                <a href="emi-calculator.html" class="hover:text-green-400 transition">EMI</a>
+            <div class="flex flex-wrap gap-3 text-sm">
+                <a href="emi-calculator.html" class="hover:text-green-400">EMI</a>
                 <a href="sip-calculator.html" class="text-green-400 font-bold">SIP</a>
-                <a href="gst-calculator.html" class="hover:text-green-400 transition">GST</a>
-                <a href="fd-calculator.html" class="hover:text-green-400 transition">FD</a>
-                <a href="blog.html" class="hover:text-green-400 transition">Blog</a>
-                <a href="faq.html" class="hover:text-green-400 transition">FAQ</a>
-                <a href="about.html" class="text-gray-400 hover:text-green-400 transition">About</a>
+                <a href="step-up-sip-calculator.html" class="hover:text-green-400">Step-Up</a>
+                <a href="income-tax-calculator.html" class="hover:text-green-400">Tax</a>
+                <a href="ppf-calculator.html" class="hover:text-green-400">PPF</a>
+                <a href="rd-calculator.html" class="hover:text-green-400">RD</a>
+                <a href="gst-calculator.html" class="hover:text-green-400">GST</a>
+                <a href="fd-calculator.html" class="hover:text-green-400">FD</a>
             </div>
         </div>
     </nav>
 
     <main class="flex-grow max-w-4xl mx-auto w-full p-4 md:p-8">
-        <div class="bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-700 shadow-xl">
-            <a href="index.html" class="text-gray-400 hover:text-white mb-4 inline-block text-sm">&larr; Back to Home</a>
+        <div class="bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-700 shadow-xl print-box">
+            <a href="index.html" class="text-gray-400 hover:text-white mb-4 inline-block text-sm no-print">&larr; Back to Home</a>
             <h1 class="text-3xl font-bold mb-6 text-green-400">SIP Calculator</h1>
 
             <div class="space-y-4">
                 <div>
                     <label class="block text-gray-400 mb-1 text-sm">Monthly Investment (₹)</label>
-                    <input type="number" id="sip-amount" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 5000">
+                    <input type="number" id="sip-amount" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white" placeholder="e.g. 5000">
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label class="block text-gray-400 mb-1 text-sm">Expected Return (%)</label>
-                        <input type="number" step="0.5" id="sip-rate" value="12" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 12">
+                        <input type="number" step="0.5" id="sip-rate" value="12" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white">
                     </div>
                     <div>
                         <label class="block text-gray-400 mb-1 text-sm">Time Period (Years)</label>
-                        <input type="number" id="sip-years" value="10" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 10">
+                        <input type="number" id="sip-years" value="10" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white">
                     </div>
                 </div>
-                <button onclick="calculateSIP()" class="w-full bg-green-500 hover:bg-green-600 text-gray-900 font-bold py-3 rounded-lg transition mt-4">Calculate Returns</button>
+                <button onclick="calculateSIP()" class="w-full bg-green-500 hover:bg-green-600 text-gray-900 font-bold py-3 rounded-lg mt-2">Calculate Returns</button>
+                <button onclick="window.print()" class="no-print w-full bg-gray-700 hover:bg-gray-600 text-white font-semibold py-2.5 rounded-lg text-sm">🖨️ Print / Save PDF</button>
             </div>
 
             <div id="sip-result" class="mt-6 bg-gray-900 p-6 rounded-lg border border-gray-700 hidden"></div>
+            <div id="sip-chart-wrap" class="chart-wrap hidden"><canvas id="sip-chart"></canvas></div>
 
             <div data-affiliate-slot="sip"></div>
 
             <div class="seo-content mt-10 border-t border-gray-700 pt-6">
                 <h2>What is a SIP Calculator?</h2>
-                <p>A <strong>Systematic Investment Plan (SIP) Calculator</strong> estimates the future wealth you can accumulate by investing a fixed amount every month into mutual funds. SIPs are one of the most disciplined ways for Indian investors—especially salaried professionals—to build long-term wealth for retirement, children’s education, buying a home, or achieving financial independence.</p>
-                <p>Instead of trying to time the stock market, a SIP invests automatically every month. When markets fall, your fixed installment buys more mutual fund units at lower Net Asset Value (NAV); when markets rise, it buys fewer units. This mechanism—known as <strong>Rupee Cost Averaging</strong>—smooths out volatility over time.</p>
+                <p>A <strong>SIP Calculator</strong> estimates how much your monthly mutual fund investments grow over time with compounding. SIPs work on rupee cost averaging—buying more units when markets fall and fewer when they rise.</p>
 
-                <h3>SIP Formula &amp; Compounding</h3>
-                <p>Our SIP calculator uses the standard compound growth formula for monthly investments:</p>
+                <h3>SIP Formula</h3>
                 <p class="bg-gray-900 p-3 rounded font-mono text-green-300 text-sm">M = P × ({[1 + i]^n – 1} / i) × (1 + i)</p>
                 <ul>
-                    <li><strong>M:</strong> Maturity Value (Total Corpus)</li>
-                    <li><strong>P:</strong> Monthly SIP Investment Amount</li>
-                    <li><strong>i:</strong> Monthly rate of return (Annual return ÷ 12 ÷ 100)</li>
-                    <li><strong>n:</strong> Total number of monthly installments (Years × 12)</li>
+                    <li><strong>M:</strong> Maturity value</li>
+                    <li><strong>P:</strong> Monthly SIP amount</li>
+                    <li><strong>i:</strong> Monthly return rate</li>
+                    <li><strong>n:</strong> Total months (years × 12)</li>
                 </ul>
 
-                <h3>Example: ₹10,000 Monthly SIP at 12% Return</h3>
-                <div class="overflow-x-auto mt-4 mb-6">
-                <table class="w-full text-sm text-left border border-gray-700">
-                  <thead class="bg-gray-900 text-green-400">
-                    <tr>
-                      <th class="p-3 border border-gray-700">Duration</th>
-                      <th class="p-3 border border-gray-700">Total Invested</th>
-                      <th class="p-3 border border-gray-700">Wealth Gained</th>
-                      <th class="p-3 border border-gray-700">Estimated Maturity</th>
-                    </tr>
-                  </thead>
-                  <tbody class="text-gray-300">
-                    <tr><td class="p-3 border border-gray-700">5 Years</td><td class="p-3 border border-gray-700">₹6.00 Lakh</td><td class="p-3 border border-gray-700">₹2.25 Lakh</td><td class="p-3 border border-gray-700">₹8.25 Lakh</td></tr>
-                    <tr><td class="p-3 border border-gray-700">10 Years</td><td class="p-3 border border-gray-700">₹12.00 Lakh</td><td class="p-3 border border-gray-700">₹11.23 Lakh</td><td class="p-3 border border-gray-700">₹23.23 Lakh</td></tr>
-                    <tr><td class="p-3 border border-gray-700">15 Years</td><td class="p-3 border border-gray-700">₹18.00 Lakh</td><td class="p-3 border border-gray-700">₹32.46 Lakh</td><td class="p-3 border border-gray-700">₹50.46 Lakh</td></tr>
-                    <tr><td class="p-3 border border-gray-700">20 Years</td><td class="p-3 border border-gray-700">₹24.00 Lakh</td><td class="p-3 border border-gray-700">₹75.91 Lakh</td><td class="p-3 border border-gray-700">₹99.91 Lakh</td></tr>
-                  </tbody>
-                </table>
-                </div>
-                <p>Notice how compounding accelerates after the first decade—by 20 years, wealth gained is more than triple your total invested capital. Starting early is the single biggest advantage in SIP investing.</p>
-
-                <h3>Types of SIP You Should Know</h3>
+                <h3>Benefits of SIP</h3>
                 <ul>
-                    <li><strong>Regular SIP:</strong> Fixed monthly amount invested throughout the tenure.</li>
-                    <li><strong>Step-Up SIP:</strong> Increases your monthly contribution by 5%–15% annually as salary grows, dramatically boosting final corpus.</li>
-                    <li><strong>Flexi SIP:</strong> Allows you to invest variable amounts each month based on cash flow.</li>
-                    <li><strong>Perpetual SIP:</strong> No fixed end date; continues until you manually stop it.</li>
-                </ul>
-
-                <h3>Benefits of SIP Investing</h3>
-                <ul>
-                    <li><strong>Rupee Cost Averaging:</strong> Automatically lowers average purchase cost during market dips.</li>
-                    <li><strong>Financial Discipline:</strong> Auto-debit ensures investing happens before spending.</li>
-                    <li><strong>Low Starting Amount:</strong> Start with as little as ₹100–₹500 per month.</li>
-                    <li><strong>Power of Compounding:</strong> Returns are reinvested to generate exponential growth over 10–30 years.</li>
-                    <li><strong>Flexibility:</strong> Pause, modify, or stop anytime without heavy penalties (subject to exit loads).</li>
+                    <li><strong>Rupee Cost Averaging:</strong> Buy more units at lower prices</li>
+                    <li><strong>Discipline:</strong> Auto-debit before monthly spending</li>
+                    <li><strong>Flexibility:</strong> Start with as low as ₹500</li>
+                    <li><strong>Compounding:</strong> Exponential growth over 10–30 years</li>
                 </ul>
 
                 <h3>SIP Calculator FAQs</h3>
                 <details class="mb-2 text-gray-400 cursor-pointer border-b border-gray-700 pb-2">
                     <summary class="font-semibold text-gray-300">Are SIP returns guaranteed?</summary>
-                    <p class="mt-2 text-sm">No. Mutual funds are subject to market risks. The calculator shows illustrative projections based on your expected return assumption.</p>
+                    <p class="mt-2 text-sm">No. Mutual funds are subject to market risks. SIP calculator shows illustrative projections based on assumed return.</p>
                 </details>
                 <details class="mb-2 text-gray-400 cursor-pointer border-b border-gray-700 pb-2">
                     <summary class="font-semibold text-gray-300">Is SIP better than lump sum investment?</summary>
-                    <p class="mt-2 text-sm">For salaried investors with monthly income, SIP reduces timing risk through rupee cost averaging. Lump sum can suit windfalls when markets are undervalued or when invested via STP.</p>
+                    <p class="mt-2 text-sm">For salaried investors, SIP reduces timing risk via rupee cost averaging. Lump sum can suit windfalls or STP strategies.</p>
                 </details>
                 <details class="mb-2 text-gray-400 cursor-pointer border-b border-gray-700 pb-2">
                     <summary class="font-semibold text-gray-300">How are SIP gains taxed in India?</summary>
-                    <p class="mt-2 text-sm">Each installment has its own holding period. Equity funds held over 12 months attract LTCG tax as per prevailing rules with annual exemption; held up to 12 months attract STCG. Consult a tax advisor for current rates.</p>
+                    <p class="mt-2 text-sm">Each SIP installment has its own holding period. Equity funds held over 12 months attract LTCG; up to 12 months attract STCG as per prevailing rules.</p>
                 </details>
             </div>
         </div>
@@ -164,15 +143,16 @@
         }
       } catch (e) {}
     })();
+    let sipChartInstance = null;
     window.calculateSIP = function() {
         const P = parseFloat(document.getElementById('sip-amount').value);
         const r = parseFloat(document.getElementById('sip-rate').value);
         const years = parseFloat(document.getElementById('sip-years').value);
         const resultDiv = document.getElementById('sip-result');
-        if (isNaN(P) || isNaN(r) || isNaN(years) || P <= 0 || years <= 0) { alert("Kripya sahi values daalein!"); return; }
+        if (isNaN(P) || isNaN(r) || isNaN(years) || P <= 0 || years <= 0) { alert("Sahi values daalein!"); return; }
         const n = years * 12;
         const i = (r / 100) / 12;
-        let maturityValue = i === 0 ? P * n : P * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
+        const maturityValue = i === 0 ? P * n : P * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
         const invested = P * n;
         const wealth = maturityValue - invested;
         const resultText = `Invested: ₹${invested.toFixed(0)}\nWealth Gained: ₹${wealth.toFixed(0)}\nMaturity Value: ₹${maturityValue.toFixed(0)}`;
@@ -182,8 +162,47 @@
                 <div class="flex justify-between"><span class="text-gray-400">Wealth Gained:</span> <span class="text-green-400">₹${wealth.toFixed(0)}</span></div>
                 <div class="flex justify-between border-t border-gray-700 pt-2"><span>Maturity Value:</span> <span class="font-bold text-green-400 text-xl">₹${maturityValue.toFixed(0)}</span></div>
             </div>
-            <button onclick="shareResult('SIP Calculation', '${resultText}')" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg text-sm">Share on WhatsApp</button>`;
+            <button onclick="shareResult('SIP Calculation', '${resultText}')" class="no-print w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg text-sm">Share on WhatsApp</button>`;
         resultDiv.classList.remove('hidden');
+
+        // Growth line chart
+        const labels = [];
+        const investedData = [];
+        const valueData = [];
+        for (let y = 0; y <= years; y++) {
+            labels.push(`Year ${y}`);
+            const months = y * 12;
+            const inv = P * months;
+            const val = i === 0 ? inv : P * ((Math.pow(1 + i, months) - 1) / i) * (1 + i);
+            investedData.push(Math.round(inv));
+            valueData.push(Math.round(val));
+        }
+        const chartWrap = document.getElementById('sip-chart-wrap');
+        chartWrap.classList.remove('hidden');
+        const ctx = document.getElementById('sip-chart').getContext('2d');
+        if (sipChartInstance) sipChartInstance.destroy();
+        sipChartInstance = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels,
+                datasets: [
+                    { label: 'Invested', data: investedData, borderColor: '#94a3b8', backgroundColor: 'rgba(148,163,184,0.1)', fill: true, tension: 0.3 },
+                    { label: 'Portfolio Value', data: valueData, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.15)', fill: true, tension: 0.3 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#e5e7eb' } },
+                    title: { display: true, text: 'SIP Growth Over Time', color: '#e5e7eb' }
+                },
+                scales: {
+                    x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.1)' } },
+                    y: { ticks: { color: '#94a3b8', callback: v => '₹' + (v / 100000).toFixed(1) + 'L' }, grid: { color: 'rgba(148,163,184,0.1)' } }
+                }
+            }
+        });
         if (window.trackToolUsage) window.trackToolUsage('sip');
     };
     </script>

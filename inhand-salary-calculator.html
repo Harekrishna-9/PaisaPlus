@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>In-Hand Salary Calculator - CTC to Take-Home | Paisa Plus</title>
+    <meta name="description" content="Free In-Hand Salary Calculator India. Convert your CTC to monthly take-home salary with Basic, HRA, PF, Professional Tax and New Regime income tax estimates.">
+    <link rel="canonical" href="https://paisaplus.in/inhand-salary-calculator.html">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/style.css">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"How is in-hand salary calculated from CTC?","acceptedAnswer":{"@type":"Answer","text":"In-hand salary = Gross Salary − Employee PF − Professional Tax − Income Tax (TDS). Gross = CTC minus employer PF and employer-side costs."}},
+      {"@type":"Question","name":"What is the standard Basic % of CTC?","acceptedAnswer":{"@type":"Answer","text":"Typically 40%-50% of CTC, but varies by company. HRA is usually 40%-50% of Basic for metro cities."}}
+    ]}
+    </script>
+</head>
+<body class="bg-gray-900 text-white antialiased min-h-screen flex flex-col">
+
+    <nav class="bg-gray-800 border-b border-gray-700 p-4 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <a href="index.html" class="text-2xl font-bold text-green-400">Paisa Plus</a>
+            <div class="flex flex-wrap gap-3 text-sm">
+                <a href="emi-calculator.html" class="hover:text-green-400">EMI</a>
+                <a href="sip-calculator.html" class="hover:text-green-400">SIP</a>
+                <a href="income-tax-calculator.html" class="hover:text-green-400">Tax</a>
+                <a href="ppf-calculator.html" class="hover:text-green-400">PPF</a>
+                <a href="inhand-salary-calculator.html" class="text-green-400 font-bold">Salary</a>
+                <a href="rd-calculator.html" class="hover:text-green-400">RD</a>
+                <a href="fd-calculator.html" class="hover:text-green-400">FD</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-4xl mx-auto w-full p-4 md:p-8">
+        <div class="bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-700 shadow-xl print-box">
+            <a href="index.html" class="text-gray-400 hover:text-white mb-4 inline-block text-sm no-print">&larr; Back to Home</a>
+            <h1 class="text-3xl font-bold mb-6 text-green-400">In-Hand Salary Calculator</h1>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-gray-400 mb-1 text-sm">Annual CTC (₹)</label>
+                    <input type="number" id="sal-ctc" value="1200000" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-400 mb-1 text-sm">Basic % of CTC</label>
+                        <input type="number" id="sal-basic-pct" value="40" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-gray-400 mb-1 text-sm">HRA % of Basic</label>
+                        <input type="number" id="sal-hra-pct" value="40" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white">
+                    </div>
+                </div>
+                <button onclick="calculateSalary()" class="w-full bg-green-500 hover:bg-green-600 text-gray-900 font-bold py-3 rounded-lg mt-2">Calculate In-Hand Salary</button>
+                <button onclick="window.print()" class="no-print w-full bg-gray-700 hover:bg-gray-600 text-white font-semibold py-2.5 rounded-lg text-sm">🖨️ Print / Save PDF</button>
+            </div>
+
+            <div id="sal-result" class="mt-6 bg-gray-900 p-6 rounded-lg border border-gray-700 hidden"></div>
+
+            <div class="seo-content mt-10 border-t border-gray-700 pt-6">
+                <h2>What is an In-Hand Salary Calculator?</h2>
+                <p>An <strong>In-Hand Salary Calculator</strong> converts your annual <strong>CTC (Cost to Company)</strong> into your actual <strong>monthly take-home salary</strong>. It subtracts components like employee PF, professional tax, and income tax (TDS) from your Gross Salary so you know exactly how much hits your bank account each month.</p>
+
+                <h3>CTC vs Gross vs In-Hand</h3>
+                <ul>
+                    <li><strong>CTC:</strong> Total cost company spends—includes employer PF, insurance, and other benefits.</li>
+                    <li><strong>Gross Salary:</strong> CTC minus employer PF and other employer-side costs = (Basic + HRA + other allowances).</li>
+                    <li><strong>In-Hand Salary:</strong> Gross Salary − employee PF − professional tax − income tax.</li>
+                </ul>
+
+                <h3>Typical Salary Structure</h3>
+                <ul>
+                    <li><strong>Basic:</strong> Usually 40%–50% of CTC</li>
+                    <li><strong>HRA:</strong> 40%–50% of Basic (metro) or 30%–40% (non-metro)</li>
+                    <li><strong>PF (Employee):</strong> 12% of Basic, capped at ₹1,800/month</li>
+                    <li><strong>Professional Tax:</strong> ₹200/month in most Indian states (₹2,400/year)</li>
+                    <li><strong>Income Tax:</strong> As per New Regime slabs (default estimate)</li>
+                </ul>
+
+                <h3>In-Hand Salary Calculator FAQs</h3>
+                <details class="mb-2 text-gray-400 cursor-pointer border-b border-gray-700 pb-2">
+                    <summary class="font-semibold text-gray-300">How is in-hand salary calculated from CTC?</summary>
+                    <p class="mt-2 text-sm">In-Hand = Gross Salary − Employee PF − Professional Tax − Income Tax. Gross = CTC minus employer PF and employer-side costs.</p>
+                </details>
+                <details class="mb-2 text-gray-400 cursor-pointer border-b border-gray-700 pb-2">
+                    <summary class="font-semibold text-gray-300">What is the standard Basic % of CTC?</summary>
+                    <p class="mt-2 text-sm">Typically 40%–50% of CTC, but varies by company. HRA is usually 40%–50% of Basic for metro cities.</p>
+                </details>
+            </div>
+        </div>
+    </main>
+
+    <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700 p-4 text-sm text-gray-300 flex flex-wrap justify-between items-center gap-3 z-50 hidden">
+        <span>We use cookies. <a href="privacy-policy.html" class="text-green-400 underline">Privacy Policy</a></span>
+        <button onclick="acceptCookies()" class="bg-green-500 text-gray-900 font-bold px-4 py-2 rounded-lg">Accept</button>
+    </div>
+
+    <footer class="bg-gray-800 text-center p-6 border-t border-gray-700 text-gray-500 text-sm mt-auto">
+        <div class="mb-3 flex flex-wrap justify-center gap-4">
+            <a href="about.html" class="hover:text-white">About</a>
+            <a href="blog.html" class="hover:text-white">Blog</a>
+            <a href="contact.html" class="hover:text-white">Contact</a>
+            <a href="privacy-policy.html" class="hover:text-white">Privacy</a>
+            <a href="terms-and-conditions.html" class="hover:text-white">Terms</a>
+            <a href="disclaimer.html" class="hover:text-white">Disclaimer</a>
+        </div>
+        &copy; <span id="year"></span> Paisa Plus.
+    </footer>
+
+    <script>
+    function taxNewRegime(taxable) {
+        const slabs = [[400000,0],[800000,0.05],[1200000,0.10],[1600000,0.15],[2000000,0.20],[2400000,0.25],[Infinity,0.30]];
+        let tax = 0, prev = 0;
+        for (const [limit, rate] of slabs) {
+            if (taxable > prev) { tax += (Math.min(taxable, limit) - prev) * rate; prev = limit; } else break;
+        }
+        if (taxable <= 1200000) tax = Math.max(0, tax - 60000);
+        else tax = Math.min(tax, taxable - 1200000);
+        return Math.max(0, tax);
+    }
+    window.calculateSalary = function() {
+        const ctc = parseFloat(document.getElementById('sal-ctc').value) || 0;
+        const basicPct = parseFloat(document.getElementById('sal-basic-pct').value) || 40;
+        const hraPct = parseFloat(document.getElementById('sal-hra-pct').value) || 40;
+        if (ctc <= 0) { alert("Sahi CTC daalein."); return; }
+        const basic = ctc * basicPct / 100;
+        const hra = basic * hraPct / 100;
+        const employerPF = Math.min(basic * 0.12, 21600);
+        const gross = ctc - employerPF;
+        const employeePF = Math.min(basic * 0.12, 21600);
+        const profTax = 2400;
+        const standardDed = 75000;
+        const taxable = Math.max(0, gross - standardDed);
+        const tax = taxNewRegime(taxable) * 1.04;
+        const annualNet = gross - employeePF - profTax - tax;
+        const monthlyNet = annualNet / 12;
+        const monthlyGross = gross / 12;
+
+        const result = document.getElementById('sal-result');
+        result.innerHTML = `<h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">Salary Breakdown</h3>
+          <div class="grid sm:grid-cols-2 gap-4 mb-6">
+            <div class="bg-gray-800 p-4 rounded-lg border border-green-500/40">
+              <p class="text-xs text-gray-400">Monthly In-Hand Salary</p>
+              <p class="text-3xl font-extrabold text-green-400">₹${Math.round(monthlyNet).toLocaleString('en-IN')}</p>
+              <p class="text-xs text-gray-500 mt-1">Annual Net: ₹${Math.round(annualNet).toLocaleString('en-IN')}</p>
+            </div>
+            <div class="bg-gray-800 p-4 rounded-lg">
+              <p class="text-xs text-gray-400">Monthly Gross</p>
+              <p class="text-2xl font-bold">₹${Math.round(monthlyGross).toLocaleString('en-IN')}</p>
+            </div>
+          </div>
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between"><span class="text-gray-400">Annual CTC</span><span>₹${Math.round(ctc).toLocaleString('en-IN')}</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Basic Salary</span><span>₹${Math.round(basic).toLocaleString('en-IN')}</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">HRA</span><span>₹${Math.round(hra).toLocaleString('en-IN')}</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Employer PF (deducted from CTC)</span><span class="text-red-400">−₹${Math.round(employerPF).toLocaleString('en-IN')}</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Gross Salary</span><span class="font-semibold">₹${Math.round(gross).toLocaleString('en-IN')}</span></div>
+            <div class="flex justify-between border-t border-gray-700 pt-2 mt-2"><span class="text-gray-400">Employee PF</span><span class="text-red-400">−₹${Math.round(employeePF).toLocaleString('en-IN')}</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Professional Tax</span><span class="text-red-400">−₹${profTax.toLocaleString('en-IN')}</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Income Tax (New Regime est.)</span><span class="text-red-400">−₹${Math.round(tax).toLocaleString('en-IN')}</span></div>
+            <div class="flex justify-between border-t border-green-500/40 pt-2 mt-2 text-base"><span class="font-bold">Annual Take-Home</span><span class="font-extrabold text-green-400">₹${Math.round(annualNet).toLocaleString('en-IN')}</span></div>
+          </div>
+          <p class="text-xs text-gray-500 mt-4">* Estimate only. Actual in-hand varies by employer structure, city, allowances, and tax declarations.</p>`;
+        result.classList.remove('hidden');
+        if (window.trackToolUsage) window.trackToolUsage('salary');
+    };
+    </script>
+    <script type="module" src="assets/common.js"></script>
+</body>
+</html>

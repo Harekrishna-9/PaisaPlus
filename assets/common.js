@@ -97,18 +97,53 @@ function initTheme() {
   if (localStorage.getItem("pp_theme") === "light") {
     document.body.classList.add("light-mode");
   }
-  const navInner = document.querySelector("nav .max-w-6xl") || document.querySelector("nav");
-  if (navInner && !document.getElementById("theme-toggle")) {
-    const btn = document.createElement("button");
+
+  const navInner = document.querySelector("nav .max-w-6xl") || document.querySelector("nav > div") || document.querySelector("nav");
+  if (!navInner) return;
+
+  navInner.classList.add("flex", "items-center", "justify-between", "gap-4");
+
+  // Find calculator links container
+  let linksDiv = null;
+  navInner.querySelectorAll(":scope > div").forEach((div) => {
+    if (div.querySelector('a[href*="calculator.html"]') || div.querySelector('a[href="blog.html"]')) {
+      linksDiv = div;
+    }
+  });
+
+  // Bigger text + vertically centered links
+  if (linksDiv) {
+    linksDiv.classList.remove("text-sm", "gap-3", "gap-2");
+    linksDiv.classList.add(
+      "flex", "flex-wrap", "items-center", "justify-center",
+      "gap-4", "md:gap-6", "text-base", "md:text-lg", "font-medium"
+    );
+  }
+
+  // Create right-side wrapper so theme toggle sits at absolute far right
+  let rightGroup = document.getElementById("nav-right-group");
+  if (!rightGroup) {
+    rightGroup = document.createElement("div");
+    rightGroup.id = "nav-right-group";
+    rightGroup.className = "flex items-center gap-4 md:gap-6 ml-auto shrink-0";
+    navInner.appendChild(rightGroup);
+  }
+
+  if (linksDiv && linksDiv.parentElement !== rightGroup) {
+    rightGroup.appendChild(linksDiv);
+  }
+
+  // Theme toggle button at far right
+  let btn = document.getElementById("theme-toggle");
+  if (!btn) {
+    btn = document.createElement("button");
     btn.id = "theme-toggle";
     btn.type = "button";
-    btn.className = "p-2 rounded-lg bg-gray-700 hover:bg-gray-600 border border-gray-600 text-sm leading-none transition";
     btn.addEventListener("click", toggleTheme);
-    const last = navInner.lastElementChild;
-    const target = last && last.tagName === "DIV" ? last : navInner;
-    target.appendChild(btn);
-    updateThemeIcon();
   }
+  btn.className = "shrink-0 p-2.5 rounded-xl bg-gray-700 hover:bg-gray-600 border border-gray-600 text-lg leading-none transition flex items-center justify-center";
+  rightGroup.appendChild(btn);
+  updateThemeIcon();
 }
 
 // ================= DOM & UI INIT =================
@@ -136,7 +171,7 @@ function initCommonUI() {
     if (link.textContent.trim().includes("Paisa Plus")) {
       link.innerHTML = `<img data-logo="nav" src="${logoPath}" alt="Paisa Plus" class="h-10 md:h-12 w-auto object-contain">`;
       link.classList.remove("text-2xl", "font-bold", "text-green-400", "text-white", "flex", "items-center", "gap-2");
-      link.classList.add("inline-flex", "items-center");
+      link.classList.add("inline-flex", "items-center", "shrink-0");
       const img = link.querySelector("img");
       if (img) {
         img.onerror = () => {

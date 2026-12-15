@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GST Calculator - Add or Remove GST, CGST & SGST | Paisa Plus</title>
-    <meta name="description" content="Free online GST Calculator India. Add or remove GST at 5%, 12%, 18%, 28% and get instant CGST, SGST & IGST tax breakdown.">
+    <title>GST Calculator - Add or Remove GST, CGST &amp; SGST | Paisa Plus</title>
+    <meta name="description" content="Free online GST Calculator India. Add or remove GST at 5%, 12%, 18%, 28% and get instant CGST, SGST &amp; IGST tax breakdown.">
     <link rel="canonical" href="https://paisaplus.in/gst-calculator.html">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="assets/style.css">
@@ -59,19 +59,73 @@
 
             <div id="gst-result" class="mt-6 bg-gray-900 p-6 rounded-lg border border-gray-700 hidden"></div>
 
-            <!-- Affiliate Banner Slot -->
             <div data-affiliate-slot="gst"></div>
 
             <div class="seo-content mt-10 border-t border-gray-700 pt-6">
                 <h2>What is a GST Calculator?</h2>
-                <p>GST (Goods and Services Tax) is an indirect tax on the supply of goods and services in India. Use our GST calculator to add GST to base price or extract GST from an inclusive price.</p>
-                <h3>CGST, SGST & IGST</h3>
+                <p>A <strong>GST (Goods and Services Tax) Calculator</strong> is an online utility that computes the exact tax amount, base price, and final invoice value for goods and services in India. GST replaced a complex web of indirect taxes—including VAT, Service Tax, Excise Duty, and CST—with “One Nation, One Tax” to eliminate cascading taxes and streamline compliance for businesses and consumers alike.</p>
+                <p>Whether you are a small shopkeeper issuing invoices, a freelancer quoting rates, or an online shopper verifying whether a bill includes GST correctly, our calculator handles both <strong>Add GST (Exclusive)</strong> and <strong>Remove GST (Inclusive)</strong> calculations instantly.</p>
+
+                <h3>Understanding CGST, SGST, UTGST &amp; IGST</h3>
+                <p>GST is divided between the Centre and State Governments depending on the nature of the transaction:</p>
                 <ul>
-                    <li><strong>CGST:</strong> Central GST (half of GST on intra-state sales)</li>
-                    <li><strong>SGST:</strong> State GST (half on intra-state sales)</li>
-                    <li><strong>IGST:</strong> Integrated GST on inter-state sales</li>
+                    <li><strong>Intra-State Sale (within same state):</strong> GST splits equally into <strong>CGST</strong> (Central GST) and <strong>SGST</strong> (State GST). For an 18% slab, CGST = 9% and SGST = 9%.</li>
+                    <li><strong>Inter-State Sale (between different states):</strong> Full <strong>IGST</strong> (Integrated GST) is charged, e.g., 18%, collected by the Centre and apportioned to the destination state.</li>
+                    <li><strong>Union Territories:</strong> Intra-UT transactions split into CGST and UTGST.</li>
                 </ul>
-                <p>Learn more: <a href="blog.html">Complete Guide to GST Slabs, CGST, SGST & IGST</a></p>
+
+                <h3>GST Tax Slabs in India</h3>
+                <div class="overflow-x-auto mt-4 mb-6">
+                <table class="w-full text-sm text-left border border-gray-700">
+                  <thead class="bg-gray-900 text-green-400">
+                    <tr>
+                      <th class="p-3 border border-gray-700">Slab</th>
+                      <th class="p-3 border border-gray-700">Typical Goods / Services</th>
+                    </tr>
+                  </thead>
+                  <tbody class="text-gray-300">
+                    <tr><td class="p-3 border border-gray-700">0%</td><td class="p-3 border border-gray-700">Essential food grains, fresh milk, healthcare, education</td></tr>
+                    <tr><td class="p-3 border border-gray-700">5%</td><td class="p-3 border border-gray-700">Packaged food, tea, coffee, spices, economy air travel</td></tr>
+                    <tr><td class="p-3 border border-gray-700">12%</td><td class="p-3 border border-gray-700">Butter, cheese, mobile parts, business-class air tickets</td></tr>
+                    <tr><td class="p-3 border border-gray-700">18%</td><td class="p-3 border border-gray-700">IT services, electronics, telecom, restaurants, financial services</td></tr>
+                    <tr><td class="p-3 border border-gray-700">28%</td><td class="p-3 border border-gray-700">Luxury cars, tobacco, aerated drinks, pan masala (+ cess)</td></tr>
+                  </tbody>
+                </table>
+                </div>
+
+                <h3>GST Calculation Formulas</h3>
+                <p><strong>1. Add GST (Exclusive Price):</strong></p>
+                <p class="bg-gray-900 p-3 rounded font-mono text-green-300 text-sm">GST Amount = (Base Amount × GST Rate) / 100 | Total = Base + GST</p>
+                <p><strong>2. Remove GST (Inclusive Price):</strong></p>
+                <p class="bg-gray-900 p-3 rounded font-mono text-green-300 text-sm">Base Amount = Total × 100 / (100 + GST Rate) | GST = Total − Base</p>
+
+                <h3>Example: ₹10,000 Base Amount at 18% GST</h3>
+                <ul>
+                    <li>GST = ₹1,800</li>
+                    <li>CGST (9%) = ₹900; SGST (9%) = ₹900</li>
+                    <li>Invoice Total = ₹11,800</li>
+                    <li>If reverse-calculating from ₹11,800 inclusive: Base = ₹10,000 and GST = ₹1,800</li>
+                </ul>
+
+                <h3>What is Input Tax Credit (ITC)?</h3>
+                <p>Registered businesses can offset GST paid on business purchases (inputs) against GST collected on sales (outputs). For example, if a trader pays ₹18,000 GST on raw materials and collects ₹30,000 on finished goods, net GST payable is ₹12,000. Valid tax invoices and GSTR-2B reconciliation are necessary to claim ITC.</p>
+
+                <h3>GST Registration Thresholds</h3>
+                <ul>
+                    <li>Goods suppliers: ₹40 lakh annual turnover (₹20 lakh in special category states).</li>
+                    <li>Service providers: ₹20 lakh annual turnover (₹10 lakh in special category states).</li>
+                    <li>Inter-state suppliers and e-commerce sellers must register regardless of turnover.</li>
+                </ul>
+
+                <h3>GST Calculator FAQs</h3>
+                <details class="mb-2 text-gray-400 cursor-pointer border-b border-gray-700 pb-2">
+                    <summary class="font-semibold text-gray-300">What is GST in simple terms?</summary>
+                    <p class="mt-2 text-sm">GST is a destination-based indirect tax levied on the supply of goods and services in India, replacing multiple older taxes like VAT and Service Tax.</p>
+                </details>
+                <details class="mb-2 text-gray-400 cursor-pointer border-b border-gray-700 pb-2">
+                    <summary class="font-semibold text-gray-300">Can consumers claim Input Tax Credit?</summary>
+                    <p class="mt-2 text-sm">No. ITC is available only to GST-registered businesses for purchases used in business activity. End consumers bear the final GST cost.</p>
+                </details>
             </div>
         </div>
     </main>
@@ -113,7 +167,6 @@
             </div>
             <button onclick="shareResult('GST Calculation', '${resultText}')" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg text-sm">Share on WhatsApp</button>`;
         resultDiv.classList.remove('hidden');
-
         if (window.trackToolUsage) window.trackToolUsage('gst');
     };
     </script>

@@ -154,14 +154,15 @@ function initCommonUI() {
   const isSubFolder = window.location.pathname.includes("/blogs/");
   const logoPath = isSubFolder ? "../assets/logo.png" : "assets/logo.png";
 
-  if (!document.querySelector('link[rel="icon"]')) {
-    const favicon = document.createElement("link");
-    favicon.rel = "icon";
-    favicon.type = "image/png";
-    favicon.href = logoPath;
-    document.head.appendChild(favicon);
+    const faviconPath = isSubFolder ? "../assets/ppfevicon.png" : "assets/ppfevicon.png";
+  let favLink = document.querySelector('link[rel="icon"]');
+  if (!favLink) {
+    favLink = document.createElement("link");
+    favLink.rel = "icon";
+    document.head.appendChild(favLink);
   }
-
+  favLink.type = "image/png";
+  favLink.href = faviconPath;
   document.querySelectorAll('.footer-logo, footer img[data-logo="footer"]').forEach((el) => {
     const wrapper = el.closest(".footer-logo") || el.closest("a") || el;
     wrapper.remove();

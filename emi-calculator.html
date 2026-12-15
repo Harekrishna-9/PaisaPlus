@@ -4,119 +4,97 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EMI Calculator - Home, Car &amp; Personal Loan EMI | Paisa Plus</title>
-    <meta name="description" content="Free online EMI Calculator for Home Loan, Car Loan and Personal Loan in India. Calculate monthly EMI, total interest and total payment instantly.">
+    <meta name="description" content="Free online EMI Calculator for Home Loan, Car Loan and Personal Loan in India. Calculate monthly EMI, total interest and total payment instantly with chart breakdown.">
     <link rel="canonical" href="https://paisaplus.in/emi-calculator.html">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="assets/style.css">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"Does prepaying a loan reduce EMI?","acceptedAnswer":{"@type":"Answer","text":"Yes. Part-prepayment reduces principal. Choosing to reduce tenure saves more interest than reducing monthly EMI."}},
+      {"@type":"Question","name":"Is there a prepayment penalty on floating home loans?","acceptedAnswer":{"@type":"Answer","text":"RBI prohibits prepayment penalties on floating-rate home loans for individual borrowers."}},
+      {"@type":"Question","name":"Why is my initial EMI mostly interest?","acceptedAnswer":{"@type":"Answer","text":"Interest is charged on outstanding principal. In early years, principal is highest so more of EMI goes to interest."}}
+    ]}
+    </script>
 </head>
 <body class="bg-gray-900 text-white antialiased min-h-screen flex flex-col">
 
     <nav class="bg-gray-800 border-b border-gray-700 p-4 sticky top-0 z-50">
         <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
             <a href="index.html" class="text-2xl font-bold text-green-400">Paisa Plus</a>
-            <div class="flex flex-wrap gap-3 text-sm md:text-base">
+            <div class="flex flex-wrap gap-3 text-sm">
                 <a href="emi-calculator.html" class="text-green-400 font-bold">EMI</a>
-                <a href="sip-calculator.html" class="hover:text-green-400 transition">SIP</a>
-                <a href="gst-calculator.html" class="hover:text-green-400 transition">GST</a>
-                <a href="fd-calculator.html" class="hover:text-green-400 transition">FD</a>
-                <a href="blog.html" class="hover:text-green-400 transition">Blog</a>
-                <a href="faq.html" class="hover:text-green-400 transition">FAQ</a>
-                <a href="about.html" class="text-gray-400 hover:text-green-400 transition">About</a>
+                <a href="sip-calculator.html" class="hover:text-green-400">SIP</a>
+                <a href="income-tax-calculator.html" class="hover:text-green-400">Tax</a>
+                <a href="ppf-calculator.html" class="hover:text-green-400">PPF</a>
+                <a href="rd-calculator.html" class="hover:text-green-400">RD</a>
+                <a href="gst-calculator.html" class="hover:text-green-400">GST</a>
+                <a href="fd-calculator.html" class="hover:text-green-400">FD</a>
             </div>
         </div>
     </nav>
 
     <main class="flex-grow max-w-4xl mx-auto w-full p-4 md:p-8">
-        <div class="bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-700 shadow-xl">
-            <a href="index.html" class="text-gray-400 hover:text-white mb-4 inline-block text-sm">&larr; Back to Home</a>
+        <div class="bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-700 shadow-xl print-box">
+            <a href="index.html" class="text-gray-400 hover:text-white mb-4 inline-block text-sm no-print">&larr; Back to Home</a>
             <h1 class="text-3xl font-bold mb-6 text-green-400">EMI Calculator</h1>
 
             <div class="space-y-4">
                 <div>
                     <label class="block text-gray-400 mb-1 text-sm">Loan Amount (₹)</label>
-                    <input type="number" id="emi-principal" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 500000">
+                    <input type="number" id="emi-principal" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white" placeholder="e.g. 500000">
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label class="block text-gray-400 mb-1 text-sm">Interest Rate (%)</label>
-                        <input type="number" step="0.1" id="emi-rate" value="8.5" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 8.5">
+                        <input type="number" step="0.1" id="emi-rate" value="8.5" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white">
                     </div>
                     <div>
                         <label class="block text-gray-400 mb-1 text-sm">Tenure (Years)</label>
-                        <input type="number" id="emi-years" value="20" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-green-400" placeholder="e.g. 20">
+                        <input type="number" id="emi-years" value="20" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white">
                     </div>
                 </div>
-                <button onclick="calculateEMI()" class="w-full bg-green-500 hover:bg-green-600 text-gray-900 font-bold py-3 rounded-lg transition mt-4">Calculate EMI</button>
+                <button onclick="calculateEMI()" class="w-full bg-green-500 hover:bg-green-600 text-gray-900 font-bold py-3 rounded-lg mt-2">Calculate EMI</button>
+                <button onclick="window.print()" class="no-print w-full bg-gray-700 hover:bg-gray-600 text-white font-semibold py-2.5 rounded-lg text-sm">🖨️ Print / Save PDF</button>
             </div>
 
             <div id="emi-result" class="mt-6 bg-gray-900 p-6 rounded-lg border border-gray-700 hidden"></div>
+            <div id="emi-chart-wrap" class="chart-wrap hidden"><canvas id="emi-chart"></canvas></div>
 
             <div data-affiliate-slot="emi"></div>
 
             <div class="seo-content mt-10 border-t border-gray-700 pt-6">
                 <h2>What is an EMI Calculator?</h2>
-                <p>An <strong>EMI (Equated Monthly Installment) Calculator</strong> is a financial planning tool that calculates the fixed monthly payment you must pay a lender to repay a loan over a chosen tenure. Every EMI consists of two parts: the <strong>principal amount</strong> (which reduces your actual loan) and the <strong>interest amount</strong> (the lender’s charge for borrowing). In India, retail loans—including Home Loans, Car Loans, Personal Loans, Education Loans, and Gold Loans—almost universally follow a reducing-balance structure.</p>
-                <p>Using an EMI calculator before applying helps you compare offers from SBI, HDFC, ICICI, Axis, and NBFCs, understand the true cost of borrowing, and choose a monthly installment that fits comfortably within your budget without causing cash-flow stress.</p>
+                <p>An <strong>EMI (Equated Monthly Installment) Calculator</strong> helps you calculate the fixed monthly payment toward a Home Loan, Car Loan, Personal Loan, or Education Loan. Every EMI has two parts—principal and interest. Banks use a reducing-balance structure where early EMIs are mostly interest and later EMIs mostly principal.</p>
 
-                <h3>How EMI is Calculated: Formula Explained</h3>
-                <p>Banks and housing finance companies use the standard reducing-balance EMI formula:</p>
+                <h3>EMI Formula</h3>
                 <p class="bg-gray-900 p-3 rounded font-mono text-green-300 text-sm">EMI = [P × R × (1 + R)^N] / [(1 + R)^N - 1]</p>
                 <ul>
-                    <li><strong>P (Principal):</strong> Total loan amount borrowed.</li>
-                    <li><strong>R (Monthly Interest Rate):</strong> Annual interest rate ÷ 12 ÷ 100. For example, 9% p.a. = 0.0075 monthly.</li>
-                    <li><strong>N (Tenure in Months):</strong> Repayment period in years × 12.</li>
+                    <li><strong>P:</strong> Principal loan amount</li>
+                    <li><strong>R:</strong> Monthly interest rate (Annual ÷ 12 ÷ 100)</li>
+                    <li><strong>N:</strong> Loan tenure in months</li>
                 </ul>
 
-                <h3>Real Example: ₹10 Lakh Loan at 9% for 5 Years</h3>
-                <div class="overflow-x-auto mt-4 mb-6">
-                <table class="w-full text-sm text-left border border-gray-700">
-                  <thead class="bg-gray-900 text-green-400">
-                    <tr>
-                      <th class="p-3 border border-gray-700">Tenure</th>
-                      <th class="p-3 border border-gray-700">Monthly EMI</th>
-                      <th class="p-3 border border-gray-700">Total Interest</th>
-                      <th class="p-3 border border-gray-700">Total Payment</th>
-                    </tr>
-                  </thead>
-                  <tbody class="text-gray-300">
-                    <tr><td class="p-3 border border-gray-700">3 Years</td><td class="p-3 border border-gray-700">₹31,800</td><td class="p-3 border border-gray-700">₹1.44 Lakh</td><td class="p-3 border border-gray-700">₹11.44 Lakh</td></tr>
-                    <tr><td class="p-3 border border-gray-700">5 Years</td><td class="p-3 border border-gray-700">₹20,758</td><td class="p-3 border border-gray-700">₹2.45 Lakh</td><td class="p-3 border border-gray-700">₹12.45 Lakh</td></tr>
-                    <tr><td class="p-3 border border-gray-700">7 Years</td><td class="p-3 border border-gray-700">₹16,113</td><td class="p-3 border border-gray-700">₹3.53 Lakh</td><td class="p-3 border border-gray-700">₹13.53 Lakh</td></tr>
-                  </tbody>
-                </table>
-                </div>
-                <p>As tenure lengthens, monthly EMI falls but total interest rises sharply. Choosing the shortest tenure whose EMI fits within 40% of your net take-home salary minimizes borrowing cost.</p>
-
-                <h3>Factors That Impact Your Loan EMI in India</h3>
+                <h3>Factors That Impact EMI</h3>
                 <ul>
-                    <li><strong>CIBIL Score:</strong> A score of 750+ secures the lowest rates; lower scores often attract higher spreads or rejection.</li>
-                    <li><strong>Fixed vs Floating Rate:</strong> Floating loans change with RBI repo rate resets, while fixed loans keep EMI constant for a defined period.</li>
-                    <li><strong>Down Payment:</strong> A higher down payment lowers principal, reducing both EMI and total interest.</li>
-                    <li><strong>Prepayment:</strong> Part-prepayments early in the loan reduce principal directly and can cut tenure by years.</li>
-                    <li><strong>FOIR (Debt-to-Income):</strong> Banks cap total EMIs at 40%–50% of net monthly income, affecting maximum sanctioned amounts.</li>
+                    <li><strong>CIBIL Score:</strong> 750+ gets lowest rates</li>
+                    <li><strong>Down Payment:</strong> Higher down payment lowers EMI</li>
+                    <li><strong>Tenure:</strong> Longer tenure lowers EMI but increases total interest</li>
+                    <li><strong>Fixed vs Floating:</strong> Floating changes with RBI repo resets</li>
                 </ul>
-
-                <h3>Tips to Reduce Your Loan EMI Burden</h3>
-                <ol>
-                    <li>Improve CIBIL score to 750+ at least six months before applying.</li>
-                    <li>Compare at least 3–4 lenders including PSU banks, private banks, and NBFCs.</li>
-                    <li>Make annual part-prepayments from bonuses choosing “reduce tenure.”</li>
-                    <li>Avoid bundling unnecessary insurance or add-on products into the loan amount.</li>
-                    <li>Keep an emergency fund of 6 months’ EMIs so payments never bounce.</li>
-                </ol>
 
                 <h3>EMI Calculator FAQs</h3>
                 <details class="mb-2 text-gray-400 cursor-pointer border-b border-gray-700 pb-2">
                     <summary class="font-semibold text-gray-300">Does prepaying a loan reduce EMI?</summary>
-                    <p class="mt-2 text-sm">Yes. Part-prepayment lowers your outstanding principal. Most lenders let you choose whether to reduce monthly EMI or shorten remaining tenure; shortening tenure saves more interest.</p>
+                    <p class="mt-2 text-sm">Yes. Part-prepayment lowers principal. Choosing to reduce tenure saves more interest than reducing monthly EMI.</p>
                 </details>
                 <details class="mb-2 text-gray-400 cursor-pointer border-b border-gray-700 pb-2">
                     <summary class="font-semibold text-gray-300">Is there a prepayment penalty on floating home loans?</summary>
-                    <p class="mt-2 text-sm">As per RBI rules, no prepayment penalty can be charged on floating-rate home loans for individual borrowers. Fixed-rate loans may carry a 2%–4% penalty.</p>
+                    <p class="mt-2 text-sm">RBI prohibits prepayment penalties on floating-rate home loans for individual borrowers.</p>
                 </details>
                 <details class="mb-2 text-gray-400 cursor-pointer border-b border-gray-700 pb-2">
                     <summary class="font-semibold text-gray-300">Why is my initial EMI mostly interest?</summary>
-                    <p class="mt-2 text-sm">Interest is charged on the outstanding principal. Early in the loan, the outstanding is highest, so a larger portion of EMI goes to interest; later, principal repayment accelerates.</p>
+                    <p class="mt-2 text-sm">Interest is charged on outstanding principal. In early years, principal is highest so more of EMI goes to interest.</p>
                 </details>
             </div>
         </div>
@@ -164,12 +142,13 @@
         }
       } catch (e) {}
     })();
+    let emiChartInstance = null;
     window.calculateEMI = function() {
         const P = parseFloat(document.getElementById('emi-principal').value);
         const rate = parseFloat(document.getElementById('emi-rate').value);
         const years = parseFloat(document.getElementById('emi-years').value);
         const resultDiv = document.getElementById('emi-result');
-        if (isNaN(P) || isNaN(rate) || isNaN(years) || P <= 0 || rate <= 0 || years <= 0) { alert("Kripya sahi values daalein!"); return; }
+        if (isNaN(P) || isNaN(rate) || isNaN(years) || P <= 0 || rate <= 0 || years <= 0) { alert("Sahi values daalein!"); return; }
         const r = (rate / 12) / 100;
         const n = years * 12;
         const emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
@@ -183,8 +162,34 @@
                 <div class="flex justify-between"><span class="text-gray-400">Total Interest:</span> <span class="text-red-400">₹${totalInterest.toFixed(0)}</span></div>
                 <div class="flex justify-between border-t border-gray-700 pt-2"><span>Total Payment:</span> <span class="font-semibold">₹${totalPayment.toFixed(0)}</span></div>
             </div>
-            <button onclick="shareResult('EMI Calculation', '${resultText}')" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg text-sm">Share on WhatsApp</button>`;
+            <button onclick="shareResult('EMI Calculation', '${resultText}')" class="no-print w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg text-sm">Share on WhatsApp</button>`;
         resultDiv.classList.remove('hidden');
+
+        // Pie Chart
+        const chartWrap = document.getElementById('emi-chart-wrap');
+        chartWrap.classList.remove('hidden');
+        const ctx = document.getElementById('emi-chart').getContext('2d');
+        if (emiChartInstance) emiChartInstance.destroy();
+        emiChartInstance = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Principal', 'Interest'],
+                datasets: [{
+                    data: [P, totalInterest],
+                    backgroundColor: ['#10b981', '#ef4444'],
+                    borderColor: '#0f172a',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#e5e7eb', font: { size: 13 } } },
+                    title: { display: true, text: 'Principal vs Interest', color: '#e5e7eb' }
+                }
+            }
+        });
         if (window.trackToolUsage) window.trackToolUsage('emi');
     };
     </script>

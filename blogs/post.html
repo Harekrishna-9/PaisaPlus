@@ -4,29 +4,47 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blog - Paisa Plus</title>
+<meta name="description" content="Read detailed personal finance guides on loans, SIP, GST, FD and taxation at Paisa Plus.">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="bg-gray-900 text-white antialiased min-h-screen flex flex-col">
-<nav class="bg-gray-800 border-b border-gray-700 p-4">
-  <div class="max-w-6xl mx-auto flex justify-between items-center">
+
+<nav class="bg-gray-800 border-b border-gray-700 p-4 sticky top-0 z-50">
+  <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
     <a href="../index.html" class="text-2xl font-bold text-green-400">Paisa Plus</a>
-    <div class="flex gap-3 text-sm">
-      <a href="../emi-calculator.html">EMI</a>
-      <a href="../sip-calculator.html">SIP</a>
-      <a href="../gst-calculator.html">GST</a>
-      <a href="../fd-calculator.html">FD</a>
-      <a href="../blog.html">Blog</a>
+    <div class="flex flex-wrap gap-3 text-sm">
+      <a href="../emi-calculator.html" class="hover:text-green-400">EMI</a>
+      <a href="../sip-calculator.html" class="hover:text-green-400">SIP</a>
+      <a href="../gst-calculator.html" class="hover:text-green-400">GST</a>
+      <a href="../fd-calculator.html" class="hover:text-green-400">FD</a>
+      <a href="../blog.html" class="text-green-400 font-bold">Blog</a>
+      <a href="../faq.html" class="hover:text-green-400">FAQ</a>
     </div>
   </div>
 </nav>
-<main class="flex-grow max-w-3xl mx-auto w-full p-4 md:p-8">
-  <div id="article-container" class="bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-700 shadow-xl">
-    <p class="text-gray-400">Loading...</p>
+
+<main class="flex-grow max-w-4xl mx-auto w-full p-4 md:p-8">
+  <div id="article-container" class="bg-gray-800 p-6 md:p-10 rounded-xl border border-gray-700 shadow-xl">
+    <p class="text-gray-400">Loading article...</p>
   </div>
 </main>
+
+<div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700 p-4 text-sm text-gray-300 flex flex-wrap justify-between items-center gap-3 z-50 hidden">
+  <span>We use cookies and Google AdSense. <a href="../privacy-policy.html" class="text-green-400 underline">Privacy Policy</a></span>
+  <button onclick="acceptCookies()" class="bg-green-500 text-gray-900 font-bold px-4 py-2 rounded-lg">Accept</button>
+</div>
+
 <footer class="bg-gray-800 text-center p-6 border-t border-gray-700 text-gray-500 text-sm mt-auto">
-  &copy; <span id="year"></span> Paisa Plus | <a href="../privacy-policy.html">Privacy</a> | <a href="../disclaimer.html">Disclaimer</a>
+  <div class="mb-3 flex flex-wrap justify-center gap-4">
+    <a href="../about.html" class="hover:text-white">About Us</a>
+    <a href="../blog.html" class="hover:text-white">Blog</a>
+    <a href="../contact.html" class="hover:text-white">Contact Us</a>
+    <a href="../privacy-policy.html" class="hover:text-white">Privacy Policy</a>
+    <a href="../terms-and-conditions.html" class="hover:text-white">Terms &amp; Conditions</a>
+    <a href="../disclaimer.html" class="hover:text-white">Disclaimer</a>
+  </div>
+  &copy; <span id="year"></span> Paisa Plus. All rights reserved.
 </footer>
 
 <script type="module">
@@ -42,28 +60,32 @@ const firebaseConfig = {
   appId: "1:50936394874:web:37b3c638e6fc7e9472f7c3",
   measurementId: "G-GMZ4RE0ZKT"
 };
+
 const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 const params = new URLSearchParams(window.location.search);
 const blogId = params.get("id");
 
+function escapeHtml(str) {
+  return String(str || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
 async function loadArticle() {
   const container = document.getElementById("article-container");
   if (!blogId) {
-    container.innerHTML = '<p class="text-red-400">Blog ID missing.</p>';
+    container.innerHTML = '<p class="text-red-400">Blog ID missing. <a href="../blog.html" class="underline">Return to Blog</a></p>';
     return;
   }
   try {
     const snap = await getDoc(doc(db, "blogs", blogId));
     if (!snap.exists()) {
-      container.innerHTML = '<p class="text-red-400">Blog not found.</p>';
+      container.innerHTML = '<p class="text-red-400">Article not found. <a href="../blog.html" class="underline">Return to Blog</a></p>';
       return;
     }
     const d = snap.data();
     const status = d.status || "published";
 
-    // Hide drafts & future scheduled posts
     if (status === "draft" || (status === "scheduled" && d.publishAt && new Date(d.publishAt) > new Date())) {
       container.innerHTML = '<p class="text-amber-400">This article is not published yet.</p>';
       return;
@@ -71,28 +93,48 @@ async function loadArticle() {
 
     document.title = `${d.title} | Paisa Plus`;
 
+    // Update Meta Description dynamically for SEO
+    let metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && d.description) metaDesc.setAttribute("content", d.description);
+
+    const shareText = d.title.replace(/'/g, "\\'");
+
     container.innerHTML = `
       <a href="../blog.html" class="text-gray-400 hover:text-white text-sm">&larr; Back to All Blogs</a>
-      ${d.imageUrl ? `<img src="${d.imageUrl}" alt="${d.title}" class="w-full max-h-72 object-cover rounded-xl mt-4 border border-gray-700">` : ""}
-      <span class="inline-block mt-4 text-xs font-semibold text-green-400 bg-green-400/10 px-2 py-1 rounded">${d.category || "Finance"}</span>
-      <h1 class="text-3xl font-bold mt-2 mb-2 text-white">${d.title}</h1>
+      ${d.imageUrl ? `<img src="${escapeHtml(d.imageUrl)}" alt="${escapeHtml(d.title)}" class="w-full max-h-80 object-cover rounded-xl mt-4 border border-gray-700">` : ""}
+      <div class="mt-4 flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold text-green-400 bg-green-400/10 px-2.5 py-1 rounded">${escapeHtml(d.category || "Finance")}</span>
+        <span class="text-xs text-gray-500">${d.views || 0} views</span>
+      </div>
+      <h1 class="text-3xl md:text-4xl font-bold mt-3 mb-2 text-white leading-tight">${escapeHtml(d.title)}</h1>
       <p class="text-gray-500 text-sm mb-6 border-b border-gray-700 pb-4">
-        Published: ${d.createdAt ? new Date(d.createdAt).toLocaleDateString() : ""} |
-        By Paisa Plus Editorial Team |
-        ${d.views || 0} views
+        Published: ${d.createdAt ? new Date(d.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : ""} |
+        By Paisa Plus Editorial Team
       </p>
-      <div class="seo-content">${d.content}</div>
+      <div class="seo-content">${d.content || ""}</div>
 
-      <div class="mt-8 pt-6 border-t border-gray-700 flex flex-wrap gap-3 justify-between items-center">
-        <a href="../emi-calculator.html" class="text-green-400 text-sm underline">Try EMI Calculator</a>
-        <a href="../sip-calculator.html" class="text-green-400 text-sm underline">Try SIP Calculator</a>
-        <button onclick="shareResult('${d.title.replace(/'/g, "\\'")}', 'Read this finance guide on Paisa Plus!')" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-bold">Share on WhatsApp</button>
+      <!-- CTA Box -->
+      <div class="mt-10 p-5 rounded-xl bg-gray-900 border border-green-500/30">
+        <h3 class="text-lg font-bold text-green-400 mb-2">Try Our Free Financial Calculators</h3>
+        <div class="flex flex-wrap gap-3 text-sm">
+          <a href="../emi-calculator.html" class="px-3.5 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 text-green-400">EMI Calculator</a>
+          <a href="../sip-calculator.html" class="px-3.5 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 text-green-400">SIP Calculator</a>
+          <a href="../gst-calculator.html" class="px-3.5 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 text-green-400">GST Calculator</a>
+          <a href="../fd-calculator.html" class="px-3.5 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 text-green-400">FD Calculator</a>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-gray-700 flex justify-between items-center">
+        <a href="../blog.html" class="text-gray-400 hover:text-white text-sm">&larr; All Guides</a>
+        <button onclick="shareResult('${shareText}', 'Read this detailed personal finance guide on Paisa Plus!')" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-bold">
+          Share on WhatsApp
+        </button>
       </div>
     `;
 
     if (window.trackBlogView) window.trackBlogView(blogId);
   } catch (e) {
-    container.innerHTML = '<p class="text-red-400">Failed to load article.</p>';
+    container.innerHTML = '<p class="text-red-400">Failed to load article. Please try again.</p>';
   }
 }
 loadArticle();

@@ -70,3 +70,81 @@ details[open] summary ~ * { animation: fadeIn 0.3s ease-in-out; }
 @media (max-width: 640px) {
   .chart-wrap { height: 220px; }
 }
+/* ================= LIGHT THEME OVERRIDES ================= */
+body.light-mode {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+/* Backgrounds */
+body.light-mode .bg-gray-900 { background-color: #f1f5f9 !important; }
+body.light-mode .bg-gray-800 { background-color: #ffffff !important; }
+body.light-mode .bg-gray-700 { background-color: #e2e8f0 !important; }
+body.light-mode .bg-gray-600 { background-color: #cbd5e1 !important; }
+
+/* Borders */
+body.light-mode .border-gray-700 { border-color: #cbd5e1 !important; }
+body.light-mode .border-gray-600 { border-color: #cbd5e1 !important; }
+
+/* Text */
+body.light-mode .text-white { color: #0f172a !important; }
+body.light-mode .text-gray-100 { color: #1e293b !important; }
+body.light-mode .text-gray-200 { color: #1e293b !important; }
+body.light-mode .text-gray-300 { color: #334155 !important; }
+body.light-mode .text-gray-400 { color: #475569 !important; }
+body.light-mode .text-gray-500 { color: #64748b !important; }
+
+/* Accent colors darkened for light background contrast */
+body.light-mode .text-green-400 { color: #059669 !important; }
+body.light-mode .text-green-300 { color: #047857 !important; }
+body.light-mode .text-red-400 { color: #dc2626 !important; }
+body.light-mode .text-yellow-400 { color: #b45309 !important; }
+body.light-mode .text-blue-400 { color: #1d4ed8 !important; }
+body.light-mode .text-purple-400 { color: #7c3aed !important; }
+body.light-mode .text-teal-400 { color: #0f766e !important; }
+body.light-mode .text-pink-400 { color: #be185d !important; }
+body.light-mode .text-indigo-400 { color: #4338ca !important; }
+body.light-mode .text-emerald-400 { color: #059669 !important; }
+body.light-mode .text-amber-400 { color: #b45309 !important; }
+
+/* Hover states */
+body.light-mode .hover\:text-white:hover { color: #0f172a !important; }
+body.light-mode .hover\:text-green-400:hover { color: #059669 !important; }
+body.light-mode .hover\:bg-gray-600:hover { background-color: #cbd5e1 !important; }
+body.light-mode .hover\:bg-gray-700:hover { background-color: #cbd5e1 !important; }
+
+/* Buttons with white text on colored backgrounds keep white text */
+body.light-mode .bg-green-600.text-white,
+body.light-mode .bg-green-700.text-white,
+body.light-mode .bg-red-500.text-white,
+body.light-mode .bg-blue-600.text-white { color: #ffffff !important; }
+
+/* Placeholder */
+body.light-mode ::placeholder { color: #94a3b8 !important; }
+
+/* SEO content overrides */
+body.light-mode .seo-content h1,
+body.light-mode .seo-content h2 { color: #059669 !important; }
+body.light-mode .seo-content h3 { color: #1e293b !important; }
+body.light-mode .seo-content p,
+body.light-mode .seo-content ul,
+body.light-mode .seo-content ol,
+body.light-mode .seo-content li { color: #334155 !important; }
+body.light-mode .seo-content strong { color: #0f172a !important; }
+body.light-mode .seo-content a { color: #059669 !important; }
+
+/* Tables inside SEO content */
+body.light-mode .seo-content table { background: #ffffff !important; }
+body.light-mode .seo-content th,
+body.light-mode .seo-content td { border-color: #cbd5e1 !important; color: #334155 !important; }
+body.light-mode .seo-content th { background: #f1f5f9 !important; color: #047857 !important; }
+body.light-mode .seo-content tr:nth-child(even) td { background: rgba(226,232,240,0.5) !important; }
+
+/* Details / FAQ */
+body.light-mode details summary { color: #1e293b !important; }
+body.light-mode details p { color: #475569 !important; }
+
+/* Inputs */
+body.light-mode input,
+body.light-mode select,
+body.light-mode textarea { color: #0f172a !important; }

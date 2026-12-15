@@ -48,3 +48,25 @@ details[open] summary ~ * { animation: fadeIn 0.3s ease-in-out; }
 .seo-content tr:nth-child(even) td {
   background: rgba(30, 41, 59, 0.45);
 }
+/* Print / Save PDF Support */
+@media print {
+  nav, footer, #cookie-banner, .no-print, details[open] summary ~ * { }
+  nav, footer, #cookie-banner, button, .no-print { display: none !important; }
+  body { background: #ffffff !important; color: #111827 !important; }
+  .bg-gray-800, .bg-gray-900 { background: #ffffff !important; border-color: #d1d5db !important; }
+  .text-green-400, .text-gray-400, .text-gray-300, .text-white, .text-red-400 { color: #111827 !important; }
+  .border-gray-700 { border-color: #d1d5db !important; }
+  .seo-content h2 { color: #065f46 !important; }
+  main { padding: 0 !important; }
+  .print-box { box-shadow: none !important; }
+}
+
+/* Chart container */
+.chart-wrap {
+  position: relative;
+  height: 260px;
+  margin: 1rem 0 1.5rem;
+}
+@media (max-width: 640px) {
+  .chart-wrap { height: 220px; }
+}

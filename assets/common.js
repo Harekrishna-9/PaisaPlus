@@ -304,3 +304,246 @@ if (document.readyState === "loading") {
     }
   } catch (e) {}
 })();
+// ================= FLOATING QUICK CALCULATOR WIDGET =================
+(function initQuickCalculator() {
+  if (document.getElementById("pp-calc-fab")) return;
+
+  const root = document.createElement("div");
+  root.id = "pp-calc-root";
+  root.innerHTML = `
+    <button id="pp-calc-fab" type="button" title="Quick Calculator" aria-label="Open Quick Calculator">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+        <line x1="8" y1="6" x2="16" y2="6"></line>
+        <line x1="8" y1="10" x2="8" y2="10.01"></line>
+        <line x1="12" y1="10" x2="12" y2="10.01"></line>
+        <line x1="16" y1="10" x2="16" y2="10.01"></line>
+        <line x1="8" y1="14" x2="8" y2="14.01"></line>
+        <line x1="12" y1="14" x2="12" y2="14.01"></line>
+        <line x1="16" y1="14" x2="16" y2="14.01"></line>
+        <line x1="8" y1="18" x2="16" y2="18"></line>
+      </svg>
+    </button>
+    <div id="pp-calc-panel" role="dialog" aria-label="Quick Calculator">
+      <div class="pp-calc-head">
+        <span>Quick Calculator</span>
+        <button id="pp-calc-close" type="button" aria-label="Close calculator">&times;</button>
+      </div>
+      <div class="pp-calc-sub" id="pp-calc-sub"></div>
+      <div class="pp-calc-display" id="pp-calc-display">0</div>
+      <div class="pp-calc-grid">
+        <button class="pp-calc-btn clear" type="button" data-action="clear">C</button>
+        <button class="pp-calc-btn" type="button" data-action="back">⌫</button>
+        <button class="pp-calc-btn" type="button" data-action="percent">%</button>
+        <button class="pp-calc-btn op" type="button" data-op="/">÷</button>
+        <button class="pp-calc-btn" type="button" data-num="7">7</button>
+        <button class="pp-calc-btn" type="button" data-num="8">8</button>
+        <button class="pp-calc-btn" type="button" data-num="9">9</button>
+        <button class="pp-calc-btn op" type="button" data-op="*">×</button>
+        <button class="pp-calc-btn" type="button" data-num="4">4</button>
+        <button class="pp-calc-btn" type="button" data-num="5">5</button>
+        <button class="pp-calc-btn" type="button" data-num="6">6</button>
+        <button class="pp-calc-btn op" type="button" data-op="-">−</button>
+        <button class="pp-calc-btn" type="button" data-num="1">1</button>
+        <button class="pp-calc-btn" type="button" data-num="2">2</button>
+        <button class="pp-calc-btn" type="button" data-num="3">3</button>
+        <button class="pp-calc-btn op" type="button" data-op="+">+</button>
+        <button class="pp-calc-btn" type="button" data-action="sign">±</button>
+        <button class="pp-calc-btn" type="button" data-num="0">0</button>
+        <button class="pp-calc-btn" type="button" data-action="dot">.</button>
+        <button class="pp-calc-btn eq" type="button" data-action="equals">=</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(root);
+
+  const fab = document.getElementById("pp-calc-fab");
+  const panel = document.getElementById("pp-calc-panel");
+  const displayEl = document.getElementById("pp-calc-display");
+  const subEl = document.getElementById("pp-calc-sub");
+  const closeBtn = document.getElementById("pp-calc-close");
+
+  let display = "0";
+  let prev = null;
+  let op = null;
+  let waiting = false;
+  let expr = "";
+
+  const sym = { "+": "+", "-": "−", "*": "×", "/": "÷" };
+
+  function format(n) {
+    if (n === "Error") return "Error";
+    if (typeof n !== "number" || !isFinite(n)) return "Error";
+    const rounded = Math.round(n * 1e10) / 1e10;
+    const s = String(rounded);
+    return s.length > 14 ? rounded.toExponential(6) : s;
+  }
+
+  function compute(a, b, operator) {
+    if (operator === "+") return a + b;
+    if (operator === "-") return a - b;
+    if (operator === "*") return a * b;
+    if (operator === "/") return b === 0 ? "Error" : a / b;
+    return b;
+  }
+
+  function update() {
+    displayEl.textContent = display;
+    subEl.textContent = expr;
+  }
+
+  function reset() {
+    display = "0";
+    prev = null;
+    op = null;
+    waiting = false;
+    expr = "";
+    update();
+  }
+
+  function inputDigit(d) {
+    if (display === "Error") reset();
+    if (waiting) {
+      display = d;
+      waiting = false;
+      if (op === null) expr = "";
+    } else if (display === "0") {
+      display = d;
+    } else if (display.replace("-", "").replace(".", "").length < 12) {
+      display += d;
+    }
+    update();
+  }
+
+  function inputDot() {
+    if (display === "Error") reset();
+    if (waiting) {
+      display = "0.";
+      waiting = false;
+      if (op === null) expr = "";
+    } else if (!display.includes(".")) {
+      display += ".";
+    }
+    update();
+  }
+
+  function chooseOp(newOp) {
+    if (display === "Error") return;
+    if (op !== null && waiting) {
+      op = newOp;
+      expr = `${format(prev)} ${sym[newOp]}`;
+      update();
+      return;
+    }
+    const val = parseFloat(display);
+    if (op !== null && prev !== null) {
+      const res = compute(prev, val, op);
+      if (res === "Error") {
+        display = "Error";
+        prev = null;
+        op = null;
+        waiting = true;
+        expr = "";
+        update();
+        return;
+      }
+      display = format(res);
+      prev = res;
+    } else {
+      prev = isNaN(val) ? 0 : val;
+    }
+    op = newOp;
+    waiting = true;
+    expr = `${format(prev)} ${sym[newOp]}`;
+    update();
+  }
+
+  function equals() {
+    if (op === null || prev === null) return;
+    const val = parseFloat(display);
+    const res = compute(prev, val, op);
+    expr = `${format(prev)} ${sym[op]} ${format(isNaN(val) ? 0 : val)} =`;
+    display = res === "Error" ? "Error" : format(res);
+    prev = null;
+    op = null;
+    waiting = true;
+    update();
+  }
+
+  function percent() {
+    if (display === "Error") return;
+    const val = parseFloat(display);
+    display = format((isNaN(val) ? 0 : val) / 100);
+    waiting = true;
+    update();
+  }
+
+  function sign() {
+    if (display === "Error" || display === "0") return;
+    display = display.startsWith("-") ? display.slice(1) : "-" + display;
+    update();
+  }
+
+  function backspace() {
+    if (display === "Error") { reset(); return; }
+    if (waiting) return;
+    display = display.length > 1 ? display.slice(0, -1) : "0";
+    if (display === "-" || display === "") display = "0";
+    update();
+  }
+
+  panel.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    if (btn.dataset.num !== undefined) inputDigit(btn.dataset.num);
+    else if (btn.dataset.op !== undefined) chooseOp(btn.dataset.op);
+    else if (btn.dataset.action === "dot") inputDot();
+    else if (btn.dataset.action === "clear") reset();
+    else if (btn.dataset.action === "back") backspace();
+    else if (btn.dataset.action === "percent") percent();
+    else if (btn.dataset.action === "sign") sign();
+    else if (btn.dataset.action === "equals") equals();
+  });
+
+  function openPanel() {
+    panel.classList.add("open");
+    fab.setAttribute("aria-expanded", "true");
+    adjustPosition();
+  }
+  function closePanel() {
+    panel.classList.remove("open");
+    fab.setAttribute("aria-expanded", "false");
+  }
+
+  fab.addEventListener("click", () => {
+    panel.classList.contains("open") ? closePanel() : openPanel();
+  });
+  closeBtn.addEventListener("click", closePanel);
+
+  document.addEventListener("keydown", (e) => {
+    if (!panel.classList.contains("open")) return;
+    const tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select" || e.target.isContentEditable) return;
+    if (e.key >= "0" && e.key <= "9") { inputDigit(e.key); e.preventDefault(); }
+    else if (e.key === ".") { inputDot(); e.preventDefault(); }
+    else if (e.key === "+" || e.key === "-" || e.key === "*" || e.key === "/") { chooseOp(e.key); e.preventDefault(); }
+    else if (e.key === "Enter" || e.key === "=") { equals(); e.preventDefault(); }
+    else if (e.key === "Backspace") { backspace(); e.preventDefault(); }
+    else if (e.key === "Escape") { closePanel(); }
+  });
+
+  function adjustPosition() {
+    const banner = document.getElementById("cookie-banner");
+    const bannerVisible = banner && !banner.classList.contains("hidden");
+    fab.style.bottom = bannerVisible ? "112px" : "24px";
+    panel.style.bottom = bannerVisible ? "176px" : "88px";
+  }
+  adjustPosition();
+
+  const banner = document.getElementById("cookie-banner");
+  if (banner) {
+    new MutationObserver(adjustPosition).observe(banner, { attributes: true, attributeFilter: ["class"] });
+  }
+
+  update();
+})();

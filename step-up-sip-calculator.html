@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step-Up SIP Calculator - Top-Up SIP Returns | Paisa Plus</title>
+    <meta name="description" content="Free Step-Up SIP Calculator India. Estimate how increasing your monthly SIP by 5% to 15% every year boosts your final corpus compared to a regular flat SIP.">
+    <link rel="canonical" href="https://paisaplus.in/step-up-sip-calculator.html">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/style.css">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"What is a Step-Up SIP?","acceptedAnswer":{"@type":"Answer","text":"A Step-Up SIP automatically increases your monthly SIP contribution by a fixed percentage every year, aligning investments with annual salary growth."}},
+      {"@type":"Question","name":"How much can a 10% step-up boost my corpus?","acceptedAnswer":{"@type":"Answer","text":"Over 20-30 years, a 10% annual step-up can grow the final corpus 2 to 3 times compared to a flat SIP from the same starting amount."}}
+    ]}
+    </script>
+</head>
+<body class="bg-gray-900 text-white antialiased min-h-screen flex flex-col">
+
+    <nav class="bg-gray-800 border-b border-gray-700 p-4 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <a href="index.html" class="text-2xl font-bold text-green-400">Paisa Plus</a>
+            <div class="flex flex-wrap gap-3 text-sm">
+                <a href="emi-calculator.html" class="hover:text-green-400">EMI</a>
+                <a href="sip-calculator.html" class="hover:text-green-400">SIP</a>
+                <a href="step-up-sip-calculator.html" class="text-green-400 font-bold">Step-Up SIP</a>
+                <a href="income-tax-calculator.html" class="hover:text-green-400">Tax</a>
+                <a href="ppf-calculator.html" class="hover:text-green-400">PPF</a>
+                <a href="rd-calculator.html" class="hover:text-green-400">RD</a>
+                <a href="gst-calculator.html" class="hover:text-green-400">GST</a>
+                <a href="fd-calculator.html" class="hover:text-green-400">FD</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-4xl mx-auto w-full p-4 md:p-8">
+        <div class="bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-700 shadow-xl print-box">
+            <a href="index.html" class="text-gray-400 hover:text-white mb-4 inline-block text-sm no-print">&larr; Back to Home</a>
+            <h1 class="text-3xl font-bold mb-6 text-green-400">Step-Up SIP Calculator</h1>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-gray-400 mb-1 text-sm">Starting Monthly SIP (₹)</label>
+                    <input type="number" id="ss-amount" value="10000" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white">
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-gray-400 mb-1 text-sm">Annual Step-Up (%)</label>
+                        <input type="number" step="1" id="ss-stepup" value="10" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-gray-400 mb-1 text-sm">Return (%)</label>
+                        <input type="number" step="0.5" id="ss-rate" value="12" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-gray-400 mb-1 text-sm">Tenure (Years)</label>
+                        <input type="number" id="ss-years" value="20" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white">
+                    </div>
+                </div>
+                <button onclick="calculateStepUpSIP()" class="w-full bg-green-500 hover:bg-green-600 text-gray-900 font-bold py-3 rounded-lg mt-2">Calculate Step-Up SIP</button>
+                <button onclick="window.print()" class="no-print w-full bg-gray-700 hover:bg-gray-600 text-white font-semibold py-2.5 rounded-lg text-sm">🖨️ Print / Save PDF</button>
+            </div>
+
+            <div id="ss-result" class="mt-6 bg-gray-900 p-6 rounded-lg border border-gray-700 hidden"></div>
+
+            <div class="seo-content mt-10 border-t border-gray-700 pt-6">
+                <h2>What is a Step-Up SIP Calculator?</h2>
+                <p>A <strong>Step-Up SIP Calculator</strong> projects how much wealth you can build if you increase your monthly SIP contribution by a fixed percentage every year. Unlike a Regular SIP where the installment stays constant, a Step-Up SIP automatically scales with your growing income—giving compounding a massive boost over 15–30 years.</p>
+
+                <h3>How Step-Up SIP Works</h3>
+                <p>Suppose you start with ₹10,000/month SIP and step it up by 10% every year:</p>
+                <ul>
+                    <li>Year 1: ₹10,000/month</li>
+                    <li>Year 2: ₹11,000/month</li>
+                    <li>Year 3: ₹12,100/month</li>
+                    <li>Year 4: ₹13,310/month…</li>
+                </ul>
+                <p>Over 20–30 years, this simple annual adjustment can multiply your final corpus 2–3x compared to a flat SIP.</p>
+
+                <h3>Why Step-Up SIP Makes Sense for Salaried Professionals</h3>
+                <ul>
+                    <li>Aligns with annual increments (typically 8%–12%)</li>
+                    <li>Fights lifestyle inflation by routing raises into investments</li>
+                    <li>Avoids huge initial cash-flow pressure</li>
+                    <li>Reduces the monthly amount needed to hit big goals like ₹1 Crore or ₹5 Crore</li>
+                </ul>
+
+                <h3>Step-Up SIP FAQs</h3>
+                <details class="mb-2 text-gray-400 cursor-pointer border-b border-gray-700 pb-2">
+                    <summary class="font-semibold text-gray-300">What is a Step-Up SIP?</summary>
+                    <p class="mt-2 text-sm">A SIP that increases automatically by a fixed % or amount each year, matching your rising income.</p>
+                </details>
+                <details class="mb-2 text-gray-400 cursor-pointer border-b border-gray-700 pb-2">
+                    <summary class="font-semibold text-gray-300">How much can a 10% step-up boost my corpus?</summary>
+                    <p class="mt-2 text-sm">Over 20–30 years, a 10% annual step-up can grow the final corpus 2–3 times compared to a flat SIP from the same starting amount.</p>
+                </details>
+            </div>
+        </div>
+    </main>
+
+    <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700 p-4 text-sm text-gray-300 flex flex-wrap justify-between items-center gap-3 z-50 hidden">
+        <span>We use cookies. <a href="privacy-policy.html" class="text-green-400 underline">Privacy Policy</a></span>
+        <button onclick="acceptCookies()" class="bg-green-500 text-gray-900 font-bold px-4 py-2 rounded-lg">Accept</button>
+    </div>
+
+    <footer class="bg-gray-800 text-center p-6 border-t border-gray-700 text-gray-500 text-sm mt-auto">
+        <div class="mb-3 flex flex-wrap justify-center gap-4">
+            <a href="about.html" class="hover:text-white">About</a>
+            <a href="blog.html" class="hover:text-white">Blog</a>
+            <a href="contact.html" class="hover:text-white">Contact</a>
+            <a href="privacy-policy.html" class="hover:text-white">Privacy</a>
+            <a href="terms-and-conditions.html" class="hover:text-white">Terms</a>
+            <a href="disclaimer.html" class="hover:text-white">Disclaimer</a>
+        </div>
+        &copy; <span id="year"></span> Paisa Plus.
+    </footer>
+
+    <script>
+    window.calculateStepUpSIP = function() {
+        const P = parseFloat(document.getElementById('ss-amount').value) || 0;
+        const step = parseFloat(document.getElementById('ss-stepup').value) || 0;
+        const r = parseFloat(document.getElementById('ss-rate').value) || 12;
+        const years = parseFloat(document.getElementById('ss-years').value) || 10;
+        if (P <= 0 || years <= 0) { alert("Sahi values daalein."); return; }
+        const monthlyRate = r / 1200;
+        let totalValue = 0, totalInvested = 0, monthly = P;
+        const rows = [];
+        for (let y = 1; y <= years; y++) {
+            let yearlyInvested = 0;
+            for (let m = 0; m < 12; m++) {
+                totalValue = (totalValue + monthly) * (1 + monthlyRate);
+                totalInvested += monthly;
+                yearlyInvested += monthly;
+            }
+            if (y <= 10 || y === years) {
+                rows.push(`<tr><td class="p-2 border border-gray-700">Year ${y}</td><td class="p-2 border border-gray-700">₹${Math.round(monthly).toLocaleString('en-IN')}</td><td class="p-2 border border-gray-700">₹${Math.round(totalInvested).toLocaleString('en-IN')}</td><td class="p-2 border border-gray-700 text-green-400">₹${Math.round(totalValue).toLocaleString('en-IN')}</td></tr>`);
+            }
+            monthly = monthly * (1 + step / 100);
+        }
+        // Compare with flat SIP
+        const flatMonthlyRate = monthlyRate;
+        let flatValue = 0;
+        for (let m = 0; m < years * 12; m++) flatValue = (flatValue + P) * (1 + flatMonthlyRate);
+        const wealthGained = totalValue - totalInvested;
+        const result = document.getElementById('ss-result');
+        result.innerHTML = `<h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">Step-Up SIP Breakdown</h3>
+          <div class="grid sm:grid-cols-3 gap-4 mb-6">
+            <div class="bg-gray-800 p-4 rounded-lg"><p class="text-xs text-gray-400">Total Invested</p><p class="text-xl font-bold">₹${Math.round(totalInvested).toLocaleString('en-IN')}</p></div>
+            <div class="bg-gray-800 p-4 rounded-lg"><p class="text-xs text-gray-400">Wealth Gained</p><p class="text-xl font-bold text-green-400">₹${Math.round(wealthGained).toLocaleString('en-IN')}</p></div>
+            <div class="bg-gray-800 p-4 rounded-lg border border-green-500/40"><p class="text-xs text-gray-400">Step-Up Maturity</p><p class="text-2xl font-extrabold text-green-400">₹${Math.round(totalValue).toLocaleString('en-IN')}</p></div>
+          </div>
+          <div class="bg-gray-800 p-4 rounded-lg mb-4">
+            <p class="text-sm text-gray-300">Regular Flat SIP would have grown to: <span class="font-bold text-white">₹${Math.round(flatValue).toLocaleString('en-IN')}</span></p>
+            <p class="text-sm text-green-400">Step-Up advantage: <span class="font-bold">₹${Math.round(totalValue - flatValue).toLocaleString('en-IN')} extra wealth!</span></p>
+          </div>
+          <div class="overflow-x-auto"><table class="w-full text-xs border border-gray-700"><thead class="bg-gray-800 text-green-400"><tr><th class="p-2 border border-gray-700 text-left">Year</th><th class="p-2 border border-gray-700 text-left">Monthly SIP</th><th class="p-2 border border-gray-700 text-left">Cumulative Invested</th><th class="p-2 border border-gray-700 text-left">Portfolio Value</th></tr></thead><tbody class="text-gray-300">${rows.join('')}</tbody></table></div>`;
+        result.classList.remove('hidden');
+        if (window.trackToolUsage) window.trackToolUsage('stepup_sip');
+    };
+    </script>
+    <script type="module" src="assets/common.js"></script>
+</body>
+</html>

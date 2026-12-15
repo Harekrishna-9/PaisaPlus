@@ -119,80 +119,89 @@
     </footer>
 
     <script type="module">
-    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    const firebaseConfig = {
-      apiKey: "AIzaSyA7mH3R1sVZAiNiWFoM9dr_kprTpE_QiSU",
-      authDomain: "paisapluse-b46a4.firebaseapp.com",
-      projectId: "paisapluse-b46a4",
-      storageBucket: "paisapluse-b46a4.firebasestorage.app",
-      messagingSenderId: "50936394874",
-      appId: "1:50936394874:web:37b3c638e6fc7e9472f7c3",
-      measurementId: "G-GMZ4RE0ZKT"
-    };
-    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    (async () => {
-      try {
-        const snap = await getDoc(doc(db, "settings", "site"));
-        if (snap.exists()) {
-          const rates = snap.data().calculator_rates || {};
-          if (rates.emi_rate) document.getElementById("emi-rate").value = rates.emi_rate;
-          if (rates.emi_years) document.getElementById("emi-years").value = rates.emi_years;
-        }
-      } catch (e) {}
-    })();
-    let emiChartInstance = null;
-    window.calculateEMI = function() {
-        const P = parseFloat(document.getElementById('emi-principal').value);
-        const rate = parseFloat(document.getElementById('emi-rate').value);
-        const years = parseFloat(document.getElementById('emi-years').value);
-        const resultDiv = document.getElementById('emi-result');
-        if (isNaN(P) || isNaN(rate) || isNaN(years) || P <= 0 || rate <= 0 || years <= 0) { alert("Sahi values daalein!"); return; }
-        const r = (rate / 12) / 100;
-        const n = years * 12;
-        const emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-        const totalPayment = emi * n;
-        const totalInterest = totalPayment - P;
-        const resultText = `Monthly EMI: ₹${emi.toFixed(0)}\nTotal Interest: ₹${totalInterest.toFixed(0)}\nTotal Payment: ₹${totalPayment.toFixed(0)}`;
-        resultDiv.innerHTML = `<h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">Loan Breakdown</h3>
-            <div class="space-y-2 mb-4">
-                <div class="flex justify-between"><span class="text-gray-400">Monthly EMI:</span> <span class="font-bold text-green-400 text-xl">₹${emi.toFixed(0)}</span></div>
-                <div class="flex justify-between"><span class="text-gray-400">Principal:</span> <span>₹${P.toFixed(0)}</span></div>
-                <div class="flex justify-between"><span class="text-gray-400">Total Interest:</span> <span class="text-red-400">₹${totalInterest.toFixed(0)}</span></div>
-                <div class="flex justify-between border-t border-gray-700 pt-2"><span>Total Payment:</span> <span class="font-semibold">₹${totalPayment.toFixed(0)}</span></div>
-            </div>
-            <button onclick="shareResult('EMI Calculation', '${resultText}')" class="no-print w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg text-sm">Share on WhatsApp</button>`;
-        resultDiv.classList.remove('hidden');
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // Pie Chart
-        const chartWrap = document.getElementById('emi-chart-wrap');
-        chartWrap.classList.remove('hidden');
-        const ctx = document.getElementById('emi-chart').getContext('2d');
-        if (emiChartInstance) emiChartInstance.destroy();
-        emiChartInstance = new Chart(ctx, {
-            type: 'doughnut',
-            data: {
-                labels: ['Principal', 'Interest'],
-                datasets: [{
-                    data: [P, totalInterest],
-                    backgroundColor: ['#10b981', '#ef4444'],
-                    borderColor: '#0f172a',
-                    borderWidth: 2
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { labels: { color: '#e5e7eb', font: { size: 13 } } },
-                    title: { display: true, text: 'Principal vs Interest', color: '#e5e7eb' }
-                }
-            }
-        });
-        if (window.trackToolUsage) window.trackToolUsage('emi');
-    };
-    </script>
+const firebaseConfig = {
+  apiKey: "AIzaSyA7mH3R1sVZAiNiWFoM9dr_kprTpE_QiSU",
+  authDomain: "paisapluse-b46a4.firebaseapp.com",
+  projectId: "paisapluse-b46a4",
+  storageBucket: "paisapluse-b46a4.firebasestorage.app",
+  messagingSenderId: "50936394874",
+  appId: "1:50936394874:web:37b3c638e6fc7e9472f7c3",
+  measurementId: "G-GMZ4RE0ZKT"
+};
+
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+(async () => {
+  try {
+    const snap = await getDoc(doc(db, "settings", "site"));
+    if (snap.exists()) {
+      const rates = snap.data().calculator_rates || {};
+      if (rates.emi_rate) document.getElementById("emi-rate").value = rates.emi_rate;
+      if (rates.emi_years) document.getElementById("emi-years").value = rates.emi_years;
+    }
+  } catch (e) {}
+})();
+
+window.calculateEMI = function () {
+  const P = parseFloat(document.getElementById('emi-principal').value);
+  const rate = parseFloat(document.getElementById('emi-rate').value);
+  const years = parseFloat(document.getElementById('emi-years').value);
+  const resultDiv = document.getElementById('emi-result');
+  if (isNaN(P) || isNaN(rate) || isNaN(years) || P <= 0 || rate <= 0 || years <= 0) {
+    alert("Sahi values daalein!");
+    return;
+  }
+  const r = (rate / 12) / 100;
+  const n = years * 12;
+  const emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+  const totalPayment = emi * n;
+  const totalInterest = totalPayment - P;
+  const resultText = `Monthly EMI: ₹${emi.toFixed(0)}\nTotal Interest: ₹${totalInterest.toFixed(0)}\nTotal Payment: ₹${totalPayment.toFixed(0)}`;
+
+  resultDiv.innerHTML = `<h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">Loan Breakdown</h3>
+      <div class="space-y-2 mb-4">
+          <div class="flex justify-between"><span class="text-gray-400">Monthly EMI:</span> <span class="font-bold text-green-400 text-xl">₹${emi.toFixed(0)}</span></div>
+          <div class="flex justify-between"><span class="text-gray-400">Principal:</span> <span>₹${P.toFixed(0)}</span></div>
+          <div class="flex justify-between"><span class="text-gray-400">Total Interest:</span> <span class="text-red-400">₹${totalInterest.toFixed(0)}</span></div>
+          <div class="flex justify-between border-t border-gray-700 pt-2"><span>Total Payment:</span> <span class="font-semibold">₹${totalPayment.toFixed(0)}</span></div>
+      </div>
+      <button onclick="shareResult('EMI Calculation', '${resultText}')" class="no-print w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg text-sm">Share on WhatsApp</button>`;
+  resultDiv.classList.remove('hidden');
+
+  const colors = window.ppChartColors ? window.ppChartColors() : { label: '#e5e7eb', border: '#0f172a' };
+  const chartWrap = document.getElementById('emi-chart-wrap');
+  if (chartWrap) chartWrap.classList.remove('hidden');
+  const ctx = document.getElementById('emi-chart').getContext('2d');
+  if (window.emiChartInstance) window.emiChartInstance.destroy();
+  window.emiChartInstance = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Principal', 'Interest'],
+      datasets: [{
+        data: [P, totalInterest],
+        backgroundColor: ['#10b981', '#ef4444'],
+        borderColor: colors.border,
+        borderWidth: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { labels: { color: colors.label, font: { size: 13 } } },
+        title: { display: true, text: 'Principal vs Interest', color: colors.label }
+      }
+    }
+  });
+
+  if (window.trackToolUsage) window.trackToolUsage('emi');
+};
+</script>
+    
     <script type="module" src="assets/common.js"></script>
 </body>
 </html>

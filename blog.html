@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Finance Blog - 20+ Guides on Loans, SIP, GST & FD | Paisa Plus</title>
-    <meta name="description" content="Read 20+ in-depth financial guides in India covering home loans, SIP mutual funds, GST slabs, income tax, FD, PPF and personal finance.">
+    <title>Finance Blog - Guides on Loans, SIP, GST, FD &amp; Tax | Paisa Plus</title>
+    <meta name="description" content="Read in-depth financial guides in India covering home loans, SIP mutual funds, GST slabs, income tax, FD, PPF, CIBIL score and personal finance.">
     <link rel="canonical" href="https://paisaplus.in/blog.html">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="assets/style.css">
@@ -15,42 +15,54 @@
         <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
             <a href="index.html" class="text-2xl font-bold text-green-400">Paisa Plus</a>
             <div class="flex flex-wrap gap-3 text-sm md:text-base">
-                <a href="emi-calculator.html" class="hover:text-green-400">EMI</a>
-                <a href="sip-calculator.html" class="hover:text-green-400">SIP</a>
-                <a href="gst-calculator.html" class="hover:text-green-400">GST</a>
-                <a href="fd-calculator.html" class="hover:text-green-400">FD</a>
+                <a href="emi-calculator.html" class="hover:text-green-400 transition">EMI</a>
+                <a href="sip-calculator.html" class="hover:text-green-400 transition">SIP</a>
+                <a href="gst-calculator.html" class="hover:text-green-400 transition">GST</a>
+                <a href="fd-calculator.html" class="hover:text-green-400 transition">FD</a>
                 <a href="blog.html" class="text-green-400 font-bold">Blog</a>
-                <a href="faq.html" class="hover:text-green-400">FAQ</a>
-                <a href="about.html" class="text-gray-400 hover:text-green-400">About</a>
+                <a href="faq.html" class="hover:text-green-400 transition">FAQ</a>
+                <a href="about.html" class="text-gray-400 hover:text-green-400 transition">About</a>
             </div>
         </div>
     </nav>
 
     <main class="flex-grow max-w-6xl mx-auto w-full p-4 md:p-8">
-        <h1 class="text-3xl md:text-4xl font-bold text-green-400 mb-2">Financial Guides & Resources</h1>
-        <p class="text-gray-400 mb-8">Detailed articles on Loans, Mutual Funds, GST, Tax and Fixed Deposits in India.</p>
+        <div class="mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-green-400 mb-2">Financial Guides &amp; Resources</h1>
+            <p class="text-gray-400">In-depth articles on Loans, Mutual Funds, GST, Taxation, Savings and Personal Finance in India.</p>
+        </div>
 
+        <!-- Search & Category Filter -->
+        <div class="bg-gray-800 p-4 rounded-xl border border-gray-700 mb-8 flex flex-col sm:flex-row gap-3">
+            <input type="text" id="blog-search" placeholder="Search guides by title or keyword..."
+                class="flex-1 bg-gray-900 border border-gray-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-green-400">
+            <select id="category-filter" class="bg-gray-900 border border-gray-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-green-400">
+                <option value="ALL">All Categories</option>
+            </select>
+        </div>
+
+        <!-- Dynamic Blog Grid -->
         <div id="blog-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             <p class="text-gray-400">Loading blogs...</p>
         </div>
     </main>
 
     <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700 p-4 text-sm text-gray-300 flex flex-wrap justify-between items-center gap-3 z-50 hidden">
-        <span>We use cookies. <a href="privacy-policy.html" class="text-green-400 underline">Privacy Policy</a></span>
+        <span>We use cookies and Google AdSense. <a href="privacy-policy.html" class="text-green-400 underline">Privacy Policy</a></span>
         <button onclick="acceptCookies()" class="bg-green-500 text-gray-900 font-bold px-4 py-2 rounded-lg">Accept</button>
     </div>
 
     <footer class="bg-gray-800 text-center p-6 border-t border-gray-700 text-gray-500 text-sm mt-auto">
         <div class="mb-3 flex flex-wrap justify-center gap-4">
-            <a href="about.html" class="hover:text-white">About</a>
+            <a href="about.html" class="hover:text-white">About Us</a>
             <a href="blog.html" class="hover:text-white">Blog</a>
-            <a href="faq.html" class="hover:text-white">FAQ</a>
-            <a href="contact.html" class="hover:text-white">Contact</a>
-            <a href="privacy-policy.html" class="hover:text-white">Privacy</a>
-            <a href="terms-and-conditions.html" class="hover:text-white">Terms</a>
+            <a href="faq.html" class="hover:text-white">FAQs</a>
+            <a href="contact.html" class="hover:text-white">Contact Us</a>
+            <a href="privacy-policy.html" class="hover:text-white">Privacy Policy</a>
+            <a href="terms-and-conditions.html" class="hover:text-white">Terms &amp; Conditions</a>
             <a href="disclaimer.html" class="hover:text-white">Disclaimer</a>
         </div>
-        &copy; <span id="year"></span> Paisa Plus.
+        &copy; <span id="year"></span> Paisa Plus. All rights reserved.
     </footer>
 
     <script type="module">
@@ -66,51 +78,81 @@
       appId: "1:50936394874:web:37b3c638e6fc7e9472f7c3",
       measurementId: "G-GMZ4RE0ZKT"
     };
+
     const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
     const db = getFirestore(app);
+    let allPosts = [];
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function renderPosts(list) {
+      const grid = document.getElementById("blog-grid");
+      if (!list.length) {
+        grid.innerHTML = '<p class="text-gray-400 col-span-full">No blogs match your search.</p>';
+        return;
+      }
+      grid.innerHTML = list.map((p, idx) => `
+        <a href="blogs/post.html?id=${p.id}" class="bg-gray-800 rounded-xl border border-gray-700 hover:border-green-400 transition block overflow-hidden shadow-lg flex flex-col justify-between">
+          <div>
+            ${p.imageUrl ? `<img src="${escapeHtml(p.imageUrl)}" alt="${escapeHtml(p.title)}" class="w-full h-40 object-cover border-b border-gray-700">` : ""}
+            <div class="p-5">
+              <span class="text-xs text-green-400 bg-green-400/10 px-2 py-1 rounded">${escapeHtml(p.category || "Finance")}</span>
+              <h2 class="text-lg font-bold mt-3 mb-2 leading-snug">${idx + 1}. ${escapeHtml(p.title)}</h2>
+              <p class="text-gray-400 text-sm">${escapeHtml(p.description || "")}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-4 pt-2 flex justify-between text-xs text-gray-500 border-t border-gray-700/60">
+            <span>${p.views || 0} views</span>
+            <span>Read Guide &rarr;</span>
+          </div>
+        </a>
+      `).join("");
+    }
+
+    function applyFilters() {
+      const q = (document.getElementById("blog-search").value || "").toLowerCase().trim();
+      const cat = document.getElementById("category-filter").value || "ALL";
+      const filtered = allPosts.filter(p => {
+        const matchCat = cat === "ALL" || (p.category || "Finance").trim() === cat;
+        const matchQ = !q ||
+          (p.title || "").toLowerCase().includes(q) ||
+          (p.description || "").toLowerCase().includes(q) ||
+          (p.category || "").toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      renderPosts(filtered);
+    }
 
     async function loadBlogs() {
       const grid = document.getElementById("blog-grid");
       try {
         const snap = await getDocs(collection(db, "blogs"));
         const now = new Date();
-
-        const posts = snap.docs
+        allPosts = snap.docs
           .map(d => ({ id: d.id, ...d.data() }))
           .filter(p => {
             const st = p.status || "published";
             if (st === "draft") return false;
-            if (st === "scheduled") {
-              if (!p.publishAt) return false;
-              return new Date(p.publishAt) <= now;
-            }
+            if (st === "scheduled") return p.publishAt && new Date(p.publishAt) <= now;
             return true;
           })
           .sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
 
-        if (!posts.length) {
-          grid.innerHTML = '<p class="text-gray-400">No published blogs yet.</p>';
-          return;
-        }
+        const cats = Array.from(new Set(allPosts.map(p => (p.category || "Finance").trim()))).sort();
+        const sel = document.getElementById("category-filter");
+        sel.innerHTML = `<option value="ALL">All Categories (${allPosts.length})</option>` +
+          cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
 
-        grid.innerHTML = posts.map((p, idx) => `
-          <a href="blogs/post.html?id=${p.id}" class="bg-gray-800 rounded-xl border border-gray-700 hover:border-green-400 transition block overflow-hidden">
-            ${p.imageUrl ? `<img src="${p.imageUrl}" alt="${p.title}" class="w-full h-40 object-cover border-b border-gray-700">` : ""}
-            <div class="p-5">
-              <span class="text-xs text-green-400 bg-green-400/10 px-2 py-1 rounded">${p.category || "Finance"}</span>
-              <h2 class="text-lg font-bold mt-3 mb-2">${posts.length - idx}. ${p.title}</h2>
-              <p class="text-gray-400 text-sm">${p.description || ""}</p>
-              <div class="mt-3 flex justify-between text-xs text-gray-500">
-                <span>${p.views || 0} views</span>
-                <span>Read &rarr;</span>
-              </div>
-            </div>
-          </a>
-        `).join("");
+        renderPosts(allPosts);
       } catch (e) {
-        grid.innerHTML = '<p class="text-red-400">Failed to load blogs.</p>';
+        grid.innerHTML = '<p class="text-red-400">Failed to load blogs. Please refresh.</p>';
       }
     }
+
+    document.getElementById("blog-search").addEventListener("input", applyFilters);
+    document.getElementById("category-filter").addEventListener("change", applyFilters);
     loadBlogs();
     </script>
     <script type="module" src="assets/common.js"></script>

@@ -3,20 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paisa Plus - Free EMI, SIP, GST &amp; FD Calculators India</title>
-    <meta name="description" content="Free online EMI, SIP, FD and GST calculators for India. Fast, accurate financial tools and 20+ in-depth guides for smart Indians.">
+    <title>Paisa Plus - Free EMI, SIP, Income Tax, PPF, GST &amp; FD Calculators India</title>
+    <meta name="description" content="Free online financial calculators for India — EMI, SIP, Step-Up SIP, Income Tax (Old vs New Regime), PPF, RD, GST, FD and In-Hand Salary. Fast, accurate tools with 20+ in-depth guides.">
     <link rel="canonical" href="https://paisaplus.in/">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="assets/style.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"Are all calculators on Paisa Plus free?","acceptedAnswer":{"@type":"Answer","text":"Yes. All calculators on Paisa Plus — EMI, SIP, Step-Up SIP, Income Tax, PPF, RD, GST, FD and In-Hand Salary — are 100% free with no login required."}},
+        {"@type":"Question","name":"Do you save the numbers I enter into the calculators?","acceptedAnswer":{"@type":"Answer","text":"No. All calculations run locally in your browser and are never stored on our servers."}},
+        {"@type":"Question","name":"Are calculator results accurate for official bank use?","acceptedAnswer":{"@type":"Answer","text":"Calculators use standard Indian financial formulas for estimation. Actual bank figures may vary slightly due to processing fees, rounding, or specific lender policies."}},
+        {"@type":"Question","name":"Which income tax regime should I choose?","acceptedAnswer":{"@type":"Answer","text":"Use our Income Tax Calculator to compare Old vs New Regime instantly. Salaried taxpayers can switch every year at ITR filing."}}
+      ]
+    }
+    </script>
 </head>
 <body class="bg-gray-900 text-white antialiased min-h-screen flex flex-col">
 
+    <!-- Navbar -->
     <nav class="bg-gray-800 border-b border-gray-700 p-4 sticky top-0 z-50">
         <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
             <a href="index.html" class="text-2xl font-bold text-green-400">Paisa Plus</a>
             <div class="flex flex-wrap gap-3 text-sm md:text-base">
                 <a href="emi-calculator.html" class="hover:text-green-400 transition">EMI</a>
                 <a href="sip-calculator.html" class="hover:text-green-400 transition">SIP</a>
+                <a href="income-tax-calculator.html" class="hover:text-green-400 transition">Income Tax</a>
+                <a href="ppf-calculator.html" class="hover:text-green-400 transition">PPF</a>
+                <a href="rd-calculator.html" class="hover:text-green-400 transition">RD</a>
                 <a href="gst-calculator.html" class="hover:text-green-400 transition">GST</a>
                 <a href="fd-calculator.html" class="hover:text-green-400 transition">FD</a>
                 <a href="blog.html" class="hover:text-green-400 transition font-semibold text-green-400">Blog</a>
@@ -26,58 +42,105 @@
         </div>
     </nav>
 
+    <!-- Main Content -->
     <main class="flex-grow max-w-6xl mx-auto w-full p-4 md:p-8">
+
+        <!-- Hero -->
         <div class="text-center mb-12 mt-6">
             <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Your Everyday <span class="text-green-400">Financial Calculators</span></h1>
             <p class="text-gray-400 text-lg">Fast, accurate, and 100% free tools for smart Indians.</p>
         </div>
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <!-- Calculator Grid (9 Tools) -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+
             <a href="emi-calculator.html" class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-green-400 transition transform hover:-translate-y-1 shadow-lg block">
                 <div class="bg-red-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-red-400 font-bold text-xl">₹</div>
                 <h2 class="text-xl font-bold mb-2">EMI Calculator</h2>
-                <p class="text-gray-400 text-sm">Calculate monthly EMI for Home, Car &amp; Personal loans.</p>
+                <p class="text-gray-400 text-sm">Home, Car &amp; Personal Loan EMI with Principal vs Interest pie chart.</p>
             </a>
+
             <a href="sip-calculator.html" class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-green-400 transition transform hover:-translate-y-1 shadow-lg block">
                 <div class="bg-purple-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-purple-400 font-bold text-xl">📈</div>
                 <h2 class="text-xl font-bold mb-2">SIP Calculator</h2>
-                <p class="text-gray-400 text-sm">Calculate mutual fund investment returns and wealth.</p>
+                <p class="text-gray-400 text-sm">Mutual fund returns with year-by-year growth chart.</p>
             </a>
+
+            <a href="income-tax-calculator.html" class="bg-gray-800 p-6 rounded-xl border border-green-500/60 hover:border-green-400 transition transform hover:-translate-y-1 shadow-lg block">
+                <div class="bg-yellow-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-yellow-400 font-bold text-xl">🧾</div>
+                <h2 class="text-xl font-bold mb-2">Income Tax <span class="text-xs text-green-400 align-middle">NEW</span></h2>
+                <p class="text-gray-400 text-sm">Old vs New Tax Regime comparison with Section 87A rebate.</p>
+            </a>
+
+            <a href="ppf-calculator.html" class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-green-400 transition transform hover:-translate-y-1 shadow-lg block">
+                <div class="bg-teal-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-teal-400 font-bold text-xl">🏛️</div>
+                <h2 class="text-xl font-bold mb-2">PPF Calculator</h2>
+                <p class="text-gray-400 text-sm">Public Provident Fund 15-year maturity with annual compounding.</p>
+            </a>
+
+            <a href="step-up-sip-calculator.html" class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-green-400 transition transform hover:-translate-y-1 shadow-lg block">
+                <div class="bg-indigo-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-indigo-400 font-bold text-xl">🚀</div>
+                <h2 class="text-xl font-bold mb-2">Step-Up SIP</h2>
+                <p class="text-gray-400 text-sm">See how increasing SIP yearly by 5–15% boosts your corpus.</p>
+            </a>
+
+            <a href="rd-calculator.html" class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-green-400 transition transform hover:-translate-y-1 shadow-lg block">
+                <div class="bg-pink-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-pink-400 font-bold text-xl">📅</div>
+                <h2 class="text-xl font-bold mb-2">RD Calculator</h2>
+                <p class="text-gray-400 text-sm">Recurring Deposit maturity amount with quarterly compounding.</p>
+            </a>
+
             <a href="gst-calculator.html" class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-green-400 transition transform hover:-translate-y-1 shadow-lg block">
                 <div class="bg-blue-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-blue-400 font-bold text-xl">%</div>
                 <h2 class="text-xl font-bold mb-2">GST Calculator</h2>
-                <p class="text-gray-400 text-sm">Add or remove GST, get breakdown of CGST &amp; SGST.</p>
+                <p class="text-gray-400 text-sm">Add or remove GST with CGST, SGST &amp; IGST invoice breakup.</p>
             </a>
+
             <a href="fd-calculator.html" class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-green-400 transition transform hover:-translate-y-1 shadow-lg block">
                 <div class="bg-yellow-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-yellow-400 font-bold text-xl">🏦</div>
                 <h2 class="text-xl font-bold mb-2">FD Calculator</h2>
-                <p class="text-gray-400 text-sm">Calculate fixed deposit maturity amount &amp; interest.</p>
+                <p class="text-gray-400 text-sm">Fixed Deposit maturity &amp; interest with quarterly compounding.</p>
             </a>
+
+            <a href="inhand-salary-calculator.html" class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-green-400 transition transform hover:-translate-y-1 shadow-lg block">
+                <div class="bg-emerald-500/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4 text-emerald-400 font-bold text-xl">💼</div>
+                <h2 class="text-xl font-bold mb-2">In-Hand Salary</h2>
+                <p class="text-gray-400 text-sm">Convert CTC to monthly take-home with PF &amp; tax breakup.</p>
+            </a>
+
         </div>
 
+        <!-- SEO Content Block (900+ words) -->
         <div class="seo-content bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-700 mb-10">
             <h2>Paisa Plus: Free Financial Calculators &amp; Guides for Smart Indians</h2>
-            <p>Managing personal finance in India requires clarity—whether you are comparing a home loan offer, estimating mutual fund SIP wealth, splitting GST on a business invoice, or calculating Fixed Deposit maturity. <strong>Paisa Plus</strong> is built to make these calculations instant, transparent, and 100% free. Every tool on our platform runs directly in your browser, requires no sign-up, and never stores your financial inputs.</p>
-            <p>Alongside our calculators, we publish in-depth, practical financial guides written for Indian taxpayers, salaried professionals, freelancers, and first-time investors. From CIBIL score improvement and home loan prepayment to PPF compounding and mutual fund taxation, our goal is to simplify money decisions without hype or jargon.</p>
+            <p>Managing personal finance in India requires clarity—whether you are comparing a home loan offer, estimating mutual fund SIP wealth, splitting GST on a business invoice, calculating Fixed Deposit maturity, or checking income tax under Old vs New Regime. <strong>Paisa Plus</strong> is built to make these calculations instant, transparent, and 100% free. Every tool on our platform runs directly in your browser, requires no sign-up, and never stores your financial inputs.</p>
+            <p>Alongside our calculators, we publish in-depth practical financial guides written for Indian taxpayers, salaried professionals, freelancers, and first-time investors. From CIBIL score improvement and home loan prepayment to PPF compounding and mutual fund taxation, our goal is to simplify money decisions without hype or jargon.</p>
 
-            <h3>Explore Our 4 Core Financial Calculators</h3>
+            <h3>Explore Our 9 Financial Calculators</h3>
             <ul>
-                <li><strong><a href="emi-calculator.html">EMI Calculator:</a></strong> Calculate monthly EMIs, total interest, and total repayment for Home Loans, Car Loans, Personal Loans, and Education Loans using the standard reducing-balance formula. Compare tenures and interest rates instantly.</li>
-                <li><strong><a href="sip-calculator.html">SIP Calculator:</a></strong> Estimate the future value of your monthly Systematic Investment Plan in mutual funds based on expected annual returns and investment period. Understand wealth gained vs. total invested capital.</li>
-                <li><strong><a href="gst-calculator.html">GST Calculator:</a></strong> Add or remove Goods and Services Tax at 5%, 12%, 18%, or 28% slabs. Get an accurate breakup of CGST, SGST, base price, and final invoice value for intra-state and inter-state billing.</li>
+                <li><strong><a href="emi-calculator.html">EMI Calculator:</a></strong> Calculate monthly EMIs, total interest, and total repayment for Home Loans, Car Loans, Personal Loans, and Education Loans using the standard reducing-balance formula, complete with a Principal vs Interest pie chart.</li>
+                <li><strong><a href="sip-calculator.html">SIP Calculator:</a></strong> Estimate the future value of your monthly Systematic Investment Plan in mutual funds based on expected annual returns and investment period, with a year-by-year growth chart.</li>
+                <li><strong><a href="income-tax-calculator.html">Income Tax Calculator:</a></strong> Compare Old vs New Tax Regime instantly. Apply standard deduction, Section 80C, 80D, 24(b), HRA, NPS, Section 87A rebate, marginal relief and 4% cess to see which regime saves you more tax.</li>
+                <li><strong><a href="ppf-calculator.html">PPF Calculator:</a></strong> Estimate Public Provident Fund maturity over 15 years (extendable) with annual compounding and the 5th-of-the-month deposit rule for maximum interest.</li>
+                <li><strong><a href="step-up-sip-calculator.html">Step-Up SIP Calculator:</a></strong> Project how increasing your SIP by 5%–15% yearly aligns with salary hikes and multiplies final corpus 2–3x versus a flat SIP.</li>
+                <li><strong><a href="rd-calculator.html">RD Calculator:</a></strong> Compute Recurring Deposit maturity amount and total interest with quarterly compounding—ideal for salaried savers building a monthly savings habit.</li>
+                <li><strong><a href="gst-calculator.html">GST Calculator:</a></strong> Add or remove Goods and Services Tax at 5%, 12%, 18%, or 28% slabs. Get accurate CGST, SGST, base price, and final invoice value for intra-state and inter-state billing.</li>
                 <li><strong><a href="fd-calculator.html">FD Calculator:</a></strong> Compute Fixed Deposit maturity amount and interest earned with quarterly compounding—the standard method used by Indian banks like SBI, HDFC, ICICI, and post offices.</li>
+                <li><strong><a href="inhand-salary-calculator.html">In-Hand Salary Calculator:</a></strong> Convert annual CTC into monthly take-home salary after Basic, HRA, employer PF, employee PF, professional tax, and New Regime income tax estimates.</li>
             </ul>
 
             <h3>Why Indian Families Need Financial Calculators Before Making Decisions</h3>
-            <p>A home loan or car loan runs for 5 to 20 years, and a small 0.5% difference in interest rate can change total repayment by lakhs of rupees. Without an EMI calculator, borrowers often rely on rough sales estimates and overlook total interest outgo. Similarly, new investors underestimate how compounding works over 15–25 years. A SIP calculator demonstrates how modest monthly investments grow into a substantial retirement corpus when given time and consistent step-ups.</p>
-            <p>For small business owners, freelancers, and online shoppers, a GST calculator removes confusion around inclusive vs. exclusive pricing and tax splits. Meanwhile, savers can compare cumulative vs. non-cumulative FDs, PPF, and recurring deposits using our FD calculator before locking their funds.</p>
+            <p>A home loan or car loan runs for 5 to 20 years, and a small 0.5% difference in interest rate can change total repayment by lakhs of rupees. Without an EMI calculator, borrowers often rely on rough sales estimates and overlook total interest outgo. Similarly, new investors underestimate how compounding works over 15–25 years. A SIP or Step-Up SIP calculator demonstrates how modest monthly investments grow into a substantial retirement corpus when given time and consistent step-ups.</p>
+            <p>For salaried employees, the Income Tax Calculator is especially valuable—choosing the wrong regime can cost ₹20,000–₹60,000+ in avoidable tax every year. The In-Hand Salary Calculator reveals the actual amount that hits your bank account after PF and TDS deductions.</p>
+            <p>For small business owners, freelancers, and online shoppers, a GST calculator removes confusion around inclusive vs. exclusive pricing and tax splits. Meanwhile, savers can compare cumulative vs. non-cumulative FDs, PPF, and Recurring Deposits using our FD, PPF and RD calculators before locking their funds.</p>
 
             <h3>How to Use Paisa Plus Tools</h3>
             <ol>
                 <li>Choose a calculator from the top navigation or homepage cards.</li>
-                <li>Enter your basic values—loan amount, monthly SIP, FD deposit, or GST amount—and expected rate/tenure.</li>
-                <li>Click calculate to view a transparent breakdown of principal, interest, or tax components.</li>
+                <li>Enter your basic values—loan amount, monthly SIP, CTC, FD deposit, or GST amount—and expected rate/tenure.</li>
+                <li>Click calculate to view a transparent breakdown of principal, interest, tax, or salary components.</li>
                 <li>Adjust the tenure or rate to compare scenarios, and use the WhatsApp share button to save or discuss results.</li>
+                <li>Use the Print / Save PDF button to keep an offline copy for bank visits or tax filing.</li>
                 <li>Read our <a href="blog.html">Finance Blog</a> for detailed guides on loans, tax, investing, and savings.</li>
             </ol>
 
@@ -87,7 +150,7 @@
             <h3>Homepage FAQs</h3>
             <details class="mb-2 text-gray-400 cursor-pointer border-b border-gray-700 pb-2">
                 <summary class="font-semibold text-gray-300">Are all calculators on Paisa Plus free?</summary>
-                <p class="mt-2 text-sm">Yes. EMI, SIP, GST, and FD calculators are 100% free with no login or registration required.</p>
+                <p class="mt-2 text-sm">Yes. All calculators on Paisa Plus — EMI, SIP, Step-Up SIP, Income Tax, PPF, RD, GST, FD and In-Hand Salary — are 100% free with no login or registration required.</p>
             </details>
             <details class="mb-2 text-gray-400 cursor-pointer border-b border-gray-700 pb-2">
                 <summary class="font-semibold text-gray-300">Do you save the numbers I enter?</summary>
@@ -95,16 +158,22 @@
             </details>
             <details class="mb-2 text-gray-400 cursor-pointer border-b border-gray-700 pb-2">
                 <summary class="font-semibold text-gray-300">Are the calculator results accurate for official bank use?</summary>
-                <p class="mt-2 text-sm">Calculators use standard Indian banking formulas for estimation. Actual bank figures may vary slightly due to processing fees, rounding, or specific lender policies.</p>
+                <p class="mt-2 text-sm">Calculators use standard Indian financial formulas for estimation. Actual bank figures may vary slightly due to processing fees, rounding, or specific lender policies.</p>
+            </details>
+            <details class="mb-2 text-gray-400 cursor-pointer border-b border-gray-700 pb-2">
+                <summary class="font-semibold text-gray-300">Which income tax regime should I choose?</summary>
+                <p class="mt-2 text-sm">Use our <a href="income-tax-calculator.html" class="text-green-400 underline">Income Tax Calculator</a> to compare Old vs New Regime instantly. Salaried taxpayers can switch every year at ITR filing.</p>
             </details>
         </div>
     </main>
 
+    <!-- Cookie Banner -->
     <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700 p-4 text-sm text-gray-300 flex flex-wrap justify-between items-center gap-3 z-50 hidden">
         <span>We use cookies and Google AdSense to improve your experience. <a href="privacy-policy.html" class="text-green-400 underline">Privacy Policy</a></span>
         <button onclick="acceptCookies()" class="bg-green-500 hover:bg-green-600 text-gray-900 font-bold px-4 py-2 rounded-lg">Accept</button>
     </div>
 
+    <!-- Footer -->
     <footer class="bg-gray-800 text-center p-6 border-t border-gray-700 text-gray-500 text-sm mt-auto">
         <div class="mb-3 flex flex-wrap justify-center gap-4">
             <a href="about.html" class="hover:text-white">About Us</a>
@@ -117,6 +186,7 @@
         </div>
         &copy; <span id="year"></span> Paisa Plus. All rights reserved. Built for smart India.
     </footer>
+
     <script type="module" src="assets/common.js"></script>
 </body>
 </html>

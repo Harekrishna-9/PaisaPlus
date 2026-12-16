@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found (404) - Paisa Plus</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="/assets/ppfevicon.png">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: #0f172a; color: #fff;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 24px; text-align: center;
+    }
+    .wrap { max-width: 640px; width: 100%; }
+    .code { font-size: 4.5rem; font-weight: 800; color: #10b981; line-height: 1; }
+    h1 { font-size: 1.6rem; font-weight: 700; margin: 14px 0 8px; }
+    p { color: #94a3b8; line-height: 1.6; margin: 0 0 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-bottom: 26px; }
+    .card {
+      display: block; text-decoration: none; background: #1e293b;
+      border: 1px solid #334155; border-radius: 12px; padding: 14px 16px;
+      color: #e2e8f0; font-weight: 600; font-size: 0.92rem;
+      transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: #10b981; transform: translateY(-2px); }
+    .home-btn {
+      display: inline-block; background: #10b981; color: #0f172a;
+      font-weight: 700; padding: 10px 22px; border-radius: 10px;
+      text-decoration: none; font-size: 0.95rem;
+    }
+    .home-btn:hover { background: #34d399; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="code">404</div>
+    <h1>Page Not Found</h1>
+    <p>The page you are looking for doesn't exist or may have been moved. Try one of our free calculators instead:</p>
+    <div class="grid">
+      <a class="card" href="/emi-calculator.html">EMI Calculator</a>
+      <a class="card" href="/sip-calculator.html">SIP Calculator</a>
+      <a class="card" href="/income-tax-calculator.html">Income Tax Calculator</a>
+      <a class="card" href="/ppf-calculator.html">PPF Calculator</a>
+      <a class="card" href="/fd-calculator.html">FD Calculator</a>
+      <a class="card" href="/gst-calculator.html">GST Calculator</a>
+    </div>
+    <a class="home-btn" href="/">&larr; Back to Home</a>
+  </div>
+</body>
+</html>

@@ -261,6 +261,10 @@ function injectEnhancementStyles() {
       border-radius: 2px;
     }
 
+    /* Footer light-mode link hover fix */
+    body.light-mode footer a:hover { color: #047857 !important; }
+    body.light-mode footer .pp-footer-heading { color: #0f172a !important; }
+
     /* Scroll to top button */
     #pp-scroll-top {
       position: fixed;
@@ -516,56 +520,55 @@ function rebuildFooter() {
   const p = info.prefix;
 
   const calcLinks = CALCULATORS
-    .map((c) => `<li><a href="${p}${c.href}" class="hover:text-white transition">${c.name}</a></li>`)
+    .map((c) => `<li><a href="${p}${c.href}" class="hover:text-green-400 transition">${c.name}</a></li>`)
     .join("");
 
   footer.className = "bg-gray-800 border-t border-gray-700 mt-auto text-gray-400 text-sm";
   footer.innerHTML = `
     <div class="max-w-6xl mx-auto px-4 py-10 grid gap-8 md:grid-cols-4 text-left">
       <div>
-        <a href="${p}index.html" class="inline-flex items-center mb-3">
+        <a href="${p}index.html" class="inline-flex items-center mb-4">
           <img
             data-logo="footer-brand"
             src="${p}assets/logo.png"
             alt="Paisa Plus"
-            class="h-12 w-auto object-contain"
+            class="h-14 w-auto object-contain"
           >
         </a>
-        <p class="text-gray-400 leading-relaxed">Free financial calculators and plain-English guides for Indian households, students, freelancers, and first-time investors.</p>
-        <p class="mt-3 text-xs text-gray-500">All calculations run locally in your browser. We never store your financial inputs.</p>
+        <p class="leading-relaxed">Free financial calculators and plain-English guides for Indian households, students, freelancers, and first-time investors.</p>
+        <p class="mt-3 text-xs opacity-80">All calculations run locally in your browser. We never store your financial inputs.</p>
       </div>
       <div>
-        <h3 class="text-white font-semibold mb-3 text-sm uppercase tracking-wider">Calculators</h3>
-        <ul class="space-y-2">${calcLinks}</ul>
+        <h3 class="pp-footer-heading text-white font-semibold mb-3 text-sm uppercase tracking-wider">Calculators</h3>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">${calcLinks}</ul>
       </div>
       <div>
-        <h3 class="text-white font-semibold mb-3 text-sm uppercase tracking-wider">Resources</h3>
+        <h3 class="pp-footer-heading text-white font-semibold mb-3 text-sm uppercase tracking-wider">Resources</h3>
         <ul class="space-y-2">
-          <li><a href="${p}blog.html" class="hover:text-white transition">Blog</a></li>
-          <li><a href="${p}faq.html" class="hover:text-white transition">FAQs</a></li>
-          <li><a href="${p}about.html" class="hover:text-white transition">About Us</a></li>
-          <li><a href="${p}contact.html" class="hover:text-white transition">Contact Us</a></li>
+          <li><a href="${p}blog.html" class="hover:text-green-400 transition">Blog</a></li>
+          <li><a href="${p}faq.html" class="hover:text-green-400 transition">FAQs</a></li>
+          <li><a href="${p}about.html" class="hover:text-green-400 transition">About Us</a></li>
+          <li><a href="${p}contact.html" class="hover:text-green-400 transition">Contact Us</a></li>
         </ul>
         <p class="mt-4 text-xs">Email: <a href="mailto:contact@paisaplus.in" class="text-green-400 hover:underline">contact@paisaplus.in</a></p>
       </div>
       <div>
-        <h3 class="text-white font-semibold mb-3 text-sm uppercase tracking-wider">Legal</h3>
+        <h3 class="pp-footer-heading text-white font-semibold mb-3 text-sm uppercase tracking-wider">Legal</h3>
         <ul class="space-y-2">
-          <li><a href="${p}privacy-policy.html" class="hover:text-white transition">Privacy Policy</a></li>
-          <li><a href="${p}terms-and-conditions.html" class="hover:text-white transition">Terms &amp; Conditions</a></li>
-          <li><a href="${p}disclaimer.html" class="hover:text-white transition">Financial Disclaimer</a></li>
+          <li><a href="${p}privacy-policy.html" class="hover:text-green-400 transition">Privacy Policy</a></li>
+          <li><a href="${p}terms-and-conditions.html" class="hover:text-green-400 transition">Terms &amp; Conditions</a></li>
+          <li><a href="${p}disclaimer.html" class="hover:text-green-400 transition">Financial Disclaimer</a></li>
         </ul>
       </div>
     </div>
     <div class="border-t border-gray-700">
       <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
-        <span>&copy; <span id="year"></span> Paisa Plus. All rights reserved.</span>
+        <span>&copy; <span id="year"></span> <span class="font-semibold text-green-400">Paisa Plus</span>. All rights reserved.</span>
         <span>Made in India 🇮🇳 · For educational use only — not financial advice.</span>
       </div>
     </div>
   `;
 
-  // Agar footer logo load na ho to text fallback
   const footerLogo = footer.querySelector('img[data-logo="footer-brand"]');
   if (footerLogo) {
     footerLogo.onerror = () => {

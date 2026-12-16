@@ -103,7 +103,20 @@ function initTheme() {
 
   navInner.classList.add("flex", "items-center", "justify-between", "gap-4");
 
-  // Find calculator links container
+  // 1. Header/logo ke paas wala "← Home" link remove karo
+  document.querySelectorAll("nav a, header a").forEach((link) => {
+    if (link.querySelector("img")) return;
+    const text = (link.textContent || "").replace(/[\s\u00A0]+/g, " ").trim();
+    if (/^(?:&larr;|←|<-)?\s*Home$/i.test(text)) {
+      const parent = link.parentElement;
+      link.remove();
+      if (parent && parent !== navInner && parent.children.length === 0 && parent.textContent.trim() === "") {
+        parent.remove();
+      }
+    }
+  });
+
+  // Find existing calculator links container
   let linksDiv = null;
   navInner.querySelectorAll(":scope > div").forEach((div) => {
     if (div.querySelector('a[href*="calculator.html"]') || div.querySelector('a[href="blog.html"]')) {
@@ -111,8 +124,36 @@ function initTheme() {
     }
   });
 
-  // Bigger text + vertically centered links
+  // 2. Agar page par full nav links missing hain to about.html jaisa navbar inject karo
+  if (!linksDiv && !window.location.pathname.includes("/admin/")) {
+    const isBlogSub = window.location.pathname.includes("/blogs/");
+    const prefix = isBlogSub ? "../" : "";
+    linksDiv = document.createElement("div");
+    linksDiv.innerHTML = `
+      <a href="${prefix}emi-calculator.html" class="hover:text-green-400 transition">EMI</a>
+      <a href="${prefix}sip-calculator.html" class="hover:text-green-400 transition">SIP</a>
+      <a href="${prefix}income-tax-calculator.html" class="hover:text-green-400 transition">Income Tax</a>
+      <a href="${prefix}ppf-calculator.html" class="hover:text-green-400 transition">PPF</a>
+      <a href="${prefix}rd-calculator.html" class="hover:text-green-400 transition">RD</a>
+      <a href="${prefix}gst-calculator.html" class="hover:text-green-400 transition">GST</a>
+      <a href="${prefix}fd-calculator.html" class="hover:text-green-400 transition">FD</a>
+      <a href="${prefix}blog.html" class="hover:text-green-400 transition">Blog</a>
+      <a href="${prefix}faq.html" class="hover:text-green-400 transition">FAQ</a>
+      <a href="${prefix}about.html" class="hover:text-green-400 transition">About</a>
+    `;
+  }
+
+  // Active page link highlight (jaise about.html par About green bold hai)
   if (linksDiv) {
+    const currentFile = (window.location.pathname.split("/").pop() || "").toLowerCase();
+    linksDiv.querySelectorAll("a").forEach((a) => {
+      const href = (a.getAttribute("href") || "").split("/").pop().toLowerCase();
+      if (currentFile && href === currentFile) {
+        a.classList.add("text-green-400", "font-bold");
+      }
+    });
+
+    // Bigger text + vertically centered links
     linksDiv.classList.remove("text-sm", "gap-3", "gap-2");
     linksDiv.classList.add(
       "flex", "flex-wrap", "items-center", "justify-center",
@@ -154,7 +195,7 @@ function initCommonUI() {
   const isSubFolder = window.location.pathname.includes("/blogs/");
   const logoPath = isSubFolder ? "../assets/logo.png" : "assets/logo.png";
 
-    const faviconPath = isSubFolder ? "../assets/ppfevicon.png" : "assets/ppfevicon.png";
+  const faviconPath = isSubFolder ? "../assets/ppfevicon.png" : "assets/ppfevicon.png";
   let favLink = document.querySelector('link[rel="icon"]');
   if (!favLink) {
     favLink = document.createElement("link");
@@ -163,6 +204,7 @@ function initCommonUI() {
   }
   favLink.type = "image/png";
   favLink.href = faviconPath;
+
   document.querySelectorAll('.footer-logo, footer img[data-logo="footer"]').forEach((el) => {
     const wrapper = el.closest(".footer-logo") || el.closest("a") || el;
     wrapper.remove();
@@ -192,6 +234,26 @@ function initCommonUI() {
       hero.prepend(heroLogo);
       const img = heroLogo.querySelector("img");
       if (img) img.onerror = () => heroLogo.remove();
+    }
+  }
+
+  // 3. Card ke andar <h1> se pehle "← Back to Home" add karo (about.html jaisa)
+  const currentPath = window.location.pathname;
+  const isCalculatorPage = currentPath.includes("calculator.html");
+  if (!isHome && !isSubFolder && !isCalculatorPage && !currentPath.includes("/admin/")) {
+    const mainEl = document.querySelector("main");
+    if (mainEl && !mainEl.querySelector(".pp-back-home")) {
+      const h1 = mainEl.querySelector("h1");
+      const hasBackLink = Array.from(mainEl.querySelectorAll("a")).some((a) =>
+        /back\s*to\s*home/i.test(a.textContent || "")
+      );
+      if (h1 && !hasBackLink) {
+        const backLink = document.createElement("a");
+        backLink.href = "index.html";
+        backLink.className = "text-gray-400 hover:text-white text-sm no-underline inline-block mb-4 pp-back-home";
+        backLink.innerHTML = "&larr; Back to Home";
+        h1.parentNode.insertBefore(backLink, h1);
+      }
     }
   }
 
@@ -304,6 +366,7 @@ if (document.readyState === "loading") {
     }
   } catch (e) {}
 })();
+
 // ================= FLOATING QUICK CALCULATOR WIDGET =================
 (function initQuickCalculator() {
   if (document.getElementById("pp-calc-fab")) return;
@@ -547,4 +610,3 @@ if (document.readyState === "loading") {
 
   update();
 })();
-

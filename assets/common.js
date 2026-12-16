@@ -523,7 +523,14 @@ function rebuildFooter() {
   footer.innerHTML = `
     <div class="max-w-6xl mx-auto px-4 py-10 grid gap-8 md:grid-cols-4 text-left">
       <div>
-        <div class="text-xl font-bold text-green-400 mb-2">Paisa Plus</div>
+        <a href="${p}index.html" class="inline-flex items-center mb-3">
+          <img
+            data-logo="footer-brand"
+            src="${p}assets/logo.png"
+            alt="Paisa Plus"
+            class="h-12 w-auto object-contain"
+          >
+        </a>
         <p class="text-gray-400 leading-relaxed">Free financial calculators and plain-English guides for Indian households, students, freelancers, and first-time investors.</p>
         <p class="mt-3 text-xs text-gray-500">All calculations run locally in your browser. We never store your financial inputs.</p>
       </div>
@@ -557,6 +564,14 @@ function rebuildFooter() {
       </div>
     </div>
   `;
+
+  // Agar footer logo load na ho to text fallback
+  const footerLogo = footer.querySelector('img[data-logo="footer-brand"]');
+  if (footerLogo) {
+    footerLogo.onerror = () => {
+      footerLogo.parentElement.innerHTML = `<span class="text-xl font-bold text-green-400">Paisa Plus</span>`;
+    };
+  }
 }
 
 // ================= BREADCRUMBS =================

@@ -103,11 +103,11 @@ function initTheme() {
 
   navInner.classList.add("flex", "items-center", "justify-between", "gap-4");
 
-  // 1. Header/logo ke paas wala "← Home" link remove karo
+  // 1. Header/logo ke paas wala "← Back to Home" / "← Home" link remove karo
   document.querySelectorAll("nav a, header a").forEach((link) => {
     if (link.querySelector("img")) return;
     const text = (link.textContent || "").replace(/[\s\u00A0]+/g, " ").trim();
-    if (/^(?:&larr;|←|<-)?\s*Home$/i.test(text)) {
+    if (/^(?:&larr;|←|<-)?\s*(?:Back\s+to\s+)?Home$/i.test(text)) {
       const parent = link.parentElement;
       link.remove();
       if (parent && parent !== navInner && parent.children.length === 0 && parent.textContent.trim() === "") {
@@ -143,7 +143,7 @@ function initTheme() {
     `;
   }
 
-  // Active page link highlight (jaise about.html par About green bold hai)
+  // Active page link highlight
   if (linksDiv) {
     const currentFile = (window.location.pathname.split("/").pop() || "").toLowerCase();
     linksDiv.querySelectorAll("a").forEach((a) => {
@@ -153,7 +153,6 @@ function initTheme() {
       }
     });
 
-    // Bigger text + vertically centered links
     linksDiv.classList.remove("text-sm", "gap-3", "gap-2");
     linksDiv.classList.add(
       "flex", "flex-wrap", "items-center", "justify-center",
@@ -237,7 +236,7 @@ function initCommonUI() {
     }
   }
 
-  // 3. Card ke andar <h1> se pehle "← Back to Home" add karo (about.html jaisa)
+  // 3. Card ke andar <h1> se pehle "← Back to Home" add karo
   const currentPath = window.location.pathname;
   const isCalculatorPage = currentPath.includes("calculator.html");
   if (!isHome && !isSubFolder && !isCalculatorPage && !currentPath.includes("/admin/")) {

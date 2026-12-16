@@ -93,6 +93,143 @@ function toggleTheme() {
   refreshCharts();
 }
 
+// ================= ENHANCEMENT STYLES (inject once) =================
+function injectEnhancementStyles() {
+  if (document.getElementById("pp-enhanced-styles")) return;
+  const style = document.createElement("style");
+  style.id = "pp-enhanced-styles";
+  style.textContent = `
+    /* Back to Home pill */
+    .pp-back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399 !important;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none !important;
+      margin-bottom: 1rem;
+      transition: all 0.2s ease;
+    }
+    .pp-back-home:hover {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(16, 185, 129, 0.6);
+      color: #6ee7b7 !important;
+      transform: translateX(-2px);
+    }
+    body.light-mode .pp-back-home {
+      background: rgba(16, 185, 129, 0.12);
+      color: #047857 !important;
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+    body.light-mode .pp-back-home:hover {
+      background: rgba(16, 185, 129, 0.2);
+      color: #065f46 !important;
+    }
+
+    /* Active nav link underline */
+    nav .pp-nav-active {
+      position: relative;
+    }
+    nav .pp-nav-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 2px;
+      background: #10b981;
+      border-radius: 2px;
+    }
+
+    /* Scroll to top button */
+    #pp-scroll-top {
+      position: fixed;
+      right: 24px;
+      bottom: 84px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #10b981;
+      color: #0b1120;
+      border: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px);
+      transition: opacity 0.25s ease, transform 0.25s ease, bottom 0.2s ease;
+      z-index: 40;
+    }
+    #pp-scroll-top.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    #pp-scroll-top:hover {
+      background: #34d399;
+    }
+
+    /* Mobile hamburger nav */
+    .pp-nav-hamburger {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      border-radius: 10px;
+      background: #374151;
+      color: #ffffff;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      border: 1px solid #4b5563;
+      transition: background 0.2s ease;
+    }
+    .pp-nav-hamburger:hover { background: #4b5563; }
+
+    @media (max-width: 767px) {
+      .pp-nav-hamburger { display: inline-flex; }
+      #nav-right-group { position: relative; }
+      .pp-nav-links:not(.pp-nav-open) { display: none !important; }
+      .pp-nav-links.pp-nav-open {
+        display: flex !important;
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        background: #1f2937;
+        border: 1px solid #374151;
+        border-radius: 0.75rem;
+        padding: 0.75rem;
+        min-width: 220px;
+        gap: 0.25rem !important;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+        z-index: 60;
+        text-align: left;
+      }
+      .pp-nav-links.pp-nav-open a {
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.5rem;
+        font-size: 1rem;
+      }
+      .pp-nav-links.pp-nav-open a:hover {
+        background: rgba(16, 185, 129, 0.15);
+      }
+    }
+  `;
+  document.head.appendChild(style);
+}
+
 function initTheme() {
   if (localStorage.getItem("pp_theme") === "light") {
     document.body.classList.add("light-mode");
@@ -143,34 +280,61 @@ function initTheme() {
     `;
   }
 
-  // Active page link highlight
+  // Active page link highlight + underline
   if (linksDiv) {
     const currentFile = (window.location.pathname.split("/").pop() || "").toLowerCase();
     linksDiv.querySelectorAll("a").forEach((a) => {
       const href = (a.getAttribute("href") || "").split("/").pop().toLowerCase();
       if (currentFile && href === currentFile) {
-        a.classList.add("text-green-400", "font-bold");
+        a.classList.add("text-green-400", "font-bold", "pp-nav-active");
       }
     });
 
     linksDiv.classList.remove("text-sm", "gap-3", "gap-2");
     linksDiv.classList.add(
+      "pp-nav-links",
       "flex", "flex-wrap", "items-center", "justify-center",
       "gap-4", "md:gap-6", "text-base", "md:text-lg", "font-medium"
     );
   }
 
-  // Create right-side wrapper so theme toggle sits at absolute far right
+  // Create right-side wrapper
   let rightGroup = document.getElementById("nav-right-group");
   if (!rightGroup) {
     rightGroup = document.createElement("div");
     rightGroup.id = "nav-right-group";
-    rightGroup.className = "flex items-center gap-4 md:gap-6 ml-auto shrink-0";
+    rightGroup.className = "flex items-center gap-2 md:gap-6 ml-auto shrink-0";
     navInner.appendChild(rightGroup);
   }
 
   if (linksDiv && linksDiv.parentElement !== rightGroup) {
     rightGroup.appendChild(linksDiv);
+  }
+
+  // Mobile hamburger (before linksDiv)
+  let hamburger = document.getElementById("pp-nav-hamburger");
+  if (!hamburger && linksDiv) {
+    hamburger = document.createElement("button");
+    hamburger.id = "pp-nav-hamburger";
+    hamburger.type = "button";
+    hamburger.className = "pp-nav-hamburger";
+    hamburger.innerHTML = "☰";
+    hamburger.setAttribute("aria-label", "Toggle navigation menu");
+    hamburger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      linksDiv.classList.toggle("pp-nav-open");
+      hamburger.innerHTML = linksDiv.classList.contains("pp-nav-open") ? "✕" : "☰";
+    });
+    rightGroup.insertBefore(hamburger, linksDiv);
+
+    // Close dropdown on outside click
+    document.addEventListener("click", (e) => {
+      if (!linksDiv.classList.contains("pp-nav-open")) return;
+      if (!hamburger.contains(e.target) && !linksDiv.contains(e.target)) {
+        linksDiv.classList.remove("pp-nav-open");
+        hamburger.innerHTML = "☰";
+      }
+    });
   }
 
   // Theme toggle button at far right
@@ -186,8 +350,41 @@ function initTheme() {
   updateThemeIcon();
 }
 
+// ================= SCROLL TO TOP =================
+function initScrollTop() {
+  if (document.getElementById("pp-scroll-top")) return;
+  const btn = document.createElement("button");
+  btn.id = "pp-scroll-top";
+  btn.type = "button";
+  btn.setAttribute("aria-label", "Scroll to top");
+  btn.innerHTML = "↑";
+  btn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  document.body.appendChild(btn);
+
+  function adjust() {
+    const banner = document.getElementById("cookie-banner");
+    const bannerVisible = banner && !banner.classList.contains("hidden");
+    btn.style.bottom = bannerVisible ? "172px" : "84px";
+  }
+  adjust();
+
+  const banner = document.getElementById("cookie-banner");
+  if (banner) {
+    new MutationObserver(adjust).observe(banner, { attributes: true, attributeFilter: ["class"] });
+  }
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 400) btn.classList.add("show");
+    else btn.classList.remove("show");
+  }, { passive: true });
+}
+
 // ================= DOM & UI INIT =================
 function initCommonUI() {
+  injectEnhancementStyles();
+
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
@@ -236,10 +433,9 @@ function initCommonUI() {
     }
   }
 
-  // 3. Card ke andar <h1> se pehle "← Back to Home" add karo
+  // 3. Card ke andar <h1> se pehle "← Back to Home" add karo (sab pages including calculators)
   const currentPath = window.location.pathname;
-  const isCalculatorPage = currentPath.includes("calculator.html");
-  if (!isHome && !isSubFolder && !isCalculatorPage && !currentPath.includes("/admin/")) {
+  if (!isHome && !isSubFolder && !currentPath.includes("/admin/")) {
     const mainEl = document.querySelector("main");
     if (mainEl && !mainEl.querySelector(".pp-back-home")) {
       const h1 = mainEl.querySelector("h1");
@@ -249,12 +445,20 @@ function initCommonUI() {
       if (h1 && !hasBackLink) {
         const backLink = document.createElement("a");
         backLink.href = "index.html";
-        backLink.className = "text-gray-400 hover:text-white text-sm no-underline inline-block mb-4 pp-back-home";
+        backLink.className = "pp-back-home";
         backLink.innerHTML = "&larr; Back to Home";
         h1.parentNode.insertBefore(backLink, h1);
       }
     }
   }
+
+  // 4. Existing "Back to Home" links (jaise about.html mein) ko bhi pill style do
+  document.querySelectorAll("main a").forEach((a) => {
+    if (/back\s*to\s*home/i.test(a.textContent || "")) {
+      a.classList.add("pp-back-home");
+      a.classList.remove("text-gray-400", "hover:text-white", "text-sm", "no-underline", "inline-block", "mb-4");
+    }
+  });
 
   // Auto remove white background from PNG logo
   const rawImg = new Image();
@@ -290,6 +494,9 @@ function initCommonUI() {
 
   // Theme init
   initTheme();
+
+  // Scroll-to-top button
+  initScrollTop();
 
   // Cookie Banner
   const banner = document.getElementById("cookie-banner");
